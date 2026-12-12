@@ -8,7 +8,6 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="BiteWise" />
-  <link rel="manifest" id="manifest-placeholder" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -53,30 +52,27 @@
       </div>
 
       <nav class="space-y-2" id="desktop-nav">
-        <button onclick="switchTab('compare')" data-tab="compare" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold transition bg-orangeBrand text-white">
+        <button type="button" onclick="switchTab('compare')" data-tab="compare" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold transition bg-orangeBrand text-white">
           <span>⚖️</span><span data-i18n="navCompare">المقارنة والأسعار</span>
         </button>
-        <button onclick="switchTab('recipes')" data-tab="recipes" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold transition text-slate-300 hover:bg-navyLight">
+        <button type="button" onclick="switchTab('recipes')" data-tab="recipes" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold transition text-slate-300 hover:bg-navyLight">
           <span>🥗</span><span data-i18n="navRecipes">وصفات ومكوناتك</span>
         </button>
-        <button onclick="switchTab('budget')" data-tab="budget" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold transition text-slate-300 hover:bg-navyLight">
+        <button type="button" onclick="switchTab('budget')" data-tab="budget" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold transition text-slate-300 hover:bg-navyLight">
           <span>👨‍👩‍👧‍👦</span><span data-i18n="navBudget">تخطيط الأسرة والميزانية</span>
         </button>
-        <button onclick="switchTab('tips')" data-tab="tips" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold transition text-slate-300 hover:bg-navyLight">
+        <button type="button" onclick="switchTab('tips')" data-tab="tips" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold transition text-slate-300 hover:bg-navyLight">
           <span>💡</span><span data-i18n="navTips">وعي وتنبيهات ذكية</span>
         </button>
       </nav>
     </div>
 
     <div class="space-y-3 border-t border-slate-700 pt-4">
-      <button onclick="toggleLanguage()" class="w-full py-2.5 px-4 rounded-xl bg-navyLight hover:bg-slate-700 text-sm font-bold flex items-center justify-center gap-2 transition">
+      <button type="button" onclick="toggleLanguage()" class="w-full py-2.5 px-4 rounded-xl bg-navyLight hover:bg-slate-700 text-sm font-bold flex items-center justify-center gap-2 transition">
         <span>🌐</span><span id="lang-label-desktop">English</span>
       </button>
-      <button onclick="openVisionModal()" class="w-full py-2.5 px-4 rounded-xl border border-orangeBrand/50 text-orangeBrand hover:bg-orangeBrand/10 text-sm font-bold transition" data-i18n="visionBtn">
+      <button type="button" onclick="openVisionModal()" class="w-full py-2.5 px-4 rounded-xl border border-orangeBrand/50 text-orangeBrand hover:bg-orangeBrand/10 text-sm font-bold transition" data-i18n="visionBtn">
         رؤية ورسالة المشروع
-      </button>
-      <button id="install-btn-desktop" onclick="installApp()" class="hidden w-full py-2.5 px-4 rounded-xl bg-greenBrand hover:bg-green-700 text-white text-sm font-bold transition" data-i18n="installBtn">
-        📲 تثبيت التطبيق
       </button>
     </div>
   </aside>
@@ -91,8 +87,8 @@
       </div>
     </div>
     <div class="flex items-center gap-2">
-      <button onclick="openVisionModal()" class="px-2.5 py-1.5 rounded-lg bg-navyLight text-orangeBrand text-xs font-bold" data-i18n="visionShort">الرؤية</button>
-      <button onclick="toggleLanguage()" class="px-2.5 py-1.5 rounded-lg bg-orangeBrand text-white text-xs font-bold" id="lang-label-mobile">EN</button>
+      <button type="button" onclick="openVisionModal()" class="px-2.5 py-1.5 rounded-lg bg-navyLight text-orangeBrand text-xs font-bold" data-i18n="visionShort">الرؤية</button>
+      <button type="button" onclick="toggleLanguage()" class="px-2.5 py-1.5 rounded-lg bg-orangeBrand text-white text-xs font-bold" id="lang-label-mobile">EN</button>
     </div>
   </header>
 
@@ -126,10 +122,10 @@
       </div>
 
       <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1" id="category-filters">
-        <button onclick="setFilter('all')" data-cat="all" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-navy text-white shrink-0" data-i18n="catAll">الكل</button>
-        <button onclick="setFilter('meals')" data-cat="meals" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-navy border border-slate-200 shrink-0" data-i18n="catMeals">وجبات صحية</button>
-        <button onclick="setFilter('grocery')" data-cat="grocery" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-navy border border-slate-200 shrink-0" data-i18n="catGrocery">مقاضي وسوبرماركت</button>
-        <button onclick="setFilter('kids')" data-cat="kids" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-navy border border-slate-200 shrink-0" data-i18n="catKids">تغذية الأطفال</button>
+        <button type="button" onclick="setFilter('all')" data-cat="all" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-navy text-white shrink-0" data-i18n="catAll">الكل</button>
+        <button type="button" onclick="setFilter('meals')" data-cat="meals" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-navy border border-slate-200 shrink-0" data-i18n="catMeals">وجبات صحية</button>
+        <button type="button" onclick="setFilter('grocery')" data-cat="grocery" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-navy border border-slate-200 shrink-0" data-i18n="catGrocery">مقاضي وسوبرماركت</button>
+        <button type="button" onclick="setFilter('kids')" data-cat="kids" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-navy border border-slate-200 shrink-0" data-i18n="catKids">تغذية الأطفال</button>
       </div>
 
       <div id="compare-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
@@ -173,16 +169,16 @@
 
   <!-- Mobile Bottom Navigation -->
   <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 flex justify-around py-2 z-40 shadow-lg">
-    <button onclick="switchTab('compare')" data-tab="compare" class="m-nav-btn flex flex-col items-center text-xs font-bold text-orangeBrand">
+    <button type="button" onclick="switchTab('compare')" data-tab="compare" class="m-nav-btn flex flex-col items-center text-xs font-bold text-orangeBrand">
       <span class="text-lg">⚖️</span><span data-i18n="navCompareShort">المقارنة</span>
     </button>
-    <button onclick="switchTab('recipes')" data-tab="recipes" class="m-nav-btn flex flex-col items-center text-xs font-bold text-slate-500">
+    <button type="button" onclick="switchTab('recipes')" data-tab="recipes" class="m-nav-btn flex flex-col items-center text-xs font-bold text-slate-500">
       <span class="text-lg">🥗</span><span data-i18n="navRecipesShort">وصفاتك</span>
     </button>
-    <button onclick="switchTab('budget')" data-tab="budget" class="m-nav-btn flex flex-col items-center text-xs font-bold text-slate-500">
+    <button type="button" onclick="switchTab('budget')" data-tab="budget" class="m-nav-btn flex flex-col items-center text-xs font-bold text-slate-500">
       <span class="text-lg">👨‍👩‍👧‍👦</span><span data-i18n="navBudgetShort">الميزانية</span>
     </button>
-    <button onclick="switchTab('tips')" data-tab="tips" class="m-nav-btn flex flex-col items-center text-xs font-bold text-slate-500">
+    <button type="button" onclick="switchTab('tips')" data-tab="tips" class="m-nav-btn flex flex-col items-center text-xs font-bold text-slate-500">
       <span class="text-lg">💡</span><span data-i18n="navTipsShort">تنبيهات</span>
     </button>
   </nav>
@@ -190,18 +186,362 @@
   <!-- Vision & Mission Modal -->
   <div id="vision-modal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 md:p-8 shadow-2xl space-y-4 relative">
-      <button onclick="closeVisionModal()" class="absolute top-4 end-4 w-8 h-8 rounded-full bg-slate-100 font-bold text-slate-600">✕</button>
+      <button type="button" onclick="closeVisionModal()" class="absolute top-4 end-4 w-8 h-8 rounded-full bg-slate-100 font-bold text-slate-600">✕</button>
       <div class="inline-block px-3 py-1 rounded-full bg-orangeBrand/15 text-orangeBrand text-xs font-extrabold">BiteWise</div>
       <h3 class="text-2xl font-extrabold text-navy" data-i18n="modalTitle">غذاؤك بذكاء • صحة أفضل لحياة أفضل</h3>
       <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
         <p><strong class="text-navy" data-i18n="visionHeading">رؤيتنا:</strong> <span data-i18n="visionText">جعل التغذية الصحية خياراً متاحاً للجميع، وليس امتيازاً لفئة محددة، انطلاقاً من إيماننا بأن الصحة حق للجميع، من الصغير إلى الكبير، ومن الغني إلى الفقير.</span></p>
         <p><strong class="text-navy" data-i18n="missionHeading">رسالتنا:</strong> <span data-i18n="missionText">توظيف التقنية لتسهيل الوصول إلى غذاء صحي ومناسب اقتصادياً، وتعزيز الوعي الغذائي، والمساهمة في بناء مجتمع أكثر صحة واستدامة.</span></p>
       </div>
-      <button onclick="closeVisionModal()" class="w-full py-3 rounded-xl bg-navy text-white font-bold" data-i18n="closeBtn">إغلاق</button>
+      <button type="button" onclick="closeVisionModal()" class="w-full py-3 rounded-xl bg-navy text-white font-bold" data-i18n="closeBtn">إغلاق</button>
     </div>
   </div>
 
   <script>
     let currentLang = 'ar';
     let currentFilter = 'all';
-    let selectedIngredients =
+    let selectedIngredients = ['عدس', 'طماطم', 'بيض'];
+
+    const i18n = {
+      ar: {
+        tagline: 'غذاؤك بذكاء • صحة أفضل لحياة أفضل',
+        navCompare: 'المقارنة والأسعار',
+        navRecipes: 'وصفات ومكوناتك',
+        navBudget: 'تخطيط الأسرة والميزانية',
+        navTips: 'وعي وتنبيهات ذكية',
+        navCompareShort: 'المقارنة',
+        navRecipesShort: 'وصفاتك',
+        navBudgetShort: 'الميزانية',
+        navTipsShort: 'تنبيهات',
+        visionBtn: 'رؤية ورسالة المشروع',
+        visionShort: 'الرؤية',
+        heroBadge: 'الصحة حق للجميع • من الصغير إلى الكبير',
+        heroTitle: 'اختر بذكاء، وازن صحتك، ووفّر ميزانيتك',
+        heroDesc: 'قارن الأسعار الغذائية والصحية، خطط وجبات أسرتك حسب ميزانيتك، واستفد من مكونات مطبخك للحد من هدر الطعام.',
+        savedStatLabel: 'متوسط التوفير الشهري',
+        healthScoreLabel: 'مؤشر التوازن الغذائي',
+        compareHeading: 'مقارنة الخيارات الصحية والاقتصادية',
+        searchPlaceholder: 'ابحث عن وجبة أو منتج...',
+        catAll: 'الكل',
+        catMeals: 'وجبات صحية',
+        catGrocery: 'مقاضي وسوبرماركت',
+        catKids: 'تغذية الأطفال',
+        pantryTitle: 'ماذا يوجد في مطبخك اليوم؟',
+        pantrySub: 'اختر المكونات المتوفرة لديك لنقترح لك وجبات صحية واقتصادية ونقلل هدر الطعام:',
+        budgetTitle: 'مخطط الأسرة والميزانية الذكي',
+        familySizeLabel: 'عدد أفراد الأسرة:',
+        weeklyBudgetLabel: 'الميزانية الأسبوعية (ريال):',
+        tipsTitle: 'معلومات غذائية موثوقة وتنبيهات ذكية',
+        modalTitle: 'غذاؤك بذكاء • صحة أفضل لحياة أفضل',
+        visionHeading: 'رؤيتنا:',
+        visionText: 'جعل التغذية الصحية خياراً متاحاً للجميع، وليس امتيازاً لفئة محددة، انطلاقاً من إيماننا بأن الصحة حق للجميع، من الصغير إلى الكبير، ومن الغني إلى الفقير.',
+        missionHeading: 'رسالتنا:',
+        missionText: 'توظيف التقنية لتسهيل الوصول إلى غذاء صحي ومناسب اقتصادياً، وتعزيز الوعي الغذائي، والمساهمة في بناء مجتمع أكثر صحة واستدامة.',
+        closeBtn: 'إغلاق',
+        smartChoice: 'خيار أذكى وأوفر',
+        healthScore: 'تقييم الصحة',
+        matchedIng: 'مكونات متوفرة'
+      },
+      en: {
+        tagline: 'Eat Smart • Better Health for a Better Life',
+        navCompare: 'Compare & Prices',
+        navRecipes: 'Recipes & Your Pantry',
+        navBudget: 'Family & Budget Planner',
+        navTips: 'Smart Tips & Alerts',
+        navCompareShort: 'Compare',
+        navRecipesShort: 'Recipes',
+        navBudgetShort: 'Budget',
+        navTipsShort: 'Tips',
+        visionBtn: 'Vision & Mission',
+        visionShort: 'Vision',
+        heroBadge: 'Health Is a Right for All • Young & Old',
+        heroTitle: 'Choose Smartly, Balance Health, Save Budget',
+        heroDesc: 'Compare food prices and nutrition, plan family meals within budget, and cook from what you already have to cut food waste.',
+        savedStatLabel: 'Avg. Monthly Savings',
+        healthScoreLabel: 'Nutrition Balance Index',
+        compareHeading: 'Healthy & Economical Comparisons',
+        searchPlaceholder: 'Search a meal or grocery item...',
+        catAll: 'All',
+        catMeals: 'Healthy Meals',
+        catGrocery: 'Groceries',
+        catKids: 'Kids Nutrition',
+        pantryTitle: 'What is in your kitchen today?',
+        pantrySub: 'Pick ingredients you have to get healthy, budget-friendly recipes and reduce food waste:',
+        budgetTitle: 'Smart Family & Budget Planner',
+        familySizeLabel: 'Family Members:',
+        weeklyBudgetLabel: 'Weekly Budget (SAR):',
+        tipsTitle: 'Trusted Nutrition Tips & Smart Alerts',
+        modalTitle: 'Eat Smart • Better Health for a Better Life',
+        visionHeading: 'Our Vision:',
+        visionText: 'Making healthy nutrition accessible to everyone rather than a privilege for a few, grounded in the belief that health is a right for all—young and old, rich and poor.',
+        missionHeading: 'Our Mission:',
+        missionText: 'Leveraging technology to make healthy, budget-friendly food easier to access, strengthen nutrition awareness, and build a healthier, more sustainable community.',
+        closeBtn: 'Close',
+        smartChoice: 'Smarter & Cheaper Pick',
+        healthScore: 'Health Score',
+        matchedIng: 'Matched Ingredients'
+      }
+    };
+
+    const compareItems = [
+      {
+        id: 1, cat: 'meals',
+        arTitle: 'وجبة دجاج مشوي + أرز بني وسلطة', enTitle: 'Grilled Chicken + Brown Rice & Salad',
+        arSub: 'بديل صحي ومشبع مقارنة بالوجبات السريعة المقلية', enSub: 'Filling healthy alternative vs. deep-fried fast food',
+        price: 22, oldPrice: 36, score: 94, badge: true
+      },
+      {
+        id: 2, cat: 'grocery',
+        arTitle: 'شوفان كامل + حليب طازج وموز', enTitle: 'Rolled Oats + Fresh Milk & Banana',
+        arSub: 'فطور غني بالألياف والبروتين بتكلفة منخفضة جداً', enSub: 'High-fiber, high-protein breakfast at low cost',
+        price: 11, oldPrice: 24, score: 96, badge: true
+      },
+      {
+        id: 3, cat: 'kids',
+        arTitle: 'أصابع تفاح وجزر + زبادي طبيعي', enTitle: 'Apple & Carrot Sticks + Plain Yogurt',
+        arSub: 'سناك مدرسي صحي بدون سكريات مضافة أو ألوان', enSub: 'Healthy school snack with zero added sugar or dyes',
+        price: 9, oldPrice: 18, score: 95, badge: true
+      },
+      {
+        id: 4, cat: 'grocery',
+        arTitle: 'عدس أحمر وحمص مجفف (حزمة الأسرة)', enTitle: 'Red Lentils & Chickpeas (Family Pack)',
+        arSub: 'بروتين نباتي عالي الجودة يدعم ميزانية الأسرة طوال الأسبوع', enSub: 'Quality plant protein that stretches weekly family budgets',
+        price: 14, oldPrice: 28, score: 93, badge: true
+      },
+      {
+        id: 5, cat: 'meals',
+        arTitle: 'تونة طبيعية بالماء + خبز حبوب كاملة وخضار', enTitle: 'Water-Packed Tuna + Whole Grain & Veggies',
+        arSub: 'وجبة سريعة غنية بأوميغا 3 ومناسبة للدوام والدراسة', enSub: 'Quick omega-3 meal ideal for work and study days',
+        price: 16, oldPrice: 29, score: 90, badge: false
+      },
+      {
+        id: 6, cat: 'kids',
+        arTitle: 'فطائر شوفان وبيض بالسبانخ للأطفال', enTitle: 'Kids Oat, Egg & Spinach Mini Pancakes',
+        arSub: 'تغذي الصغار بالحديد والبروتين بشكل محبب وسهل', enSub: 'Kid-friendly iron and protein boost made easy',
+        price: 12, oldPrice: 23, score: 92, badge: true
+      }
+    ];
+
+    const ingredientsPool = [
+      { id: 'عدس', ar: 'عدس', en: 'Lentils' },
+      { id: 'طماطم', ar: 'طماطم', en: 'Tomatoes' },
+      { id: 'بيض', ar: 'بيض', en: 'Eggs' },
+      { id: 'شوفان', ar: 'شوفان', en: 'Oats' },
+      { id: 'بطاطس', ar: 'بطاطس', en: 'Potatoes' },
+      { id: 'رز', ar: 'رز', en: 'Rice' }
+    ];
+
+    const recipesList = [
+      {
+        arTitle: 'شوربة العدس والطماطم الذهبية', enTitle: 'Golden Lentil & Tomato Soup',
+        ing: ['عدس', 'طماطم'], cost: '8 SAR', time: '20 min',
+        arDesc: 'وجبة دافئة ومغذية غنية بالبروتين والحديد واقتصادية جداً للأسرة.',
+        enDesc: 'Warm, iron- and protein-rich family meal that is very budget-friendly.'
+      },
+      {
+        arTitle: 'عجة البيض بالخضار والبطاطس المشوية', enTitle: 'Veggie Egg Frittata & Roasted Potatoes',
+        ing: ['بيض', 'بطاطس', 'طماطم'], cost: '10 SAR', time: '25 min',
+        arDesc: 'فطور أو عشاء مشبع يستفيد من بواقي الخضار ويقلل هدر الطعام.',
+        enDesc: 'Filling breakfast or dinner using everyday pantry staples with zero waste.'
+      },
+      {
+        arTitle: 'وعاء الشوفان السريع بالبيض أو الفواكه', enTitle: 'Quick Savoury or Sweet Oat Bowl',
+        ing: ['شوفان', 'بيض'], cost: '6 SAR', time: '10 min',
+        arDesc: 'خيار سريع وموفر للطاقة المستدامة للكبار والصغار.',
+        enDesc: 'Fast, low-cost energy bowl suited for both kids and adults.'
+      }
+    ];
+
+    const tipsList = [
+      {
+        arTitle: 'اقرأ قائمة المكونات لا الشعارات الأمامية فقط', enTitle: 'Read Ingredients, Not Just Front Claims',
+        arBody: 'المنتج المكتوب عليه "طبيعي" أو "للأطفال" قد يحتوي على سكريات مضافة عالية؛ قارن السكر والألياف لكل 100 غرام.',
+        enBody: 'Labels saying "natural" or "kids" can still hide high sugar; compare sugar and fiber per 100g.'
+      },
+      {
+        arTitle: 'قاعدة الأولوية للمخزون قبل التسوق', enTitle: 'Shop Your Pantry Before Buying More',
+        arBody: 'تحقق من الثلاجة والخزانة قبل كتابة قائمة التسوق لتقليل هدر الطعام وتوفير ما يصل إلى 20% من الفاتورة.',
+        enBody: 'Check fridge and pantry staples first to cut food waste and save up to 20% on groceries.'
+      },
+      {
+        arTitle: 'البقوليات والحبوب الكاملة حليف الميزانية والصحة', enTitle: 'Legumes & Whole Grains Boost Health and Budget',
+        arBody: 'دمج العدس والحمص والشوفان مع البروتين الحيواني يرفع القيمة الغذائية ويخفض تكلفة الوجبة.',
+        enBody: 'Pairing lentils, chickpeas, and oats with lean protein raises nutrition while lowering meal cost.'
+      },
+      {
+        arTitle: 'تغذية الأطفال تبدأ بالقدوة والاختيارات الذكية', enTitle: 'Kids Nutrition Starts with Smart Everyday Swaps',
+        arBody: 'استبدال العصائر المحلاة بالماء والفاكهة الكاملة يحمي صحة الأسنان والطاقة اليومية للأطفال.',
+        enBody: 'Swapping sugary drinks for water and whole fruit protects kids’ energy and dental health.'
+      }
+    ];
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById('tab-' + tabName);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.getAttribute('data-tab') === tabName;
+        btn.className = active
+          ? 'nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold transition bg-orangeBrand text-white'
+          : 'nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold transition text-slate-300 hover:bg-navyLight';
+      });
+
+      document.querySelectorAll('.m-nav-btn').forEach(btn => {
+        const active = btn.getAttribute('data-tab') === tabName;
+        btn.className = active
+          ? 'm-nav-btn flex flex-col items-center text-xs font-bold text-orangeBrand'
+          : 'm-nav-btn flex flex-col items-center text-xs font-bold text-slate-500';
+      });
+
+      if (tabName === 'recipes') renderRecipes();
+      if (tabName === 'budget') calculatePlan();
+      if (tabName === 'tips') renderTips();
+    }
+
+    function setFilter(cat) {
+      currentFilter = cat;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        const active = btn.getAttribute('data-cat') === cat;
+        btn.className = active
+          ? 'cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-navy text-white shrink-0'
+          : 'cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-navy border border-slate-200 shrink-0';
+      });
+      renderCompare();
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'ar' ? 'en' : 'ar';
+      const html = document.documentElement;
+      html.lang = currentLang;
+      html.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+
+      document.getElementById('lang-label-desktop').textContent = currentLang === 'ar' ? 'English' : 'العربية';
+      document.getElementById('lang-label-mobile').textContent = currentLang === 'ar' ? 'EN' : 'عربي';
+      document.getElementById('search-input').placeholder = i18n[currentLang].searchPlaceholder;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[currentLang][key]) el.textContent = i18n[currentLang][key];
+      });
+
+      renderCompare();
+      renderRecipes();
+      calculatePlan();
+      renderTips();
+    }
+
+    function openVisionModal() {
+      document.getElementById('vision-modal').classList.remove('hidden');
+    }
+
+    function closeVisionModal() {
+      document.getElementById('vision-modal').classList.add('hidden');
+    }
+
+    function renderCompare() {
+      const grid = document.getElementById('compare-grid');
+      if (!grid) return;
+      const q = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
+      const t = i18n[currentLang];
+
+      const filtered = compareItems.filter(item => {
+        const matchCat = currentFilter === 'all' || item.cat === currentFilter;
+        const title = (currentLang === 'ar' ? item.arTitle : item.enTitle).toLowerCase();
+        const sub = (currentLang === 'ar' ? item.arSub : item.enSub).toLowerCase();
+        return matchCat && (!q || title.includes(q) || sub.includes(q));
+      });
+
+      grid.innerHTML = filtered.map(item => `
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              ${item.badge ? `<span class="px-2.5 py-1 rounded-full bg-green-100 text-greenBrand text-xs font-bold">${t.smartChoice}</span>` : '<span></span>'}
+              <span class="text-xs font-extrabold text-orangeBrand">${t.healthScore}: ${item.score}%</span>
+            </div>
+            <h4 class="font-extrabold text-navy text-base mb-1">${currentLang === 'ar' ? item.arTitle : item.enTitle}</h4>
+            <p class="text-xs text-slate-500 leading-relaxed">${currentLang === 'ar' ? item.arSub : item.enSub}</p>
+          </div>
+          <div class="flex items-baseline justify-between pt-3 border-t border-slate-100">
+            <span class="text-lg font-extrabold text-navy">${item.price} SAR</span>
+            <span class="text-xs text-slate-400 line-through">${item.oldPrice} SAR</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleIngredient(id) {
+      if (selectedIngredients.includes(id)) {
+        selectedIngredients = selectedIngredients.filter(x => x !== id);
+      } else {
+        selectedIngredients.push(id);
+      }
+      renderRecipes();
+    }
+
+    function renderRecipes() {
+      const poolEl = document.getElementById('ingredients-list');
+      const gridEl = document.getElementById('recipes-grid');
+      if (!poolEl || !gridEl) return;
+
+      poolEl.innerHTML = ingredientsPool.map(ing => {
+        const active = selectedIngredients.includes(ing.id);
+        return `<button type="button" onclick="toggleIngredient('${ing.id}')" class="px-3.5 py-1.5 rounded-full text-xs font-bold border transition ${active ? 'bg-orangeBrand text-white border-orangeBrand' : 'bg-slate-50 text-navy border-slate-200'}">${currentLang === 'ar' ? ing.ar : ing.en}</button>`;
+      }).join('');
+
+      const sorted = [...recipesList].sort((a, b) => {
+        const matchA = a.ing.filter(i => selectedIngredients.includes(i)).length;
+        const matchB = b.ing.filter(i => selectedIngredients.includes(i)).length;
+        return matchB - matchA;
+      });
+
+      gridEl.innerHTML = sorted.map(r => {
+        const matches = r.ing.filter(i => selectedIngredients.includes(i)).length;
+        return `
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-2">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span class="text-greenBrand">${i18n[currentLang].matchedIng}: ${matches}/${r.ing.length}</span>
+              <span class="text-orangeBrand">${r.cost} • ${r.time}</span>
+            </div>
+            <h4 class="font-extrabold text-navy text-base">${currentLang === 'ar' ? r.arTitle : r.enTitle}</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">${currentLang === 'ar' ? r.arDesc : r.enDesc}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function calculatePlan() {
+      const fam = Number(document.getElementById('family-range')?.value || 4);
+      const bud = Number(document.getElementById('budget-range')?.value || 450);
+      document.getElementById('family-val').textContent = fam;
+      document.getElementById('budget-val').textContent = bud + ' SAR';
+
+      const perPersonDay = (bud / 7 / fam).toFixed(1);
+      const estMonthlySave = Math.round(bud * 4 * 0.18);
+      document.getElementById('monthly-savings-display').textContent = estMonthlySave + ' SAR';
+
+      const resEl = document.getElementById('budget-result');
+      if (resEl) {
+        resEl.innerHTML = currentLang === 'ar'
+          ? `<p class="font-extrabold text-navy mb-1">متوسط الإنفاق اليومي للفرد: <span class="text-orangeBrand">${perPersonDay} ريال</span></p>
+             <p class="text-sm text-slate-600">بتوزيع أسبوعي ذكي يعتمد على البقوليات، الخضار الموسمية، والبروتين المتوازن، يمكنك تغطية وجبات ${fam} أفراد وتوفير نحو <strong>${estMonthlySave} ريال</strong> شهرياً.</p>`
+          : `<p class="font-extrabold text-navy mb-1">Avg. Daily Spend per Person: <span class="text-orangeBrand">${perPersonDay} SAR</span></p>
+             <p class="text-sm text-slate-600">With smart weekly planning around legumes, seasonal produce, and balanced protein, you can feed ${fam} members and save roughly <strong>${estMonthlySave} SAR</strong> per month.</p>`;
+      }
+    }
+
+    function renderTips() {
+      const grid = document.getElementById('tips-grid');
+      if (!grid) return;
+      grid.innerHTML = tipsList.map(tip => `
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-2">
+          <h4 class="font-extrabold text-navy text-base">${currentLang === 'ar' ? tip.arTitle : tip.enTitle}</h4>
+          <p class="text-sm text-slate-600 leading-relaxed">${currentLang === 'ar' ? tip.arBody : tip.enBody}</p>
+        </div>
+      `).join('');
+    }
+
+    renderCompare();
+  </script>
+</body>
+</html>
