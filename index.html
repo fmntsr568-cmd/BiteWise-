@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BiteWise | غذاؤك بذكاء - صحة أفضل لحياة أفضل</title>
+  <meta name="theme-color" content="#0B1F3A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="BiteWise" />
+  <link rel="manifest" id="manifest-placeholder" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0B1F3A',
+            navyLight: '#132F54',
+            orangeBrand: '#F97316',
+            orangeDark: '#EA580C',
+            greenBrand: '#16A34A',
+          },
+          fontFamily: {
+            arabic: ['Cairo', 'sans-serif'],
+            english: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Cairo', sans-serif; background-color: #F8FAFC; color: #0B1F3A; }
+    html[lang="en"] body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col md:flex-row pb-20 md:pb-0">
+
+  <!-- Desktop Sidebar -->
+  <aside class="hidden md:flex md:w-72 bg-navy text-white flex-col justify-between p-6 sticky top-0 h-screen shrink-0 shadow-xl">
+    <div>
+      <div class="flex items-center gap-3 mb-8">
+        <div class="w-11 h-11 rounded-2xl bg-orangeBrand flex items-center justify-center font-extrabold text-xl text-white shadow-lg">BW</div>
+        <div>
+          <h1 class="text-2xl font-extrabold tracking-tight">Bite<span class="text-orangeBrand">Wise</span></h1>
+          <p class="text-xs text-slate-300" data-i18n="tagline">غذاؤك بذكاء • صحة أفضل لحياة أفضل</p>
+        </div>
+      </div>
+
+      <nav class="space-y-2" id="desktop-nav">
+        <button onclick="switchTab('compare')" data-tab="compare" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold transition bg-orangeBrand text-white">
+          <span>⚖️</span><span data-i18n="navCompare">المقارنة والأسعار</span>
+        </button>
+        <button onclick="switchTab('recipes')" data-tab="recipes" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold transition text-slate-300 hover:bg-navyLight">
+          <span>🥗</span><span data-i18n="navRecipes">وصفات ومكوناتك</span>
+        </button>
+        <button onclick="switchTab('budget')" data-tab="budget" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold transition text-slate-300 hover:bg-navyLight">
+          <span>👨‍👩‍👧‍👦</span><span data-i18n="navBudget">تخطيط الأسرة والميزانية</span>
+        </button>
+        <button onclick="switchTab('tips')" data-tab="tips" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold transition text-slate-300 hover:bg-navyLight">
+          <span>💡</span><span data-i18n="navTips">وعي وتنبيهات ذكية</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="space-y-3 border-t border-slate-700 pt-4">
+      <button onclick="toggleLanguage()" class="w-full py-2.5 px-4 rounded-xl bg-navyLight hover:bg-slate-700 text-sm font-bold flex items-center justify-center gap-2 transition">
+        <span>🌐</span><span id="lang-label-desktop">English</span>
+      </button>
+      <button onclick="openVisionModal()" class="w-full py-2.5 px-4 rounded-xl border border-orangeBrand/50 text-orangeBrand hover:bg-orangeBrand/10 text-sm font-bold transition" data-i18n="visionBtn">
+        رؤية ورسالة المشروع
+      </button>
+      <button id="install-btn-desktop" onclick="installApp()" class="hidden w-full py-2.5 px-4 rounded-xl bg-greenBrand hover:bg-green-700 text-white text-sm font-bold transition" data-i18n="installBtn">
+        📲 تثبيت التطبيق
+      </button>
+    </div>
+  </aside>
+
+  <!-- Mobile Top Header -->
+  <header class="md:hidden bg-navy text-white px-4 py-3.5 flex items-center justify-between sticky top-0 z-40 shadow-md">
+    <div class="flex items-center gap-2.5">
+      <div class="w-9 h-9 rounded-xl bg-orangeBrand flex items-center justify-center font-extrabold text-base">BW</div>
+      <div>
+        <div class="font-extrabold text-lg leading-none">Bite<span class="text-orangeBrand">Wise</span></div>
+        <div class="text-[11px] text-slate-300 mt-0.5" data-i18n="tagline">غذاؤك بذكاء • صحة أفضل لحياة أفضل</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <button onclick="openVisionModal()" class="px-2.5 py-1.5 rounded-lg bg-navyLight text-orangeBrand text-xs font-bold" data-i18n="visionShort">الرؤية</button>
+      <button onclick="toggleLanguage()" class="px-2.5 py-1.5 rounded-lg bg-orangeBrand text-white text-xs font-bold" id="lang-label-mobile">EN</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-4 md:p-8 max-w-6xl mx-auto w-full">
+
+    <!-- Hero Banner -->
+    <div class="bg-gradient-to-l from-navy to-navyLight text-white rounded-3xl p-6 md:p-8 mb-6 shadow-lg relative overflow-hidden">
+      <div class="max-w-2xl relative z-10">
+        <span class="inline-block px-3 py-1 rounded-full bg-orangeBrand/20 text-orangeBrand text-xs font-bold mb-3" data-i18n="heroBadge">الصحة حق للجميع • من الصغير إلى الكبير</span>
+        <h2 class="text-2xl md:text-3xl font-extrabold mb-2 leading-snug" data-i18n="heroTitle">اختر بذكاء، وازن صحتك، ووفّر ميزانيتك</h2>
+        <p class="text-slate-300 text-sm md:text-base mb-4" data-i18n="heroDesc">قارن الأسعار الغذائية والصحية، خطط وجبات أسرتك حسب ميزانيتك، واستفد من مكونات مطبخك للحد من هدر الطعام.</p>
+        <div class="flex flex-wrap gap-3">
+          <div class="bg-white/10 backdrop-blur px-4 py-2 rounded-2xl">
+            <div class="text-xs text-slate-300" data-i18n="savedStatLabel">متوسط التوفير الشهري</div>
+            <div class="text-lg font-extrabold text-green-400" id="monthly-savings-display">485 SAR</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur px-4 py-2 rounded-2xl">
+            <div class="text-xs text-slate-300" data-i18n="healthScoreLabel">مؤشر التوازن الغذائي</div>
+            <div class="text-lg font-extrabold text-orangeBrand">92%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 1: COMPARE -->
+    <section id="tab-compare" class="tab-section space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <h3 class="text-xl font-extrabold text-navy" data-i18n="compareHeading">مقارنة الخيارات الصحية والاقتصادية</h3>
+        <input type="text" id="search-input" oninput="renderCompare()" placeholder="ابحث عن وجبة أو منتج..." class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm w-full sm:w-72 focus:outline-none focus:border-orangeBrand" />
+      </div>
+
+      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1" id="category-filters">
+        <button onclick="setFilter('all')" data-cat="all" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-navy text-white shrink-0" data-i18n="catAll">الكل</button>
+        <button onclick="setFilter('meals')" data-cat="meals" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-navy border border-slate-200 shrink-0" data-i18n="catMeals">وجبات صحية</button>
+        <button onclick="setFilter('grocery')" data-cat="grocery" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-navy border border-slate-200 shrink-0" data-i18n="catGrocery">مقاضي وسوبرماركت</button>
+        <button onclick="setFilter('kids')" data-cat="kids" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-navy border border-slate-200 shrink-0" data-i18n="catKids">تغذية الأطفال</button>
+      </div>
+
+      <div id="compare-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- TAB 2: RECIPES & INGREDIENTS -->
+    <section id="tab-recipes" class="tab-section hidden space-y-5">
+      <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm">
+        <h3 class="text-xl font-extrabold text-navy mb-1" data-i18n="pantryTitle">ماذا يوجد في مطبخك اليوم؟</h3>
+        <p class="text-sm text-slate-500 mb-4" data-i18n="pantrySub">اختر المكونات المتوفرة لديك لنقترح لك وجبات صحية واقتصادية ونقلل هدر الطعام:</p>
+        <div class="flex flex-wrap gap-2 mb-4" id="ingredients-list"></div>
+      </div>
+      <div id="recipes-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- TAB 3: FAMILY BUDGET PLANNER -->
+    <section id="tab-budget" class="tab-section hidden space-y-5">
+      <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-5">
+        <h3 class="text-xl font-extrabold text-navy" data-i18n="budgetTitle">مخطط الأسرة والميزانية الذكي</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label class="block text-sm font-bold mb-2"><span data-i18n="familySizeLabel">عدد أفراد الأسرة:</span> <span id="family-val" class="text-orangeBrand font-extrabold">4</span></label>
+            <input type="range" id="family-range" min="1" max="10" value="4" oninput="calculatePlan()" class="w-full accent-orangeBrand" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold mb-2"><span data-i18n="weeklyBudgetLabel">الميزانية الأسبوعية (ريال):</span> <span id="budget-val" class="text-greenBrand font-extrabold">450 SAR</span></label>
+            <input type="range" id="budget-range" min="150" max="2000" step="25" value="450" oninput="calculatePlan()" class="w-full accent-greenBrand" />
+          </div>
+        </div>
+        <div id="budget-result" class="p-5 rounded-2xl bg-slate-50 border border-slate-200"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SMART TIPS & ALERTS -->
+    <section id="tab-tips" class="tab-section hidden space-y-4">
+      <h3 class="text-xl font-extrabold text-navy" data-i18n="tipsTitle">معلومات غذائية موثوقة وتنبيهات ذكية</h3>
+      <div id="tips-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 flex justify-around py-2 z-40 shadow-lg">
+    <button onclick="switchTab('compare')" data-tab="compare" class="m-nav-btn flex flex-col items-center text-xs font-bold text-orangeBrand">
+      <span class="text-lg">⚖️</span><span data-i18n="navCompareShort">المقارنة</span>
+    </button>
+    <button onclick="switchTab('recipes')" data-tab="recipes" class="m-nav-btn flex flex-col items-center text-xs font-bold text-slate-500">
+      <span class="text-lg">🥗</span><span data-i18n="navRecipesShort">وصفاتك</span>
+    </button>
+    <button onclick="switchTab('budget')" data-tab="budget" class="m-nav-btn flex flex-col items-center text-xs font-bold text-slate-500">
+      <span class="text-lg">👨‍👩‍👧‍👦</span><span data-i18n="navBudgetShort">الميزانية</span>
+    </button>
+    <button onclick="switchTab('tips')" data-tab="tips" class="m-nav-btn flex flex-col items-center text-xs font-bold text-slate-500">
+      <span class="text-lg">💡</span><span data-i18n="navTipsShort">تنبيهات</span>
+    </button>
+  </nav>
+
+  <!-- Vision & Mission Modal -->
+  <div id="vision-modal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 md:p-8 shadow-2xl space-y-4 relative">
+      <button onclick="closeVisionModal()" class="absolute top-4 end-4 w-8 h-8 rounded-full bg-slate-100 font-bold text-slate-600">✕</button>
+      <div class="inline-block px-3 py-1 rounded-full bg-orangeBrand/15 text-orangeBrand text-xs font-extrabold">BiteWise</div>
+      <h3 class="text-2xl font-extrabold text-navy" data-i18n="modalTitle">غذاؤك بذكاء • صحة أفضل لحياة أفضل</h3>
+      <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
+        <p><strong class="text-navy" data-i18n="visionHeading">رؤيتنا:</strong> <span data-i18n="visionText">جعل التغذية الصحية خياراً متاحاً للجميع، وليس امتيازاً لفئة محددة، انطلاقاً من إيماننا بأن الصحة حق للجميع، من الصغير إلى الكبير، ومن الغني إلى الفقير.</span></p>
+        <p><strong class="text-navy" data-i18n="missionHeading">رسالتنا:</strong> <span data-i18n="missionText">توظيف التقنية لتسهيل الوصول إلى غذاء صحي ومناسب اقتصادياً، وتعزيز الوعي الغذائي، والمساهمة في بناء مجتمع أكثر صحة واستدامة.</span></p>
+      </div>
+      <button onclick="closeVisionModal()" class="w-full py-3 rounded-xl bg-navy text-white font-bold" data-i18n="closeBtn">إغلاق</button>
+    </div>
+  </div>
+
+  <script>
+    let currentLang = 'ar';
+    let currentFilter = 'all';
+    let selectedIngredients =
