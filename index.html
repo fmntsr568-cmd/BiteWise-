@@ -915,4 +915,48 @@
 
       document.getElementById('copy-list-btn')?.addEventListener('click', (e) => {
         const text = buildFormattedShoppingText();
-        if
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => {});
+        }
+        const btn = e.currentTarget;
+        const orig = btn.textContent;
+        btn.textContent = t().copiedListBtn;
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      });
+
+      document.getElementById('wa-list-btn')?.addEventListener('click', () => {
+        const encoded = encodeURIComponent(buildFormattedShoppingText());
+        window.open(`https://wa.me/?text=${encoded}`, '_blank', 'noopener,noreferrer');
+      });
+
+      document.getElementById('family-range')?.addEventListener('input', calculatePlan);
+      document.getElementById('budget-range')?.addEventListener('input', calculatePlan);
+      document.getElementById('household-profile')?.addEventListener('change', calculatePlan);
+    }
+
+    function renderAll() {
+      const famRange = document.getElementById('family-range');
+      const budRange = document.getElementById('budget-range');
+      const profSel = document.getElementById('household-profile');
+
+      if (famRange) famRange.value = state.family;
+      if (budRange) budRange.value = state.budget;
+      if (profSel) profSel.value = state.profile;
+
+      applyLanguage();
+      switchTab(state.tab);
+      setFilter(state.filter);
+      setServiceSort(state.serviceSort);
+      updateSelectionStats();
+      renderRecipes();
+      calculatePlan();
+      renderTips();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      bindEvents();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
