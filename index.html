@@ -271,7 +271,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'bitewise_clean_v3';
+    const STORAGE_KEY = 'bitewise_clean_v4';
     const defaultState = {
       lang: 'ar',
       tab: 'compare',
@@ -357,7 +357,7 @@
         profMixed: 'أسرة متنوعة (كبار وأطفال)',
         profKids: 'تركيز على نمو الأطفال',
         profSeniors: 'تركيز على خفة الهضم وكبار السن',
-        tipsTitle: 'مقالات وتنبيهات غذائية واقتصادية',
+        tipsTitle: 'مقالات طبية وعالمية في التغذية والاقتصاد الغذائي',
         modalTitle: 'غذاؤك بذكاء • صحة أفضل لحياة أفضل',
         visionHeading: 'رؤيتنا:',
         visionText: 'جعل التغذية الصحية خياراً متاحاً للجميع، وليس امتيازاً لفئة محددة، انطلاقاً من إيماننا بأن الصحة حق للجميع، من الصغير إلى الكبير، ومن الغني إلى الفقير.',
@@ -427,7 +427,7 @@
         profMixed: 'Mixed Household (Adults & Kids)',
         profKids: 'Kids Growth Focus',
         profSeniors: 'Light Digestion & Seniors Focus',
-        tipsTitle: 'Smart Food & Budget Articles',
+        tipsTitle: 'Medical & Global Nutrition / Food Economics Articles',
         modalTitle: 'Eat Smart • Better Health for a Better Life',
         visionHeading: 'Our Vision:',
         visionText: 'Making healthy nutrition accessible to everyone rather than a privilege for a few, grounded in the belief that health is a right for all—young and old, rich and poor.',
@@ -495,12 +495,48 @@
     ];
 
     const tipsList = [
-      { icon: '🏷️', arTitle: 'مقال سريع: اقرأ المكونات لا الشعارات فقط', enTitle: 'Quick Read: Check Ingredients Beyond Claims', arBody: 'العبارات الجذابة في واجهة المنتج لا تغني عن مقارنة السكر والألياف والبروتين لكل 100 غرام؛ اختر ما يخدم صحتك وميزانيتك فعلاً.', enBody: 'Front-of-pack claims do not replace checking sugar, fiber, and protein per 100g so your choice matches health and budget.' },
-      { icon: '🧊', arTitle: 'مقال سريع: كيف تقلل فاتورة السوبرماركت؟', enTitle: 'Quick Read: Cut Your Supermarket Bill', arBody: 'ابدأ بمراجعة الثلاجة والخزانة أولاً، ثم التزم بقائمة مقسمة وشاركها عبر واتساب لتجنب الشراء العشوائي وهدر الطعام.', enBody: 'Check fridge and pantry staples first, stick to a categorized list, and share via WhatsApp to curb impulse buys and waste.' },
-      { icon: '🫘', arTitle: 'مقال سريع: متى يوفّر المطبخ المنزلي أكثر؟', enTitle: 'Quick Read: When Home Cooking Saves Most', arBody: 'عندما تجمع بين البقوليات والحبوب الكاملة والخضار الموسمية للأسرة تحصل على وجبات مشبعة ومغذية بتكلفة أقل من الطلب الفردي المتكرر.', enBody: 'Combining legumes, whole grains, and seasonal produce for family meals delivers filling nutrition at lower cost than frequent solo orders.' },
-      { icon: '🧒', arTitle: 'مقال سريع: تغذية الأطفال بذكاء يومي', enTitle: 'Quick Read: Smart Daily Kids Nutrition', arBody: 'اجعل الفواكه الطازجة والحليب والبيض والشوفان خيارات متاحة بسهولة، وقلل المشروبات المحلاة لدعم تركيز الأطفال ونموهم.', enBody: 'Keep fresh fruit, milk, eggs, and oats easy to reach while cutting sugary drinks to support kids’ steady energy and growth.' },
-      { icon: '💧', arTitle: 'تنبيه ذكي: الماء يقلل الجوع الكاذب', enTitle: 'Smart Tip: Water Helps Curb False Hunger', arBody: 'شرب كوب ماء قبل الوجبات بـ 15 دقيقة يساعد على تمييز العطش عن الجوع ويقلل الإفراط في الأكل دون أي تكلفة.', enBody: 'Drinking water 15 minutes before meals helps distinguish thirst from hunger and prevents overeating at zero cost.' },
-      { icon: '🛒', arTitle: 'تنبيه اقتصادي: قارن السعر للكيلو أو الحصة', enTitle: 'Budget Tip: Compare Price per Kilo or Serving', arBody: 'العبوة الأصغر قد تبدو أرخص ظاهرياً لكنها أغلى في الحساب الفعلي؛ قارن دائماً سعر الوحدة والكمية الصالحة للأكل.', enBody: 'Smaller packs can look cheaper upfront yet cost more per unit; compare actual usable quantity and unit price.' }
+      {
+        icon: '🩺',
+        arTitle: 'رأي أطباء التغذية: تقليل الأطعمة فائقة المعالجة أولاً',
+        enTitle: 'Nutrition Doctors: Cut Ultra-Processed Foods First',
+        arBody: 'يشير أطباء وخبراء التغذية السريرية في المراجعات الحديثة إلى أن خفض الأطعمة فائقة المعالجة الغنية بالإضافات والسكريات والصوديوم والاعتماد على الأطعمة الكاملة خطوة أساسية لصحة القلب والتمثيل الغذائي.',
+        enBody: 'Clinical physicians and nutrition scientists emphasize cutting ultra-processed foods high in additives, added sugars, and sodium while prioritizing whole foods for cardiometabolic health.'
+      },
+      {
+        icon: '🌾',
+        arTitle: 'أولوية الألياف: هدف 25 غراماً يومياً فأكثر',
+        enTitle: 'Fiber Priority: Aim for 25g+ Daily from Whole Foods',
+        arBody: 'توصي إرشادات التغذية العالمية بتناول ما لا يقل عن 25 غراماً من الألياف الطبيعية يومياً لمن فوق 10 سنوات عبر الحبوب الكاملة والبقوليات والخضار والفواكه لدعم الهضم وتوازن السكر والشبع.',
+        enBody: 'Global dietary guidance recommends at least 25g/day of naturally occurring fiber for ages 10+ via whole grains, pulses, vegetables, and fruits to support digestion, glycemic balance, and satiety.'
+      },
+      {
+        icon: '🌍',
+        arTitle: 'من العالم 🌎: تقرير التغذية العالمي 2026 وتكلفة الغذاء الصحي',
+        enTitle: 'From the World 🌎: 2026 Global Nutrition Report & Diet Cost',
+        arBody: 'يبرز تقرير التغذية العالمي 2026 وتقارير منظمة الصحة العالمية أن ارتفاع كلفة الغذاء الصحي وتأثيرات المناخ يضغطان على الأسر، مما يجعل التخطيط المنزلي والبدائل النباتية والبحرية المتوازنة حلاً عملياً.',
+        enBody: 'The 2026 Global Nutrition Report and WHO assessments highlight how diet costs and climate pressures strain households, making smart meal planning and balanced plant/seafood staples vital.'
+      },
+      {
+        icon: '🍬',
+        arTitle: 'تنبيه طبي: السكريات الحرة والمحلّيات البديلة',
+        enTitle: 'Medical Note: Free Sugars & Non-Sugar Sweeteners',
+        arBody: 'تنصح منظمة الصحة العالمية بخفض السكريات الحرة لأقل من 10% من الطاقة اليومية (ويُفضّل دون 5%) مع عدم الاعتماد على المحلّيات غير السكرية كوسيلة طويلة الأمد للتحكم بالوزن.',
+        enBody: 'WHO advises keeping free sugars below 10% of daily energy (ideally under 5%) and avoiding reliance on non-sugar sweeteners as a long-term weight-control strategy.'
+      },
+      {
+        icon: '🥗',
+        arTitle: 'إرشاد عالمي: 400 غرام خضار وفواكه يومياً وصوديوم أقل',
+        enTitle: 'Global Benchmark: 400g Produce Daily & Lower Sodium',
+        arBody: 'استهداف 400 غرام على الأقل يومياً من الخضار والفواكه لمن فوق 10 سنوات، وتقليل الملح لأقل من 5 غرامات يومياً، يسهمان بوضوح في خفض ضغط الدم وأمراض القلب.',
+        enBody: 'Reaching at least 400g of fruits and vegetables daily for ages 10+ and keeping salt under 5g/day meaningfully lowers blood pressure and cardiovascular risk.'
+      },
+      {
+        icon: '♻️',
+        arTitle: 'من العالم 🌎: الحد من هدر الطعام المنزلي يحمي الجيب والبيئة',
+        enTitle: 'From the World 🌎: Cutting Household Food Waste Saves Money & Planet',
+        arBody: 'تشير تقارير الأمم المتحدة والبيئة العالمية إلى أن المنازل تمثل الحصة الأكبر من هدر الغذاء الاستهلاكي؛ مراجعة المخزون قبل الشراء وطهي المكونات المتوفرة يوفّران المال ويخففان الأثر البيئي.',
+        enBody: 'UN and global waste reports show households drive the largest share of consumer food waste; checking pantry stock before shopping and cooking existing ingredients saves money and emissions.'
+      }
     ];
 
     function t() {
