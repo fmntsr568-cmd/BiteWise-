@@ -32,46 +32,54 @@
     }
   </script>
   <style>
-    body { font-family: 'Cairo', sans-serif; background-color: #F8FAFC; color: #0B1F3A; }
+    html { font-size: 17px; }
+    @media (min-width: 768px) { html { font-size: 18px; } }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #F8FAFC;
+      color: #0B1F3A;
+      font-size: 1rem;
+      line-height: 1.75;
+    }
     html[lang="en"] body { font-family: 'Plus Jakarta Sans', sans-serif; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col md:flex-row pb-20 md:pb-0">
+<body class="min-h-screen flex flex-col md:flex-row pb-24 md:pb-0">
 
   <!-- Desktop Sidebar -->
-  <aside class="hidden md:flex md:w-72 bg-navy text-white flex-col justify-between p-6 sticky top-0 h-screen shrink-0 shadow-xl">
+  <aside class="hidden md:flex md:w-80 bg-navy text-white flex-col justify-between p-6 sticky top-0 h-screen shrink-0 shadow-xl">
     <div>
       <div class="flex items-center gap-3 mb-8">
-        <div class="w-11 h-11 rounded-2xl bg-orangeBrand flex items-center justify-center font-extrabold text-xl text-white shadow-lg">BW</div>
+        <div class="w-12 h-12 rounded-2xl bg-orangeBrand flex items-center justify-center font-extrabold text-xl text-white shadow-lg">BW</div>
         <div>
           <h1 class="text-2xl font-extrabold tracking-tight">Bite<span class="text-orangeBrand">Wise</span></h1>
-          <p class="text-xs text-slate-300" data-i18n="tagline">غذاؤك بذكاء • صحة أفضل لحياة أفضل</p>
+          <p class="text-sm text-slate-300 leading-snug" data-i18n="tagline">غذاؤك بذكاء • صحة أفضل لحياة أفضل</p>
         </div>
       </div>
 
-      <nav class="space-y-2" id="desktop-nav">
-        <button type="button" onclick="switchTab('compare')" data-tab="compare" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold transition bg-orangeBrand text-white">
+      <nav class="space-y-2.5" id="desktop-nav">
+        <button type="button" onclick="switchTab('compare')" data-tab="compare" class="nav-btn w-full flex items-center gap-3 px-4 py-3.5 rounded-xl text-base font-bold transition bg-orangeBrand text-white">
           <span>⚖️</span><span data-i18n="navCompare">المقارنة والأسعار</span>
         </button>
-        <button type="button" onclick="switchTab('recipes')" data-tab="recipes" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold transition text-slate-300 hover:bg-navyLight">
+        <button type="button" onclick="switchTab('recipes')" data-tab="recipes" class="nav-btn w-full flex items-center gap-3 px-4 py-3.5 rounded-xl text-base font-bold transition text-slate-300 hover:bg-navyLight">
           <span>🥗</span><span data-i18n="navRecipes">وصفات ومكوناتك</span>
         </button>
-        <button type="button" onclick="switchTab('budget')" data-tab="budget" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold transition text-slate-300 hover:bg-navyLight">
+        <button type="button" onclick="switchTab('budget')" data-tab="budget" class="nav-btn w-full flex items-center gap-3 px-4 py-3.5 rounded-xl text-base font-bold transition text-slate-300 hover:bg-navyLight">
           <span>👨‍👩‍👧‍👦</span><span data-i18n="navBudget">تخطيط الأسرة والميزانية</span>
         </button>
-        <button type="button" onclick="switchTab('tips')" data-tab="tips" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold transition text-slate-300 hover:bg-navyLight">
-          <span>💡</span><span data-i18n="navTips">وعي وتنبيهات ذكية</span>
+        <button type="button" onclick="switchTab('tips')" data-tab="tips" class="nav-btn w-full flex items-center gap-3 px-4 py-3.5 rounded-xl text-base font-bold transition text-slate-300 hover:bg-navyLight">
+          <span>📰</span><span data-i18n="navTips">مقالات وتنبيهات ذكية</span>
         </button>
       </nav>
     </div>
 
     <div class="space-y-3 border-t border-slate-700 pt-4">
-      <button type="button" onclick="toggleLanguage()" class="w-full py-2.5 px-4 rounded-xl bg-navyLight hover:bg-slate-700 text-sm font-bold flex items-center justify-center gap-2 transition">
+      <button type="button" onclick="toggleLanguage()" class="w-full py-3 px-4 rounded-xl bg-navyLight hover:bg-slate-700 text-base font-bold flex items-center justify-center gap-2 transition">
         <span>🌐</span><span id="lang-label-desktop">English</span>
       </button>
-      <button type="button" onclick="openVisionModal()" class="w-full py-2.5 px-4 rounded-xl border border-orangeBrand/50 text-orangeBrand hover:bg-orangeBrand/10 text-sm font-bold transition" data-i18n="visionBtn">
+      <button type="button" onclick="openVisionModal()" class="w-full py-3 px-4 rounded-xl border border-orangeBrand/50 text-orangeBrand hover:bg-orangeBrand/10 text-base font-bold transition" data-i18n="visionBtn">
         رؤية وملخص المشروع
       </button>
     </div>
@@ -80,187 +88,187 @@
   <!-- Mobile Top Header -->
   <header class="md:hidden bg-navy text-white px-4 py-3.5 flex items-center justify-between sticky top-0 z-40 shadow-md">
     <div class="flex items-center gap-2.5">
-      <div class="w-9 h-9 rounded-xl bg-orangeBrand flex items-center justify-center font-extrabold text-base">BW</div>
+      <div class="w-10 h-10 rounded-xl bg-orangeBrand flex items-center justify-center font-extrabold text-lg">BW</div>
       <div>
-        <div class="font-extrabold text-lg leading-none">Bite<span class="text-orangeBrand">Wise</span></div>
-        <div class="text-[11px] text-slate-300 mt-0.5" data-i18n="tagline">غذاؤك بذكاء • صحة أفضل لحياة أفضل</div>
+        <div class="font-extrabold text-xl leading-none">Bite<span class="text-orangeBrand">Wise</span></div>
+        <div class="text-xs text-slate-300 mt-1" data-i18n="tagline">غذاؤك بذكاء • صحة أفضل لحياة أفضل</div>
       </div>
     </div>
     <div class="flex items-center gap-2">
-      <button type="button" onclick="openVisionModal()" class="px-2.5 py-1.5 rounded-lg bg-navyLight text-orangeBrand text-xs font-bold" data-i18n="visionShort">الرؤية</button>
-      <button type="button" onclick="toggleLanguage()" class="px-2.5 py-1.5 rounded-lg bg-orangeBrand text-white text-xs font-bold" id="lang-label-mobile">EN</button>
+      <button type="button" onclick="openVisionModal()" class="px-3 py-2 rounded-xl bg-navyLight text-orangeBrand text-sm font-bold" data-i18n="visionShort">الرؤية</button>
+      <button type="button" onclick="toggleLanguage()" class="px-3 py-2 rounded-xl bg-orangeBrand text-white text-sm font-bold" id="lang-label-mobile">EN</button>
     </div>
   </header>
 
   <!-- Main Content -->
-  <main class="flex-1 p-4 md:p-8 max-w-6xl mx-auto w-full">
+  <main class="flex-1 p-4 md:p-8 max-w-6xl mx-auto w-full space-y-6">
 
     <!-- Hero Banner -->
-    <div class="bg-gradient-to-l from-navy to-navyLight text-white rounded-3xl p-6 md:p-8 mb-6 shadow-lg relative overflow-hidden">
-      <div class="max-w-3xl relative z-10">
-        <span class="inline-block px-3 py-1 rounded-full bg-orangeBrand/20 text-orangeBrand text-xs font-bold mb-3" data-i18n="heroBadge">الصحة حق للجميع • من الصغير إلى الكبير</span>
-        <h2 class="text-2xl md:text-3xl font-extrabold mb-2 leading-snug" data-i18n="heroTitle">اختر بذكاء، وازن صحتك، ووفّر ميزانيتك</h2>
-        <p class="text-slate-300 text-sm md:text-base mb-4" data-i18n="heroDesc">قارن الأسعار الغذائية والصحية، خطط وجبات أسرتك حسب ميزانيتك، واستفد من مكونات مطبخك للحد من هدر الطعام.</p>
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-          <div class="bg-white/10 backdrop-blur px-3.5 py-2.5 rounded-2xl">
-            <div class="text-[11px] text-slate-300" data-i18n="savedStatLabel">متوسط التوفير الشهري</div>
-            <div class="text-base md:text-lg font-extrabold text-green-400" id="monthly-savings-display">324 SAR</div>
+    <div class="bg-gradient-to-l from-navy to-navyLight text-white rounded-3xl p-6 md:p-8 shadow-lg relative overflow-hidden">
+      <div class="max-w-4xl relative z-10">
+        <span class="inline-block px-3.5 py-1.5 rounded-full bg-orangeBrand/20 text-orangeBrand text-sm font-bold mb-3" data-i18n="heroBadge">الصحة حق للجميع • من الصغير إلى الكبير</span>
+        <h2 class="text-2xl md:text-4xl font-extrabold mb-3 leading-snug" data-i18n="heroTitle">اختر بذكاء، وازن صحتك، ووفّر ميزانيتك</h2>
+        <p class="text-slate-200 text-base md:text-lg mb-5 leading-relaxed" data-i18n="heroDesc">قارن الأسعار الغذائية والصحية، خطط وجبات أسرتك حسب ميزانيتك، واستفد من مكونات مطبخك للحد من هدر الطعام.</p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-white/10 backdrop-blur px-4 py-3 rounded-2xl">
+            <div class="text-xs md:text-sm text-slate-300" data-i18n="savedStatLabel">متوسط التوفير الشهري</div>
+            <div class="text-lg md:text-xl font-extrabold text-green-400 mt-0.5" id="monthly-savings-display">324 SAR</div>
           </div>
-          <div class="bg-white/10 backdrop-blur px-3.5 py-2.5 rounded-2xl">
-            <div class="text-[11px] text-slate-300" data-i18n="healthScoreLabel">مؤشر التوازن الغذائي</div>
-            <div class="text-base md:text-lg font-extrabold text-orangeBrand">93%</div>
+          <div class="bg-white/10 backdrop-blur px-4 py-3 rounded-2xl">
+            <div class="text-xs md:text-sm text-slate-300" data-i18n="healthScoreLabel">مؤشر التوازن الغذائي</div>
+            <div class="text-lg md:text-xl font-extrabold text-orangeBrand mt-0.5">93%</div>
           </div>
-          <div class="bg-white/10 backdrop-blur px-3.5 py-2.5 rounded-2xl">
-            <div class="text-[11px] text-slate-300" data-i18n="selectedCalLabel">سعرات مختارة اليوم</div>
-            <div class="text-base md:text-lg font-extrabold text-amber-300" id="selected-kcal-display">0 kcal</div>
+          <div class="bg-white/10 backdrop-blur px-4 py-3 rounded-2xl">
+            <div class="text-xs md:text-sm text-slate-300" data-i18n="selectedCalLabel">سعرات مختارة اليوم</div>
+            <div class="text-lg md:text-xl font-extrabold text-amber-300 mt-0.5" id="selected-kcal-display">0 kcal</div>
           </div>
-          <div class="bg-white/10 backdrop-blur px-3.5 py-2.5 rounded-2xl">
-            <div class="text-[11px] text-slate-300" data-i18n="selectedCostLabel">تكلفة المختار</div>
-            <div class="text-base md:text-lg font-extrabold text-sky-300" id="selected-cost-display">0 SAR</div>
+          <div class="bg-white/10 backdrop-blur px-4 py-3 rounded-2xl">
+            <div class="text-xs md:text-sm text-slate-300" data-i18n="selectedCostLabel">تكلفة المختار</div>
+            <div class="text-lg md:text-xl font-extrabold text-sky-300 mt-0.5" id="selected-cost-display">0 SAR</div>
           </div>
         </div>
       </div>
     </div>
 
     <!-- Smart Alert Banner -->
-    <div id="smart-alert-box" class="mb-6 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-950 text-xs md:text-sm font-bold flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+    <div id="smart-alert-box" class="p-4 md:p-5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-950 text-sm md:text-base font-bold flex flex-col sm:flex-row sm:items-center justify-between gap-3 leading-relaxed">
       <span id="smart-alert-text">💡 اختر أي صنف من البطاقات لإضافته إلى يومك، ومقارنة سعراته وتكلفته، وتوليد قائمة مقاضي تلقائية.</span>
-      <button type="button" onclick="clearSelectedItems()" class="px-3 py-1.5 rounded-xl bg-white border border-amber-300 text-amber-900 text-xs font-extrabold shrink-0 self-start sm:self-auto" data-i18n="clearSelectionBtn">إفراغ المختار</button>
+      <button type="button" onclick="clearSelectedItems()" class="px-4 py-2 rounded-xl bg-white border border-amber-300 text-amber-900 text-sm font-extrabold shrink-0 self-start sm:self-auto" data-i18n="clearSelectionBtn">إفراغ المختار</button>
     </div>
 
     <!-- TAB 1: COMPARE -->
-    <section id="tab-compare" class="tab-section space-y-6">
+    <section id="tab-compare" class="tab-section space-y-7">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <h3 class="text-xl font-extrabold text-navy" data-i18n="compareHeading">مقارنة الخيارات الصحية والاقتصادية</h3>
-        <input type="text" id="search-input" oninput="renderCompare()" placeholder="ابحث عن وجبة، فاكهة، خضار، لحم، أو ألبان..." class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm w-full sm:w-80 focus:outline-none focus:border-orangeBrand" />
+        <h3 class="text-xl md:text-2xl font-extrabold text-navy" data-i18n="compareHeading">مقارنة الخيارات الصحية والاقتصادية</h3>
+        <input type="text" id="search-input" oninput="renderCompare()" placeholder="ابحث عن وجبة، فاكهة، خضار، لحم، أو ألبان..." class="px-4 py-3 rounded-xl border border-slate-300 bg-white text-base w-full sm:w-96 focus:outline-none focus:border-orangeBrand" />
       </div>
 
-      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1" id="category-filters">
-        <button type="button" onclick="setFilter('all')" data-cat="all" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-navy text-white shrink-0" data-i18n="catAll">الكل</button>
-        <button type="button" onclick="setFilter('meals')" data-cat="meals" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-navy border border-slate-200 shrink-0" data-i18n="catMeals">وجبات وبروتين</button>
-        <button type="button" onclick="setFilter('produce')" data-cat="produce" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-navy border border-slate-200 shrink-0" data-i18n="catProduce">خضار وفواكه</button>
-        <button type="button" onclick="setFilter('grocery')" data-cat="grocery" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-navy border border-slate-200 shrink-0" data-i18n="catGrocery">مقاضي وألبان وبقوليات</button>
-        <button type="button" onclick="setFilter('kids')" data-cat="kids" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-navy border border-slate-200 shrink-0" data-i18n="catKids">تغذية الأطفال</button>
+      <div class="flex gap-2.5 overflow-x-auto no-scrollbar pb-1" id="category-filters">
+        <button type="button" onclick="setFilter('all')" data-cat="all" class="cat-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-navy text-white shrink-0" data-i18n="catAll">الكل</button>
+        <button type="button" onclick="setFilter('meals')" data-cat="meals" class="cat-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-navy border border-slate-200 shrink-0" data-i18n="catMeals">وجبات وبروتين</button>
+        <button type="button" onclick="setFilter('produce')" data-cat="produce" class="cat-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-navy border border-slate-200 shrink-0" data-i18n="catProduce">خضار وفواكه</button>
+        <button type="button" onclick="setFilter('grocery')" data-cat="grocery" class="cat-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-navy border border-slate-200 shrink-0" data-i18n="catGrocery">مقاضي وألبان وبقوليات</button>
+        <button type="button" onclick="setFilter('kids')" data-cat="kids" class="cat-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-navy border border-slate-200 shrink-0" data-i18n="catKids">تغذية الأطفال</button>
       </div>
 
-      <div id="compare-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      <div id="compare-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
 
       <!-- Restaurant & Service Comparison Section -->
-      <div class="bg-white rounded-3xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-4">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      <div class="bg-white rounded-3xl p-5 md:p-7 border border-slate-200 shadow-sm space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
-            <h4 class="text-lg font-extrabold text-navy" data-i18n="serviceCompTitle">مقارنة المطاعم والخدمات: الطعم، الخدمة، التوصيل، والسرعة</h4>
-            <p class="text-xs text-slate-500" data-i18n="serviceCompSub">رتّب الخيارات حسب أولويتك الفورية (مؤشرات استرشادية قد تختلف حسب الحي والوقت).</p>
+            <h4 class="text-xl md:text-2xl font-extrabold text-navy" data-i18n="serviceCompTitle">مقارنة المطاعم والخدمات: الطعم، الخدمة، التوصيل، والسرعة</h4>
+            <p class="text-sm md:text-base text-slate-600 mt-1" data-i18n="serviceCompSub">رتّب الخيارات حسب أولويتك الفورية (مؤشرات استرشادية قد تختلف حسب الحي والوقت).</p>
           </div>
           <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1" id="service-sort-btns">
-            <button type="button" onclick="setServiceSort('delivery')" data-sort="delivery" class="sort-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-orangeBrand text-white shrink-0" data-i18n="sortDelivery">الأقل توصيلاً</button>
-            <button type="button" onclick="setServiceSort('speed')" data-sort="speed" class="sort-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-navy shrink-0" data-i18n="sortSpeed">الأسرع خدمة</button>
-            <button type="button" onclick="setServiceSort('taste')" data-sort="taste" class="sort-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-navy shrink-0" data-i18n="sortTaste">الأجود طعماً</button>
-            <button type="button" onclick="setServiceSort('service')" data-sort="service" class="sort-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-navy shrink-0" data-i18n="sortService">الأفضل خدمة</button>
+            <button type="button" onclick="setServiceSort('delivery')" data-sort="delivery" class="sort-btn px-4 py-2.5 rounded-xl text-sm font-extrabold bg-orangeBrand text-white shrink-0" data-i18n="sortDelivery">الأقل توصيلاً</button>
+            <button type="button" onclick="setServiceSort('speed')" data-sort="speed" class="sort-btn px-4 py-2.5 rounded-xl text-sm font-extrabold bg-slate-100 text-navy shrink-0" data-i18n="sortSpeed">الأسرع خدمة</button>
+            <button type="button" onclick="setServiceSort('taste')" data-sort="taste" class="sort-btn px-4 py-2.5 rounded-xl text-sm font-extrabold bg-slate-100 text-navy shrink-0" data-i18n="sortTaste">الأجود طعماً</button>
+            <button type="button" onclick="setServiceSort('service')" data-sort="service" class="sort-btn px-4 py-2.5 rounded-xl text-sm font-extrabold bg-slate-100 text-navy shrink-0" data-i18n="sortService">الأفضل خدمة</button>
           </div>
         </div>
         <div id="service-compare-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </div>
 
       <!-- Auto Grocery Shopping List -->
-      <div class="bg-white rounded-3xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-4">
+      <div class="bg-white rounded-3xl p-5 md:p-7 border border-slate-200 shadow-sm space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h4 class="text-lg font-extrabold text-navy" data-i18n="groceryListTitle">قائمة المقاضي الذكية المرتبة حسب الأقسام</h4>
-            <p class="text-xs text-slate-500" data-i18n="groceryListSub">تتحدث تلقائياً بناءً على اختياراتك ومكونات مطبخك وأفراد أسرتك.</p>
+            <h4 class="text-xl md:text-2xl font-extrabold text-navy" data-i18n="groceryListTitle">قائمة المقاضي الذكية المرتبة حسب الأقسام</h4>
+            <p class="text-sm md:text-base text-slate-600 mt-1" data-i18n="groceryListSub">تتحدث تلقائياً بناءً على اختياراتك ومكونات مطبخك وأفراد أسرتك.</p>
           </div>
-          <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <button type="button" onclick="copyShoppingList()" class="px-4 py-2 rounded-xl bg-navy text-white text-xs font-extrabold" id="copy-list-btn" data-i18n="copyListBtn">نسخ القائمة</button>
-            <button type="button" onclick="shareShoppingListWhatsApp()" class="px-4 py-2 rounded-xl bg-greenBrand hover:bg-green-700 text-white text-xs font-extrabold flex items-center gap-1.5 transition" id="wa-list-btn">
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button type="button" onclick="copyShoppingList()" class="px-4 py-2.5 rounded-xl bg-navy text-white text-sm font-extrabold" id="copy-list-btn" data-i18n="copyListBtn">نسخ القائمة</button>
+            <button type="button" onclick="shareShoppingListWhatsApp()" class="px-4 py-2.5 rounded-xl bg-greenBrand hover:bg-green-700 text-white text-sm font-extrabold flex items-center gap-2 transition" id="wa-list-btn">
               <span>💬</span><span data-i18n="whatsappListBtn">مشاركة واتساب</span>
             </button>
           </div>
         </div>
-        <div id="shopping-list-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        <div id="shopping-list-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
       </div>
     </section>
 
     <!-- TAB 2: RECIPES & INGREDIENTS -->
     <section id="tab-recipes" class="tab-section hidden space-y-5">
-      <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm">
-        <h3 class="text-xl font-extrabold text-navy mb-1" data-i18n="pantryTitle">ماذا يوجد في مطبخك اليوم؟</h3>
-        <p class="text-sm text-slate-500 mb-4" data-i18n="pantrySub">اختر المكونات المتوفرة لديك لنقترح لك وجبات صحية واقتصادية ونقلل هدر الطعام:</p>
-        <div class="flex flex-wrap gap-2 mb-2" id="ingredients-list"></div>
+      <div class="bg-white p-5 md:p-6 rounded-3xl border border-slate-200 shadow-sm">
+        <h3 class="text-xl md:text-2xl font-extrabold text-navy mb-1.5" data-i18n="pantryTitle">ماذا يوجد في مطبخك اليوم؟</h3>
+        <p class="text-sm md:text-base text-slate-600 mb-4" data-i18n="pantrySub">اختر المكونات المتوفرة لديك لنقترح لك وجبات صحية واقتصادية ونقلل هدر الطعام:</p>
+        <div class="flex flex-wrap gap-2.5 mb-2" id="ingredients-list"></div>
       </div>
-      <div id="recipes-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      <div id="recipes-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
     </section>
 
     <!-- TAB 3: FAMILY BUDGET PLANNER -->
     <section id="tab-budget" class="tab-section hidden space-y-5">
-      <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-5">
-        <h3 class="text-xl font-extrabold text-navy" data-i18n="budgetTitle">مخطط الأسرة والميزانية الذكي</h3>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="bg-white p-6 md:p-7 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+        <h3 class="text-xl md:text-2xl font-extrabold text-navy" data-i18n="budgetTitle">مخطط الأسرة والميزانية الذكي</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div>
-            <label class="block text-sm font-bold mb-2"><span data-i18n="familySizeLabel">عدد أفراد الأسرة:</span> <span id="family-val" class="text-orangeBrand font-extrabold">4</span></label>
+            <label class="block text-base font-bold mb-2"><span data-i18n="familySizeLabel">عدد أفراد الأسرة:</span> <span id="family-val" class="text-orangeBrand font-extrabold">4</span></label>
             <input type="range" id="family-range" min="1" max="10" value="4" oninput="calculatePlan()" class="w-full accent-orangeBrand" />
           </div>
           <div>
-            <label class="block text-sm font-bold mb-2"><span data-i18n="weeklyBudgetLabel">الميزانية الأسبوعية (ريال):</span> <span id="budget-val" class="text-greenBrand font-extrabold">450 SAR</span></label>
+            <label class="block text-base font-bold mb-2"><span data-i18n="weeklyBudgetLabel">الميزانية الأسبوعية (ريال):</span> <span id="budget-val" class="text-greenBrand font-extrabold">450 SAR</span></label>
             <input type="range" id="budget-range" min="150" max="2000" step="25" value="450" oninput="calculatePlan()" class="w-full accent-greenBrand" />
           </div>
           <div>
-            <label class="block text-sm font-bold mb-2" data-i18n="householdProfileLabel">فئة الأسرة الغالبة:</label>
-            <select id="household-profile" onchange="calculatePlan()" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold text-navy">
+            <label class="block text-base font-bold mb-2" data-i18n="householdProfileLabel">فئة الأسرة الغالبة:</label>
+            <select id="household-profile" onchange="calculatePlan()" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-base font-bold text-navy">
               <option value="mixed" data-i18n="profMixed">أسرة متنوعة (كبار وأطفال)</option>
               <option value="kids" data-i18n="profKids">تركيز على نمو الأطفال</option>
               <option value="seniors" data-i18n="profSeniors">تركيز على خفة الهضم وكبار السن</option>
             </select>
           </div>
         </div>
-        <div id="budget-result" class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2"></div>
+        <div id="budget-result" class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-base"></div>
       </div>
     </section>
 
-    <!-- TAB 4: SMART TIPS & ALERTS -->
-    <section id="tab-tips" class="tab-section hidden space-y-4">
-      <h3 class="text-xl font-extrabold text-navy" data-i18n="tipsTitle">معلومات غذائية موثوقة وتنبيهات ذكية</h3>
-      <div id="tips-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    <!-- TAB 4: SMART TIPS & ARTICLES -->
+    <section id="tab-tips" class="tab-section hidden space-y-5">
+      <h3 class="text-xl md:text-2xl font-extrabold text-navy" data-i18n="tipsTitle">مقالات وتنبيهات غذائية واقتصادية</h3>
+      <div id="tips-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
     </section>
 
   </main>
 
   <!-- Mobile Bottom Navigation -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 flex justify-around py-2 z-40 shadow-lg">
+  <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 flex justify-around py-2.5 z-40 shadow-lg">
     <button type="button" onclick="switchTab('compare')" data-tab="compare" class="m-nav-btn flex flex-col items-center text-xs font-bold text-orangeBrand">
-      <span class="text-lg">⚖️</span><span data-i18n="navCompareShort">المقارنة</span>
+      <span class="text-xl">⚖️</span><span data-i18n="navCompareShort">المقارنة</span>
     </button>
     <button type="button" onclick="switchTab('recipes')" data-tab="recipes" class="m-nav-btn flex flex-col items-center text-xs font-bold text-slate-500">
-      <span class="text-lg">🥗</span><span data-i18n="navRecipesShort">وصفاتك</span>
+      <span class="text-xl">🥗</span><span data-i18n="navRecipesShort">وصفاتك</span>
     </button>
     <button type="button" onclick="switchTab('budget')" data-tab="budget" class="m-nav-btn flex flex-col items-center text-xs font-bold text-slate-500">
-      <span class="text-lg">👨‍👩‍👧‍👦</span><span data-i18n="navBudgetShort">الميزانية</span>
+      <span class="text-xl">👨‍👩‍👧‍👦</span><span data-i18n="navBudgetShort">الميزانية</span>
     </button>
     <button type="button" onclick="switchTab('tips')" data-tab="tips" class="m-nav-btn flex flex-col items-center text-xs font-bold text-slate-500">
-      <span class="text-lg">💡</span><span data-i18n="navTipsShort">تنبيهات</span>
+      <span class="text-xl">📰</span><span data-i18n="navTipsShort">مقالات</span>
     </button>
   </nav>
 
   <!-- Vision, Mission & Project Summary Modal -->
   <div id="vision-modal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 md:p-8 shadow-2xl space-y-4 relative max-h-[90vh] overflow-y-auto">
-      <button type="button" onclick="closeVisionModal()" class="absolute top-4 end-4 w-8 h-8 rounded-full bg-slate-100 font-bold text-slate-600">✕</button>
-      <div class="inline-block px-3 py-1 rounded-full bg-orangeBrand/15 text-orangeBrand text-xs font-extrabold">BiteWise</div>
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 md:p-8 shadow-2xl space-y-4 relative max-h-[90vh] overflow-y-auto">
+      <button type="button" onclick="closeVisionModal()" class="absolute top-4 end-4 w-9 h-9 rounded-full bg-slate-100 font-bold text-slate-600 text-base">✕</button>
+      <div class="inline-block px-3.5 py-1 rounded-full bg-orangeBrand/15 text-orangeBrand text-sm font-extrabold">BiteWise</div>
       <h3 class="text-2xl font-extrabold text-navy" data-i18n="modalTitle">غذاؤك بذكاء • صحة أفضل لحياة أفضل</h3>
-      <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
+      <div class="space-y-3 text-base text-slate-700 leading-relaxed">
         <p><strong class="text-navy" data-i18n="visionHeading">رؤيتنا:</strong> <span data-i18n="visionText">جعل التغذية الصحية خياراً متاحاً للجميع، وليس امتيازاً لفئة محددة، انطلاقاً من إيماننا بأن الصحة حق للجميع، من الصغير إلى الكبير، ومن الغني إلى الفقير.</span></p>
         <p><strong class="text-navy" data-i18n="missionHeading">رسالتنا:</strong> <span data-i18n="missionText">توظيف التقنية لتسهيل الوصول إلى غذاء صحي ومناسب اقتصادياً، وتعزيز الوعي الغذائي، والمساهمة في بناء مجتمع أكثر صحة واستدامة.</span></p>
-        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
-          <div class="font-extrabold text-navy" data-i18n="summaryHeading">ملخص المشروع:</div>
-          <p class="text-xs text-slate-600" data-i18n="summaryProblem"><strong>التحدي:</strong> ارتفاع تكاليف الغذاء الصحي وصعوبة الموازنة بين الجودة والسعرات والميزانية وتقليل هدر الطعام.</p>
-          <p class="text-xs text-slate-600" data-i18n="summarySolution"><strong>الحل:</strong> منصة ذكية ثنائية اللغة تقارن الأسعار والسعرات، تقترح وصفات من مكونات المطبخ، وتولد قائمة مقاضي ومخطط ميزانية للأسرة.</p>
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="font-extrabold text-navy text-base" data-i18n="summaryHeading">ملخص المشروع:</div>
+          <p class="text-sm md:text-base text-slate-600" data-i18n="summaryProblem"><strong>التحدي:</strong> ارتفاع تكاليف الغذاء الصحي وصعوبة الموازنة بين الجودة والسعرات والميزانية وتقليل هدر الطعام.</p>
+          <p class="text-sm md:text-base text-slate-600" data-i18n="summarySolution"><strong>الحل:</strong> منصة ذكية ثنائية اللغة تقارن الأسعار والسعرات، تقترح وصفات من مكونات المطبخ، وتولد قائمة مقاضي ومخطط ميزانية للأسرة.</p>
         </div>
       </div>
-      <button type="button" onclick="closeVisionModal()" class="w-full py-3 rounded-xl bg-navy text-white font-bold" data-i18n="closeBtn">إغلاق</button>
+      <button type="button" onclick="closeVisionModal()" class="w-full py-3 rounded-xl bg-navy text-white text-base font-bold" data-i18n="closeBtn">إغلاق</button>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = 'bitewise_state_v2';
+    const STORAGE_KEY = 'bitewise_state_v3';
     const defaultState = {
       lang: 'ar',
       filter: 'all',
@@ -295,11 +303,11 @@
         navCompare: 'المقارنة والأسعار',
         navRecipes: 'وصفات ومكوناتك',
         navBudget: 'تخطيط الأسرة والميزانية',
-        navTips: 'وعي وتنبيهات ذكية',
+        navTips: 'مقالات وتنبيهات ذكية',
         navCompareShort: 'المقارنة',
         navRecipesShort: 'وصفاتك',
         navBudgetShort: 'الميزانية',
-        navTipsShort: 'تنبيهات',
+        navTipsShort: 'مقالات',
         visionBtn: 'رؤية وملخص المشروع',
         visionShort: 'الرؤية',
         heroBadge: 'الصحة حق للجميع • من الصغير إلى الكبير',
@@ -342,7 +350,7 @@
         profMixed: 'أسرة متنوعة (كبار وأطفال)',
         profKids: 'تركيز على نمو الأطفال',
         profSeniors: 'تركيز على خفة الهضم وكبار السن',
-        tipsTitle: 'معلومات غذائية موثوقة وتنبيهات ذكية',
+        tipsTitle: 'مقالات وتنبيهات غذائية واقتصادية',
         modalTitle: 'غذاؤك بذكاء • صحة أفضل لحياة أفضل',
         visionHeading: 'رؤيتنا:',
         visionText: 'جعل التغذية الصحية خياراً متاحاً للجميع، وليس امتيازاً لفئة محددة، انطلاقاً من إيماننا بأن الصحة حق للجميع، من الصغير إلى الكبير، ومن الغني إلى الفقير.',
@@ -364,11 +372,11 @@
         navCompare: 'Compare & Prices',
         navRecipes: 'Recipes & Your Pantry',
         navBudget: 'Family & Budget Planner',
-        navTips: 'Smart Tips & Alerts',
+        navTips: 'Articles & Smart Tips',
         navCompareShort: 'Compare',
         navRecipesShort: 'Recipes',
         navBudgetShort: 'Budget',
-        navTipsShort: 'Tips',
+        navTipsShort: 'Articles',
         visionBtn: 'Vision & Project Summary',
         visionShort: 'Vision',
         heroBadge: 'Health Is a Right for All • Young & Old',
@@ -411,7 +419,7 @@
         profMixed: 'Mixed Household (Adults & Kids)',
         profKids: 'Kids Growth Focus',
         profSeniors: 'Light Digestion & Seniors Focus',
-        tipsTitle: 'Trusted Nutrition Tips & Smart Alerts',
+        tipsTitle: 'Smart Food & Budget Articles',
         modalTitle: 'Eat Smart • Better Health for a Better Life',
         visionHeading: 'Our Vision:',
         visionText: 'Making healthy nutrition accessible to everyone rather than a privilege for a few, grounded in the belief that health is a right for all—young and old, rich and poor.',
@@ -453,7 +461,7 @@
       {
         id: 's1', icon: '🔥',
         arName: 'نموذج مطعم مشويات ودجاج سريع', enName: 'Quick Grill & Chicken Model',
-        arNote: 'مناسب للوجبات السريعة اليومية مع توفر فروع متعددة.', enNote: ' suited for everyday meals with broad branch coverage.',
+        arNote: 'مناسب للوجبات السريعة اليومية مع توفر فروع متعددة.', enNote: 'Suited for everyday meals with broad branch coverage.',
         taste: 9.2, service: 8.8, delivery: 9, speed: 24
       },
       {
@@ -527,24 +535,24 @@
 
     const tipsList = [
       {
-        icon: '🏷️', arTitle: 'اقرأ قائمة المكونات لا الشعارات الأمامية فقط', enTitle: 'Read Ingredients, Not Just Front Claims',
-        arBody: 'المنتج المكتوب عليه "طبيعي" أو "للأطفال" قد يحتوي على سكريات مضافة عالية؛ قارن السكر والألياف لكل 100 غرام.',
-        enBody: 'Labels saying "natural" or "kids" can still hide high sugar; compare sugar and fiber per 100g.'
+        icon: '🏷️', arTitle: 'مقال سريع: اقرأ المكونات لا الشعارات فقط', enTitle: 'Quick Read: Check Ingredients Beyond Claims',
+        arBody: 'العبارات الجذابة في واجهة المنتج لا تغني عن مقارنة السكر والألياف والبروتين لكل 100 غرام؛ اختر ما يخدم صحتك وميزانيتك فعلاً.',
+        enBody: 'Front-of-pack claims do not replace checking sugar, fiber, and protein per 100g so your choice matches health and budget.'
       },
       {
-        icon: '🧊', arTitle: 'قاعدة الأولوية للمخزون قبل التسوق', enTitle: 'Shop Your Pantry Before Buying More',
-        arBody: 'تحقق من الثلاجة والخزانة قبل كتابة قائمة التسوق لتقليل هدر الطعام وتوفير ما يصل إلى 20% من الفاتورة.',
-        enBody: 'Check fridge and pantry staples first to cut food waste and save up to 20% on groceries.'
+        icon: '🧊', arTitle: 'مقال سريع: كيف تقلل فاتورة السوبرماركت؟', enTitle: 'Quick Read: Cut Your Supermarket Bill',
+        arBody: 'ابدأ بمراجعة الثلاجة والخزانة أولاً، ثم التزم بقائمة مقسمة وشاركها عبر واتساب لتجنب الشراء العشوائي وهدر الطعام.',
+        enBody: 'Check fridge and pantry staples first, stick to a categorized list, and share via WhatsApp to curb impulse buys and waste.'
       },
       {
-        icon: '🫘', arTitle: 'البقوليات والحبوب الكاملة حليف الميزانية والصحة', enTitle: 'Legumes & Whole Grains Boost Health and Budget',
-        arBody: 'دمج العدس والحمص والشوفان مع البروتين الحيواني يرفع القيمة الغذائية ويخفض تكلفة الوجبة.',
-        enBody: 'Pairing lentils, chickpeas, and oats with lean protein raises nutrition while lowering meal cost.'
+        icon: '🫘', arTitle: 'مقال سريع: متى يوفّر المطبخ المنزلي أكثر؟', enTitle: 'Quick Read: When Home Cooking Saves Most',
+        arBody: 'عندما تجمع بين البقوليات والحبوب الكاملة والخضار الموسمية للأسرة تحصل على وجبات مشبعة ومغذية بتكلفة أقل من الطلب الفردي المتكرر.',
+        enBody: 'Combining legumes, whole grains, and seasonal produce for family meals delivers filling nutrition at lower cost than frequent solo orders.'
       },
       {
-        icon: '🧒', arTitle: 'تغذية الأطفال تبدأ بالقدوة والاختيارات الذكية', enTitle: 'Kids Nutrition Starts with Smart Everyday Swaps',
-        arBody: 'استبدال العصائر المحلاة بالماء والفاكهة الكاملة يحمي صحة الأسنان والطاقة اليومية للأطفال.',
-        enBody: 'Swapping sugary drinks for water and whole fruit protects kids’ energy and dental health.'
+        icon: '🧒', arTitle: 'مقال سريع: تغذية الأطفال بذكاء يومي', enTitle: 'Quick Read: Smart Daily Kids Nutrition',
+        arBody: 'اجعل الفواكه الطازجة والحليب والبيض والشوفان خيارات متاحة بسهولة، وقلل المشروبات المحلاة لدعم تركيز الأطفال ونموهم.',
+        enBody: 'Keep fresh fruit, milk, eggs, and oats easy to reach while cutting sugary drinks to support kids’ steady energy and growth.'
       }
     ];
 
@@ -556,8 +564,8 @@
       document.querySelectorAll('.nav-btn').forEach(btn => {
         const active = btn.getAttribute('data-tab') === tabName;
         btn.className = active
-          ? 'nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold transition bg-orangeBrand text-white'
-          : 'nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold transition text-slate-300 hover:bg-navyLight';
+          ? 'nav-btn w-full flex items-center gap-3 px-4 py-3.5 rounded-xl text-base font-bold transition bg-orangeBrand text-white'
+          : 'nav-btn w-full flex items-center gap-3 px-4 py-3.5 rounded-xl text-base font-bold transition text-slate-300 hover:bg-navyLight';
       });
 
       document.querySelectorAll('.m-nav-btn').forEach(btn => {
@@ -578,8 +586,8 @@
       document.querySelectorAll('.cat-btn').forEach(btn => {
         const active = btn.getAttribute('data-cat') === cat;
         btn.className = active
-          ? 'cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-navy text-white shrink-0'
-          : 'cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-navy border border-slate-200 shrink-0';
+          ? 'cat-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-navy text-white shrink-0'
+          : 'cat-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-navy border border-slate-200 shrink-0';
       });
       renderCompare();
     }
@@ -590,8 +598,8 @@
       document.querySelectorAll('.sort-btn').forEach(btn => {
         const active = btn.getAttribute('data-sort') === sortKey;
         btn.className = active
-          ? 'sort-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-orangeBrand text-white shrink-0'
-          : 'sort-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-navy shrink-0';
+          ? 'sort-btn px-4 py-2.5 rounded-xl text-sm font-extrabold bg-orangeBrand text-white shrink-0'
+          : 'sort-btn px-4 py-2.5 rounded-xl text-sm font-extrabold bg-slate-100 text-navy shrink-0';
       });
       renderServiceComparison();
     }
@@ -609,32 +617,32 @@
       });
 
       grid.innerHTML = sorted.map(opt => `
-        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-          <div class="flex items-start justify-between gap-2">
-            <div class="flex items-center gap-2.5">
-              <span class="w-10 h-10 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-xl">${opt.icon}</span>
+        <div class="p-4 md:p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3.5">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span class="w-11 h-11 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-2xl shrink-0">${opt.icon}</span>
               <div>
-                <h5 class="font-extrabold text-navy text-sm">${state.lang === 'ar' ? opt.arName : opt.enName}</h5>
-                <p class="text-xs text-slate-500">${state.lang === 'ar' ? opt.arNote : opt.enNote}</p>
+                <h5 class="font-extrabold text-navy text-base md:text-lg">${state.lang === 'ar' ? opt.arName : opt.enName}</h5>
+                <p class="text-sm text-slate-600 leading-relaxed">${state.lang === 'ar' ? opt.arNote : opt.enNote}</p>
               </div>
             </div>
           </div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-            <div class="bg-white p-2.5 rounded-xl border border-slate-200/80">
-              <div class="text-[11px] text-slate-500">${t.tasteLabel}</div>
-              <div class="font-extrabold text-navy">⭐ ${opt.taste}/10</div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-sm">
+            <div class="bg-white p-3 rounded-xl border border-slate-200/80">
+              <div class="text-xs text-slate-500">${t.tasteLabel}</div>
+              <div class="font-extrabold text-navy text-base mt-0.5">⭐ ${opt.taste}/10</div>
             </div>
-            <div class="bg-white p-2.5 rounded-xl border border-slate-200/80">
-              <div class="text-[11px] text-slate-500">${t.serviceLabel}</div>
-              <div class="font-extrabold text-navy">🤝 ${opt.service}/10</div>
+            <div class="bg-white p-3 rounded-xl border border-slate-200/80">
+              <div class="text-xs text-slate-500">${t.serviceLabel}</div>
+              <div class="font-extrabold text-navy text-base mt-0.5">🤝 ${opt.service}/10</div>
             </div>
-            <div class="bg-white p-2.5 rounded-xl border border-slate-200/80">
-              <div class="text-[11px] text-slate-500">${t.deliveryLabel}</div>
-              <div class="font-extrabold text-greenBrand">🛵 ${opt.delivery} SAR</div>
+            <div class="bg-white p-3 rounded-xl border border-slate-200/80">
+              <div class="text-xs text-slate-500">${t.deliveryLabel}</div>
+              <div class="font-extrabold text-greenBrand text-base mt-0.5">🛵 ${opt.delivery} SAR</div>
             </div>
-            <div class="bg-white p-2.5 rounded-xl border border-slate-200/80">
-              <div class="text-[11px] text-slate-500">${t.speedLabel}</div>
-              <div class="font-extrabold text-orangeBrand">⚡ ${opt.speed} ${t.minUnit}</div>
+            <div class="bg-white p-3 rounded-xl border border-slate-200/80">
+              <div class="text-xs text-slate-500">${t.speedLabel}</div>
+              <div class="font-extrabold text-orangeBrand text-base mt-0.5">⚡ ${opt.speed} ${t.minUnit}</div>
             </div>
           </div>
         </div>
@@ -736,25 +744,25 @@
         return `
           <div class="bg-white rounded-2xl p-5 border ${isAdded ? 'border-orangeBrand ring-2 ring-orangeBrand/20' : 'border-slate-200'} shadow-sm flex flex-col justify-between space-y-4">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-2.5">
-                <div class="flex items-center gap-2">
-                  <span class="w-10 h-10 rounded-2xl bg-slate-100 flex items-center justify-center text-xl">${item.icon}</span>
-                  ${item.badge ? `<span class="px-2.5 py-1 rounded-full bg-green-100 text-greenBrand text-[11px] font-bold">${t.smartChoice}</span>` : ''}
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-11 h-11 rounded-2xl bg-slate-100 flex items-center justify-center text-2xl">${item.icon}</span>
+                  ${item.badge ? `<span class="px-3 py-1 rounded-full bg-green-100 text-greenBrand text-xs font-bold">${t.smartChoice}</span>` : ''}
                 </div>
-                <span class="text-xs font-extrabold text-orangeBrand">${t.healthScore}: ${item.score}%</span>
+                <span class="text-sm font-extrabold text-orangeBrand">${t.healthScore}: ${item.score}%</span>
               </div>
-              <h4 class="font-extrabold text-navy text-base mb-1">${state.lang === 'ar' ? item.arTitle : item.enTitle}</h4>
-              <p class="text-xs text-slate-500 leading-relaxed">${state.lang === 'ar' ? item.arSub : item.enSub}</p>
+              <h4 class="font-extrabold text-navy text-lg mb-1.5 leading-snug">${state.lang === 'ar' ? item.arTitle : item.enTitle}</h4>
+              <p class="text-sm text-slate-600 leading-relaxed">${state.lang === 'ar' ? item.arSub : item.enSub}</p>
             </div>
             <div class="space-y-3 pt-3 border-t border-slate-100">
-              <div class="flex items-center justify-between">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
                 <div class="flex items-baseline gap-2">
-                  <span class="text-lg font-extrabold text-navy">${item.price} SAR</span>
-                  <span class="text-xs text-slate-400 line-through">${item.oldPrice} SAR</span>
+                  <span class="text-xl font-extrabold text-navy">${item.price} SAR</span>
+                  <span class="text-sm text-slate-400 line-through">${item.oldPrice} SAR</span>
                 </div>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-navy text-xs font-bold">🔥 ${item.kcal} ${t.calUnit}</span>
+                <span class="px-3 py-1 rounded-lg bg-slate-100 text-navy text-sm font-bold">🔥 ${item.kcal} ${t.calUnit}</span>
               </div>
-              <button type="button" onclick="toggleSelectItem(${item.id})" class="w-full py-2 rounded-xl text-xs font-extrabold transition ${isAdded ? 'bg-greenBrand text-white' : 'bg-slate-100 hover:bg-orangeBrand hover:text-white text-navy'}">
+              <button type="button" onclick="toggleSelectItem(${item.id})" class="w-full py-2.5 rounded-xl text-sm font-extrabold transition ${isAdded ? 'bg-greenBrand text-white' : 'bg-slate-100 hover:bg-orangeBrand hover:text-white text-navy'}">
                 ${isAdded ? t.addedItem : t.addItem}
               </button>
             </div>
@@ -828,9 +836,9 @@
       const sections = getShoppingSections();
 
       container.innerHTML = sections.map(sec => `
-        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-          <div class="font-extrabold text-navy text-xs">${state.lang === 'ar' ? sec.arName : sec.enName}</div>
-          <ul class="space-y-1 text-xs text-slate-700">
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+          <div class="font-extrabold text-navy text-base">${state.lang === 'ar' ? sec.arName : sec.enName}</div>
+          <ul class="space-y-1.5 text-sm md:text-base text-slate-700 leading-relaxed">
             ${sec.uniqueItems.length ? sec.uniqueItems.map(x => `<li>• ${x}</li>`).join('') : `<li class="text-slate-400">${state.lang === 'ar' ? 'لا توجد عناصر بعد' : 'No items yet'}</li>`}
           </ul>
         </div>
@@ -872,7 +880,7 @@
 
       poolEl.innerHTML = ingredientsPool.map(ing => {
         const active = state.ingredients.includes(ing.id);
-        return `<button type="button" onclick="toggleIngredient('${ing.id}')" class="px-3.5 py-1.5 rounded-full text-xs font-bold border transition flex items-center gap-1.5 ${active ? 'bg-orangeBrand text-white border-orangeBrand' : 'bg-slate-50 text-navy border-slate-200'}"><span>${ing.icon}</span><span>${state.lang === 'ar' ? ing.ar : ing.en}</span></button>`;
+        return `<button type="button" onclick="toggleIngredient('${ing.id}')" class="px-4 py-2 rounded-full text-sm font-bold border transition flex items-center gap-1.5 ${active ? 'bg-orangeBrand text-white border-orangeBrand' : 'bg-slate-50 text-navy border-slate-200'}"><span>${ing.icon}</span><span>${state.lang === 'ar' ? ing.ar : ing.en}</span></button>`;
       }).join('');
 
       const sorted = [...recipesList].sort((a, b) => {
@@ -884,16 +892,16 @@
       gridEl.innerHTML = sorted.map(r => {
         const matches = r.ing.filter(i => state.ingredients.includes(i)).length;
         return `
-          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-2">
-            <div class="flex items-center justify-between text-xs font-bold">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-2.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap text-sm font-bold">
               <span class="text-greenBrand">${t.matchedIng}: ${matches}/${r.ing.length}</span>
               <span class="text-orangeBrand">${r.cost} • ${r.time} • 🔥 ${r.kcal} ${t.calUnit}</span>
             </div>
-            <div class="flex items-center gap-2">
-              <span class="text-xl">${r.icon}</span>
-              <h4 class="font-extrabold text-navy text-base">${state.lang === 'ar' ? r.arTitle : r.enTitle}</h4>
+            <div class="flex items-center gap-2.5">
+              <span class="text-2xl">${r.icon}</span>
+              <h4 class="font-extrabold text-navy text-lg">${state.lang === 'ar' ? r.arTitle : r.enTitle}</h4>
             </div>
-            <p class="text-xs text-slate-600 leading-relaxed">${state.lang === 'ar' ? r.arDesc : r.enDesc}</p>
+            <p class="text-sm md:text-base text-slate-600 leading-relaxed">${state.lang === 'ar' ? r.arDesc : r.enDesc}</p>
           </div>
         `;
       }).join('');
@@ -932,10 +940,10 @@
       const resEl = document.getElementById('budget-result');
       if (resEl) {
         resEl.innerHTML = state.lang === 'ar'
-          ? `<p class="font-extrabold text-navy">متوسط الإنفاق اليومي للفرد: <span class="text-orangeBrand">${perPersonDay} ريال</span></p>
-             <p class="text-sm text-slate-600">${profileNoteAr} تغطية ${state.family} أفراد بتوفير تقديري نحو <strong>${estMonthlySave} ريال</strong> شهرياً.</p>`
-          : `<p class="font-extrabold text-navy">Avg. Daily Spend per Person: <span class="text-orangeBrand">${perPersonDay} SAR</span></p>
-             <p class="text-sm text-slate-600">${profileNoteEn} Covers ${state.family} members with roughly <strong>${estMonthlySave} SAR</strong> estimated monthly savings.</p>`;
+          ? `<p class="font-extrabold text-navy text-lg">متوسط الإنفاق اليومي للفرد: <span class="text-orangeBrand">${perPersonDay} ريال</span></p>
+             <p class="text-base text-slate-600 leading-relaxed">${profileNoteAr} تغطية ${state.family} أفراد بتوفير تقديري نحو <strong>${estMonthlySave} ريال</strong> شهرياً.</p>`
+          : `<p class="font-extrabold text-navy text-lg">Avg. Daily Spend per Person: <span class="text-orangeBrand">${perPersonDay} SAR</span></p>
+             <p class="text-base text-slate-600 leading-relaxed">${profileNoteEn} Covers ${state.family} members with roughly <strong>${estMonthlySave} SAR</strong> estimated monthly savings.</p>`;
       }
       renderShoppingList();
     }
@@ -944,12 +952,12 @@
       const grid = document.getElementById('tips-grid');
       if (!grid) return;
       grid.innerHTML = tipsList.map(tip => `
-        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-2">
-          <div class="flex items-center gap-2">
-            <span class="text-xl">${tip.icon}</span>
-            <h4 class="font-extrabold text-navy text-base">${state.lang === 'ar' ? tip.arTitle : tip.enTitle}</h4>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-2.5">
+          <div class="flex items-center gap-2.5">
+            <span class="text-2xl">${tip.icon}</span>
+            <h4 class="font-extrabold text-navy text-lg">${state.lang === 'ar' ? tip.arTitle : tip.enTitle}</h4>
           </div>
-          <p class="text-sm text-slate-600 leading-relaxed">${state.lang === 'ar' ? tip.arBody : tip.enBody}</p>
+          <p class="text-sm md:text-base text-slate-600 leading-relaxed">${state.lang === 'ar' ? tip.arBody : tip.enBody}</p>
         </div>
       `).join('');
     }
