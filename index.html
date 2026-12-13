@@ -223,11 +223,11 @@
 
     <!-- TAB 4: SMART TIPS & ARTICLES -->
     <section id="tab-tips" class="tab-section hidden space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
         <h3 class="text-lg md:text-xl font-extrabold text-navy" data-i18n="tipsTitle">مقالات وتنبيهات غذائية واقتصادية</h3>
-        <div class="flex items-center gap-2">
-          <span id="tips-auto-status" class="text-xs md:text-sm font-bold text-greenBrand">🔄 تحديث تلقائي نشط</span>
-          <button type="button" id="toggle-auto-tips-btn" class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-navy text-xs md:text-sm font-extrabold">إيقاف التحديث</button>
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <span id="tips-auto-status" class="px-3 py-1 rounded-full bg-green-50 border border-green-200 text-xs md:text-sm font-extrabold text-greenBrand">🔄 تحديث تلقائي نشط (5 ث)</span>
+          <button type="button" id="toggle-auto-tips-btn" class="px-3.5 py-1.5 rounded-xl bg-navy text-white text-xs md:text-sm font-extrabold">إيقاف التحديث</button>
         </div>
       </div>
       <div id="tips-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
@@ -271,7 +271,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'bitewise_clean_v2';
+    const STORAGE_KEY = 'bitewise_clean_v3';
     const defaultState = {
       lang: 'ar',
       tab: 'compare',
@@ -537,4 +537,491 @@
         const isActive = btn.getAttribute('data-tab') === tabName;
         btn.className = isActive
           ? 'nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition bg-orangeBrand text-white'
-          : 'nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition text-slate-
+          : 'nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition text-slate-300 hover:bg-navyLight';
+      });
+
+      document.querySelectorAll('.m-nav-btn').forEach((btn) => {
+        const isActive = btn.getAttribute('data-tab') === tabName;
+        btn.className = isActive
+          ? 'm-nav-btn flex flex-col items-center text-xs font-bold text-orangeBrand'
+          : 'm-nav-btn flex flex-col items-center text-xs font-bold text-slate-600';
+      });
+    }
+
+    function setFilter(cat) {
+      state.filter = cat;
+      saveState();
+      document.querySelectorAll('.cat-btn').forEach((btn) => {
+        const isActive = btn.getAttribute('data-cat') === cat;
+        btn.className = isActive
+          ? 'cat-btn px-4 py-2 rounded-xl text-xs md:text-sm font-bold bg-navy text-white shrink-0'
+          : 'cat-btn px-4 py-2 rounded-xl text-xs md:text-sm font-bold bg-white text-navy border border-slate-200 shrink-0';
+      });
+      renderCompare();
+    }
+
+    function setServiceSort(sortKey) {
+      state.serviceSort = sortKey;
+      saveState();
+      document.querySelectorAll('.sort-btn').forEach((btn) => {
+        const isActive = btn.getAttribute('data-sort') === sortKey;
+        btn.className = isActive
+          ? 'sort-btn px-3.5 py-2 rounded-xl text-xs md:text-sm font-extrabold bg-orangeBrand text-white shrink-0'
+          : 'sort-btn px-3.5 py-2 rounded-xl text-xs md:text-sm font-extrabold bg-slate-100 text-navy shrink-0';
+      });
+      renderServiceComparison();
+    }
+
+    function toggleSelectItem(id) {
+      if (state.selectedIds.includes(id)) {
+        state.selectedIds = state.selectedIds.filter((x) => x !== id);
+      } else {
+        state.selectedIds.push(id);
+      }
+      saveState();
+      updateSelectionStats();
+      renderCompare();
+      renderShoppingList();
+    }
+
+    function clearSelectedItems() {
+      state.selectedIds = [];
+      saveState();
+      updateSelectionStats();
+      renderCompare();
+      renderShoppingList();
+    }
+
+    function updateSelectionStats() {
+      const chosen = compareItems.filter((i) => state.selectedIds.includes(i.id));
+      const totalKcal = chosen.reduce((s, i) => s + i.kcal, 0);
+      const totalCost = chosen.reduce((s, i) => s + i.price, 0);
+      const totalSaved = chosen.reduce((s, i) => s + Math.max(0, i.oldPrice - i.price), 0);
+
+      const kcalEl = document.getElementById('selected-kcal-display');
+      const costEl = document.getElementById('selected-cost-display');
+      const alertEl = document.getElementById('smart-alert-text');
+
+      if (kcalEl) kcalEl.textContent = totalKcal + ' kcal';
+      if (costEl) costEl.textContent = totalCost + ' SAR';
+      if (!alertEl) return;
+
+      if (chosen.length === 0) {
+        alertEl.textContent = state.lang === 'ar'
+          ? '💡 اختر أي صنف من البطاقات لإضافته إلى يومك، ومقارنة سعراته وتكلفته، وتوليد قائمة مقاضي تلقائية.'
+          : '💡 Select any card to add it to your day, track calories and cost, and generate a categorized grocery list.';
+      } else if (totalKcal > 1400) {
+        alertEl.textContent = state.lang === 'ar'
+          ? `⚠️ إجمالي السعرات المختارة (${totalKcal} kcal) مرتفع نسبياً لوجبات متفرقة؛ يُنصح بموازنته بخضار ورقية أو فواكه منخفضة السعرات (وفّرت ${totalSaved} SAR مقارنة بالبدائل الأعلى سعراً).`
+          : `⚠️ Selected calories (${totalKcal} kcal) are relatively high; balance them with lower-calorie greens or fruit (saved ${totalSaved} SAR vs. higher-priced options).`;
+      } else {
+        alertEl.textContent = state.lang === 'ar'
+          ? `✅ اختيار متوازن: ${chosen.length} أصناف بإجمالي ${totalKcal} kcal وتكلفة ${totalCost} SAR (توفير تقديري ${totalSaved} SAR).`
+          : `✅ Balanced pick: ${chosen.length} items totaling ${totalKcal} kcal and ${totalCost} SAR (est. savings ${totalSaved} SAR).`;
+      }
+    }
+
+    function renderCompare() {
+      const grid = document.getElementById('compare-grid');
+      if (!grid) return;
+      const q = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
+
+      const filtered = compareItems.filter((item) => {
+        const matchCat = state.filter === 'all' || item.cat === state.filter;
+        const title = (state.lang === 'ar' ? item.arTitle : item.enTitle).toLowerCase();
+        const sub = (state.lang === 'ar' ? item.arSub : item.enSub).toLowerCase();
+        return matchCat && (!q || title.includes(q) || sub.includes(q));
+      });
+
+      grid.innerHTML = filtered.map((item) => {
+        const isAdded = state.selectedIds.includes(item.id);
+        return `
+          <div class="bg-white rounded-2xl p-5 border ${isAdded ? 'border-orangeBrand ring-2 ring-orangeBrand/20' : 'border-slate-200'} shadow-sm flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <div class="flex items-center gap-2">
+                  <span class="w-10 h-10 rounded-2xl bg-slate-100 flex items-center justify-center text-xl">${item.icon}</span>
+                  ${item.badge ? `<span class="px-2.5 py-1 rounded-full bg-green-100 text-greenBrand text-xs font-bold">${t().smartChoice}</span>` : ''}
+                </div>
+                <span class="text-xs md:text-sm font-extrabold text-orangeBrand">${t().healthScore}: ${item.score}%</span>
+              </div>
+              <h4 class="font-extrabold text-navy text-base md:text-lg mb-1 leading-snug">${state.lang === 'ar' ? item.arTitle : item.enTitle}</h4>
+              <p class="text-sm md:text-base text-slate-700 font-semibold leading-relaxed">${state.lang === 'ar' ? item.arSub : item.enSub}</p>
+            </div>
+            <div class="space-y-3 pt-3 border-t border-slate-100">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-baseline gap-2 flex-wrap">
+                  <span class="text-lg md:text-xl font-extrabold text-navy">${item.price} SAR</span>
+                  <span class="text-sm font-bold text-rose-700 bg-rose-50 px-2 py-0.5 rounded-md line-through">${t().oldPriceLabel}: ${item.oldPrice} SAR</span>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-navy text-xs md:text-sm font-bold">🔥 ${item.kcal} ${t().calUnit}</span>
+              </div>
+              <button type="button" data-select-id="${item.id}" class="select-item-btn w-full py-2 rounded-xl text-xs md:text-sm font-extrabold transition ${isAdded ? 'bg-greenBrand text-white' : 'bg-slate-100 hover:bg-orangeBrand hover:text-white text-navy'}">
+                ${isAdded ? t().addedItem : t().addItem}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.select-item-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          toggleSelectItem(Number(btn.getAttribute('data-select-id')));
+        });
+      });
+    }
+
+    function renderServiceComparison() {
+      const grid = document.getElementById('service-compare-grid');
+      if (!grid) return;
+
+      const sorted = [...serviceOptions].sort((a, b) => {
+        if (state.serviceSort === 'delivery') return a.delivery - b.delivery;
+        if (state.serviceSort === 'speed') return a.speed - b.speed;
+        if (state.serviceSort === 'taste') return b.taste - a.taste;
+        return b.service - a.service;
+      });
+
+      grid.innerHTML = sorted.map((opt) => `
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-10 h-10 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-xl shrink-0">${opt.icon}</span>
+            <div>
+              <h5 class="font-extrabold text-navy text-base">${state.lang === 'ar' ? opt.arName : opt.enName}</h5>
+              <p class="text-sm text-slate-700 font-semibold leading-relaxed">${state.lang === 'ar' ? opt.arNote : opt.enNote}</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs md:text-sm">
+            <div class="bg-white p-2.5 rounded-xl border border-slate-200/80">
+              <div class="text-xs text-slate-600">${t().tasteLabel}</div>
+              <div class="font-extrabold text-navy text-sm mt-0.5">⭐ ${opt.taste}/10</div>
+            </div>
+            <div class="bg-white p-2.5 rounded-xl border border-slate-200/80">
+              <div class="text-xs text-slate-600">${t().serviceLabel}</div>
+              <div class="font-extrabold text-navy text-sm mt-0.5">🤝 ${opt.service}/10</div>
+            </div>
+            <div class="bg-white p-2.5 rounded-xl border border-slate-200/80">
+              <div class="text-xs text-slate-600">${t().deliveryLabel}</div>
+              <div class="font-extrabold text-greenBrand text-sm mt-0.5">🛵 ${opt.delivery} SAR</div>
+            </div>
+            <div class="bg-white p-2.5 rounded-xl border border-slate-200/80">
+              <div class="text-xs text-slate-600">${t().speedLabel}</div>
+              <div class="font-extrabold text-orangeBrand text-sm mt-0.5">⚡ ${opt.speed} ${t().minUnit}</div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function getShoppingSections() {
+      const chosen = compareItems.filter((i) => state.selectedIds.includes(i.id));
+      return [
+        {
+          arName: '🥬 خضار وفواكه',
+          enName: '🥬 Fruits & Veggies',
+          items: [
+            ...chosen.filter((i) => i.group === 'produce').map((i) => state.lang === 'ar' ? i.arTitle : i.enTitle),
+            ...state.ingredients.filter((x) => ['طماطم', 'بطاطس'].includes(x))
+          ]
+        },
+        {
+          arName: '🍗 بروتينات وأسماك وبيض',
+          enName: '🍗 Protein, Fish & Eggs',
+          items: [
+            ...chosen.filter((i) => i.group === 'protein').map((i) => state.lang === 'ar' ? i.arTitle : i.enTitle),
+            ...state.ingredients.filter((x) => ['بيض', 'دجاج', 'تونة'].includes(x))
+          ]
+        },
+        {
+          arName: '🫘 بقوليات وحبوب',
+          enName: '🫘 Legumes & Grains',
+          items: [
+            ...chosen.filter((i) => i.group === 'legumes' || i.group === 'grains').map((i) => state.lang === 'ar' ? i.arTitle : i.enTitle),
+            ...state.ingredients.filter((x) => ['عدس', 'شوفان', 'رز', 'فول'].includes(x))
+          ]
+        },
+        {
+          arName: '🥛 ألبان واحتياج الأسرة',
+          enName: '🥛 Dairy & Family Pack',
+          items: [
+            ...chosen.filter((i) => i.group === 'dairy').map((i) => state.lang === 'ar' ? i.arTitle : i.enTitle),
+            state.lang === 'ar' ? `حصة أسبوعية لـ ${state.family} أفراد` : `Weekly portion for ${state.family} members`
+          ]
+        }
+      ].map((sec) => ({ ...sec, uniqueItems: [...new Set(sec.items)] }));
+    }
+
+    function buildFormattedShoppingText() {
+      const sections = getShoppingSections();
+      const header = state.lang === 'ar'
+        ? `🛒 قائمة مقاضي BiteWise (${state.family} أفراد):`
+        : `🛒 BiteWise Grocery List (${state.family} members):`;
+
+      const body = sections.map((sec) => {
+        const title = state.lang === 'ar' ? sec.arName : sec.enName;
+        const lines = sec.uniqueItems.length
+          ? sec.uniqueItems.map((x) => `• ${x}`).join('\n')
+          : `• ${state.lang === 'ar' ? 'لا توجد عناصر بعد' : 'No items yet'}`;
+        return `${title}\n${lines}`;
+      }).join('\n\n');
+
+      return `${header}\n\n${body}`;
+    }
+
+    function renderShoppingList() {
+      const container = document.getElementById('shopping-list-container');
+      if (!container) return;
+      const sections = getShoppingSections();
+
+      container.innerHTML = sections.map((sec) => `
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="font-extrabold text-navy text-sm md:text-base">${state.lang === 'ar' ? sec.arName : sec.enName}</div>
+          <ul class="space-y-1 text-sm md:text-base font-semibold text-slate-700 leading-relaxed">
+            ${sec.uniqueItems.length ? sec.uniqueItems.map((x) => `<li>• ${x}</li>`).join('') : `<li class="text-slate-400">${state.lang === 'ar' ? 'لا توجد عناصر بعد' : 'No items yet'}</li>`}
+          </ul>
+        </div>
+      `).join('');
+    }
+
+    function toggleIngredient(id) {
+      if (state.ingredients.includes(id)) {
+        state.ingredients = state.ingredients.filter((x) => x !== id);
+      } else {
+        state.ingredients.push(id);
+      }
+      saveState();
+      renderRecipes();
+      renderShoppingList();
+    }
+
+    function renderRecipes() {
+      const poolEl = document.getElementById('ingredients-list');
+      const gridEl = document.getElementById('recipes-grid');
+      if (!poolEl || !gridEl) return;
+
+      poolEl.innerHTML = ingredientsPool.map((ing) => {
+        const active = state.ingredients.includes(ing.id);
+        return `<button type="button" data-ing="${ing.id}" class="ing-btn px-3.5 py-1.5 rounded-full text-xs md:text-sm font-bold border transition flex items-center gap-1.5 ${active ? 'bg-orangeBrand text-white border-orangeBrand' : 'bg-slate-50 text-navy border-slate-200'}"><span>${ing.icon}</span><span>${state.lang === 'ar' ? ing.ar : ing.en}</span></button>`;
+      }).join('');
+
+      poolEl.querySelectorAll('.ing-btn').forEach((btn) => {
+        btn.addEventListener('click', () => toggleIngredient(btn.getAttribute('data-ing')));
+      });
+
+      const sorted = [...recipesList].sort((a, b) => {
+        const matchA = a.ing.filter((i) => state.ingredients.includes(i)).length;
+        const matchB = b.ing.filter((i) => state.ingredients.includes(i)).length;
+        return matchB - matchA;
+      });
+
+      gridEl.innerHTML = sorted.map((r) => {
+        const matches = r.ing.filter((i) => state.ingredients.includes(i)).length;
+        return `
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-2">
+            <div class="flex items-center justify-between gap-2 flex-wrap text-xs md:text-sm font-bold">
+              <span class="text-greenBrand">${t().matchedIng}: ${matches}/${r.ing.length}</span>
+              <span class="text-orangeBrand">${r.cost} • ${r.time} • 🔥 ${r.kcal} ${t().calUnit}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-xl">${r.icon}</span>
+              <h4 class="font-extrabold text-navy text-base md:text-lg">${state.lang === 'ar' ? r.arTitle : r.enTitle}</h4>
+            </div>
+            <p class="text-sm md:text-base text-slate-700 font-semibold leading-relaxed">${state.lang === 'ar' ? r.arDesc : r.enDesc}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function calculatePlan() {
+      const famRange = document.getElementById('family-range');
+      const budRange = document.getElementById('budget-range');
+      const profSel = document.getElementById('household-profile');
+
+      if (famRange) state.family = Number(famRange.value);
+      if (budRange) state.budget = Number(budRange.value);
+      if (profSel) state.profile = profSel.value;
+      saveState();
+
+      const famVal = document.getElementById('family-val');
+      const budVal = document.getElementById('budget-val');
+      const savEl = document.getElementById('monthly-savings-display');
+
+      if (famVal) famVal.textContent = state.family;
+      if (budVal) budVal.textContent = state.budget + ' SAR';
+
+      const perPersonDay = (state.budget / 7 / state.family).toFixed(1);
+      const saveRate = state.profile === 'kids' ? 0.16 : 0.18;
+      const estMonthlySave = Math.round(state.budget * 4 * saveRate);
+      if (savEl) savEl.textContent = estMonthlySave + ' SAR';
+
+      const profileNoteAr = state.profile === 'kids'
+        ? 'مع تعزيز الحليب والبيض والشوفان والفاكهة لنمو الأطفال وتقليل السكريات.'
+        : state.profile === 'seniors'
+          ? 'مع التركيز على الشوربات، الخضار المطهوة، والبروتين خفيف الهضم.'
+          : 'بتوزيع أسبوعي متوازن يجمع بين البقوليات، الخضار الموسمية، والبروتين.';
+
+      const profileNoteEn = state.profile === 'kids'
+        ? 'Prioritizing milk, eggs, oats, and fruit for kids’ growth with less added sugar.'
+        : state.profile === 'seniors'
+          ? 'Focusing on soups, steamed vegetables, and easy-to-digest protein.'
+          : 'Balanced weekly split combining legumes, seasonal produce, and quality protein.';
+
+      const resEl = document.getElementById('budget-result');
+      if (resEl) {
+        resEl.innerHTML = state.lang === 'ar'
+          ? `<p class="font-extrabold text-navy text-base md:text-lg">متوسط الإنفاق اليومي للفرد: <span class="text-orangeBrand">${perPersonDay} ريال</span></p>
+             <p class="text-sm md:text-base text-slate-700 font-semibold leading-relaxed">${profileNoteAr} تغطية ${state.family} أفراد بتوفير تقديري نحو <strong>${estMonthlySave} ريال</strong> شهرياً.</p>`
+          : `<p class="font-extrabold text-navy text-base md:text-lg">Avg. Daily Spend per Person: <span class="text-orangeBrand">${perPersonDay} SAR</span></p>
+             <p class="text-sm md:text-base text-slate-700 font-semibold leading-relaxed">${profileNoteEn} Covers ${state.family} members with roughly <strong>${estMonthlySave} SAR</strong> estimated monthly savings.</p>`;
+      }
+      renderShoppingList();
+    }
+
+    function cycleTipsNow() {
+      tipsOffset = (tipsOffset + 1) % tipsList.length;
+      renderTips();
+    }
+
+    function stopAutoTips() {
+      if (autoTipsTimer) {
+        clearInterval(autoTipsTimer);
+        autoTipsTimer = null;
+      }
+    }
+
+    function startAutoTips() {
+      stopAutoTips();
+      if (!autoTipsEnabled) return;
+      autoTipsTimer = setInterval(() => {
+        cycleTipsNow();
+      }, 5000);
+    }
+
+    function renderTips() {
+      const grid = document.getElementById('tips-grid');
+      const statusEl = document.getElementById('tips-auto-status');
+      const toggleBtn = document.getElementById('toggle-auto-tips-btn');
+      if (!grid) return;
+
+      if (statusEl) {
+        statusEl.textContent = autoTipsEnabled
+          ? (state.lang === 'ar' ? '🔄 تحديث تلقائي نشط (5 ث)' : '🔄 Auto-refresh active (5s)')
+          : (state.lang === 'ar' ? '⏸️ التحديث متوقف' : '⏸️ Auto-refresh paused');
+      }
+      if (toggleBtn) {
+        toggleBtn.textContent = autoTipsEnabled
+          ? (state.lang === 'ar' ? 'إيقاف التحديث' : 'Pause Auto')
+          : (state.lang === 'ar' ? 'تشغيل التحديث' : 'Resume Auto');
+      }
+
+      const orderedTips = tipsList.map((_, idx) => tipsList[(idx + tipsOffset) % tipsList.length]);
+
+      grid.innerHTML = orderedTips.map((tip, i) => `
+        <div class="bg-white rounded-2xl p-5 border ${i === 0 ? 'border-orangeBrand ring-2 ring-orangeBrand/20' : 'border-slate-200'} shadow-sm space-y-2 transition">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xl">${tip.icon}</span>
+              <h4 class="font-extrabold text-navy text-base md:text-lg">${state.lang === 'ar' ? tip.arTitle : tip.enTitle}</h4>
+            </div>
+            ${i === 0 ? `<span class="px-2.5 py-0.5 rounded-full bg-orangeBrand/15 text-orangeBrand text-xs font-extrabold">${state.lang === 'ar' ? 'محدّث الآن' : 'Just Updated'}</span>` : ''}
+          </div>
+          <p class="text-sm md:text-base text-slate-700 font-semibold leading-relaxed">${state.lang === 'ar' ? tip.arBody : tip.enBody}</p>
+        </div>
+      `).join('');
+
+      grid.onmouseenter = () => stopAutoTips();
+      grid.onmouseleave = () => startAutoTips();
+    }
+
+    function bindEvents() {
+      document.querySelectorAll('.nav-btn, .m-nav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+      });
+
+      document.querySelectorAll('.cat-btn').forEach((btn) => {
+        btn.addEventListener('click', () => setFilter(btn.getAttribute('data-cat')));
+      });
+
+      document.querySelectorAll('.sort-btn').forEach((btn) => {
+        btn.addEventListener('click', () => setServiceSort(btn.getAttribute('data-sort')));
+      });
+
+      document.getElementById('search-input')?.addEventListener('input', renderCompare);
+      document.getElementById('clear-selection-btn')?.addEventListener('click', clearSelectedItems);
+
+      const handleLangToggle = () => {
+        state.lang = state.lang === 'ar' ? 'en' : 'ar';
+        saveState();
+        renderAll();
+      };
+      document.getElementById('lang-btn-desktop')?.addEventListener('click', handleLangToggle);
+      document.getElementById('lang-btn-mobile')?.addEventListener('click', handleLangToggle);
+
+      const modal = document.getElementById('vision-modal');
+      const openModal = () => modal?.classList.remove('hidden');
+      const closeModal = () => modal?.classList.add('hidden');
+
+      document.getElementById('vision-btn-desktop')?.addEventListener('click', openModal);
+      document.getElementById('vision-btn-mobile')?.addEventListener('click', openModal);
+      document.getElementById('close-vision-btn')?.addEventListener('click', closeModal);
+      document.getElementById('close-vision-footer-btn')?.addEventListener('click', closeModal);
+
+      document.getElementById('copy-list-btn')?.addEventListener('click', (e) => {
+        const text = buildFormattedShoppingText();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => {});
+        }
+        const btn = e.currentTarget;
+        const orig = btn.textContent;
+        btn.textContent = t().copiedListBtn;
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      });
+
+      document.getElementById('wa-list-btn')?.addEventListener('click', () => {
+        const encoded = encodeURIComponent(buildFormattedShoppingText());
+        window.open(`https://wa.me/?text=${encoded}`, '_blank', 'noopener,noreferrer');
+      });
+
+      document.getElementById('toggle-auto-tips-btn')?.addEventListener('click', () => {
+        autoTipsEnabled = !autoTipsEnabled;
+        if (autoTipsEnabled) {
+          cycleTipsNow();
+          startAutoTips();
+        } else {
+          stopAutoTips();
+        }
+        renderTips();
+      });
+
+      document.getElementById('family-range')?.addEventListener('input', calculatePlan);
+      document.getElementById('budget-range')?.addEventListener('input', calculatePlan);
+      document.getElementById('household-profile')?.addEventListener('change', calculatePlan);
+    }
+
+    function renderAll() {
+      const famRange = document.getElementById('family-range');
+      const budRange = document.getElementById('budget-range');
+      const profSel = document.getElementById('household-profile');
+
+      if (famRange) famRange.value = state.family;
+      if (budRange) budRange.value = state.budget;
+      if (profSel) profSel.value = state.profile;
+
+      applyLanguage();
+      switchTab(state.tab);
+      setFilter(state.filter);
+      setServiceSort(state.serviceSort);
+      updateSelectionStats();
+      renderRecipes();
+      calculatePlan();
+      renderTips();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      bindEvents();
+      renderAll();
+      startAutoTips();
+    });
+  </script>
+</body>
+</html>
