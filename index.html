@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BiteWise | غذاؤك بذكاء - صحة أفضل لحياة أفضل</title>
   <meta name="theme-color" content="#0B1F3A" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -32,14 +32,14 @@
     }
   </script>
   <style>
-    html { font-size: 19px; }
-    @media (min-width: 768px) { html { font-size: 20px; } }
+    html { font-size: 21px; }
+    @media (min-width: 768px) { html { font-size: 22px; } }
     body {
       font-family: 'Cairo', sans-serif;
       background-color: #F8FAFC;
       color: #0B1F3A;
       font-size: 1rem;
-      line-height: 1.8;
+      line-height: 1.85;
     }
     html[lang="en"] body { font-family: 'Plus Jakarta Sans', sans-serif; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -158,7 +158,7 @@
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div class="space-y-1.5">
             <h4 class="text-xl md:text-2xl font-extrabold text-navy" data-i18n="serviceCompTitle">مقارنة المطاعم والخدمات: الطعم، الخدمة، التوصيل، والسرعة</h4>
-            <p class="text-base md:text-lg text-slate-700 font-semibold leading-relaxed" data-i18n="serviceCompSub">رتّب الخيارات حسب أولويتك الفورية (مؤشرات استرشادية قد تختلف حسب الحي والوقت).</p>
+            <p class="text-base md:text-lg text-slate-700 font-bold leading-relaxed" data-i18n="serviceCompSub">رتّب الخيارات حسب أولويتك الفورية (مؤشرات استرشادية قد تختلف حسب الحي والوقت).</p>
           </div>
           <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1" id="service-sort-btns">
             <button type="button" onclick="setServiceSort('delivery')" data-sort="delivery" class="sort-btn px-4 py-2.5 rounded-xl text-sm md:text-base font-extrabold bg-orangeBrand text-white shrink-0" data-i18n="sortDelivery">الأقل توصيلاً</button>
@@ -175,7 +175,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="space-y-1.5">
             <h4 class="text-xl md:text-2xl font-extrabold text-navy" data-i18n="groceryListTitle">قائمة المقاضي الذكية المرتبة حسب الأقسام</h4>
-            <p class="text-base md:text-lg text-slate-700 font-semibold leading-relaxed" data-i18n="groceryListSub">تتحدث تلقائياً بناءً على اختياراتك ومكونات مطبخك وأفراد أسرتك.</p>
+            <p class="text-base md:text-lg text-slate-700 font-bold leading-relaxed" data-i18n="groceryListSub">تتحدث تلقائياً بناءً على اختياراتك ومكونات مطبخك وأفراد أسرتك.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2.5 shrink-0">
             <button type="button" onclick="copyShoppingList()" class="px-4 py-2.5 rounded-xl bg-navy text-white text-sm md:text-base font-extrabold" id="copy-list-btn" data-i18n="copyListBtn">نسخ القائمة</button>
@@ -192,7 +192,7 @@
     <section id="tab-recipes" class="tab-section hidden space-y-5">
       <div class="bg-white p-5 md:p-6 rounded-3xl border border-slate-200 shadow-sm space-y-2">
         <h3 class="text-xl md:text-2xl font-extrabold text-navy" data-i18n="pantryTitle">ماذا يوجد في مطبخك اليوم؟</h3>
-        <p class="text-base md:text-lg text-slate-700 font-semibold leading-relaxed mb-3" data-i18n="pantrySub">اختر المكونات المتوفرة لديك لنقترح لك وجبات صحية واقتصادية ونقلل هدر الطعام:</p>
+        <p class="text-base md:text-lg text-slate-700 font-bold leading-relaxed mb-3" data-i18n="pantrySub">اختر المكونات المتوفرة لديك لنقترح لك وجبات صحية واقتصادية ونقلل هدر الطعام:</p>
         <div class="flex flex-wrap gap-2.5 pt-1" id="ingredients-list"></div>
       </div>
       <div id="recipes-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
@@ -268,7 +268,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'bitewise_state_v4';
+    const STORAGE_KEY = 'bitewise_state_v5';
     const defaultState = {
       lang: 'ar',
       filter: 'all',
@@ -362,6 +362,7 @@
         closeBtn: 'إغلاق',
         smartChoice: 'خيار أذكى وأوفر',
         healthScore: 'تقييم الصحة',
+        oldPriceLabel: 'السابق',
         matchedIng: 'مكونات متوفرة',
         calUnit: 'سعرة حرارية',
         addItem: '+ أضف ليومي',
@@ -431,6 +432,7 @@
         closeBtn: 'Close',
         smartChoice: 'Smarter & Cheaper Pick',
         healthScore: 'Health Score',
+        oldPriceLabel: 'Was',
         matchedIng: 'Matched Ingredients',
         calUnit: 'kcal',
         addItem: '+ Add to Day',
@@ -623,7 +625,7 @@
               <span class="w-12 h-12 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-2xl shrink-0">${opt.icon}</span>
               <div>
                 <h5 class="font-extrabold text-navy text-lg">${state.lang === 'ar' ? opt.arName : opt.enName}</h5>
-                <p class="text-base text-slate-700 font-semibold leading-relaxed">${state.lang === 'ar' ? opt.arNote : opt.enNote}</p>
+                <p class="text-base text-slate-700 font-bold leading-relaxed">${state.lang === 'ar' ? opt.arNote : opt.enNote}</p>
               </div>
             </div>
           </div>
@@ -752,13 +754,13 @@
                 <span class="text-sm md:text-base font-extrabold text-orangeBrand">${t.healthScore}: ${item.score}%</span>
               </div>
               <h4 class="font-extrabold text-navy text-lg md:text-xl mb-1.5 leading-snug">${state.lang === 'ar' ? item.arTitle : item.enTitle}</h4>
-              <p class="text-base text-slate-700 font-semibold leading-relaxed">${state.lang === 'ar' ? item.arSub : item.enSub}</p>
+              <p class="text-base md:text-lg text-slate-700 font-bold leading-relaxed">${state.lang === 'ar' ? item.arSub : item.enSub}</p>
             </div>
             <div class="space-y-3 pt-3 border-t border-slate-100">
               <div class="flex items-center justify-between gap-2 flex-wrap">
-                <div class="flex items-baseline gap-2">
-                  <span class="text-xl font-extrabold text-navy">${item.price} SAR</span>
-                  <span class="text-sm md:text-base text-slate-400 line-through">${item.oldPrice} SAR</span>
+                <div class="flex items-baseline gap-2.5 flex-wrap">
+                  <span class="text-xl md:text-2xl font-extrabold text-navy">${item.price} SAR</span>
+                  <span class="text-base font-bold text-rose-700 bg-rose-50 px-2 py-0.5 rounded-md line-through">${t.oldPriceLabel}: ${item.oldPrice} SAR</span>
                 </div>
                 <span class="px-3 py-1 rounded-lg bg-slate-100 text-navy text-sm md:text-base font-bold">🔥 ${item.kcal} ${t.calUnit}</span>
               </div>
@@ -838,7 +840,7 @@
       container.innerHTML = sections.map(sec => `
         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
           <div class="font-extrabold text-navy text-base md:text-lg">${state.lang === 'ar' ? sec.arName : sec.enName}</div>
-          <ul class="space-y-1.5 text-base font-semibold text-slate-700 leading-relaxed">
+          <ul class="space-y-1.5 text-base font-bold text-slate-700 leading-relaxed">
             ${sec.uniqueItems.length ? sec.uniqueItems.map(x => `<li>• ${x}</li>`).join('') : `<li class="text-slate-400">${state.lang === 'ar' ? 'لا توجد عناصر بعد' : 'No items yet'}</li>`}
           </ul>
         </div>
@@ -901,7 +903,7 @@
               <span class="text-2xl">${r.icon}</span>
               <h4 class="font-extrabold text-navy text-lg md:text-xl">${state.lang === 'ar' ? r.arTitle : r.enTitle}</h4>
             </div>
-            <p class="text-base text-slate-700 font-semibold leading-relaxed">${state.lang === 'ar' ? r.arDesc : r.enDesc}</p>
+            <p class="text-base text-slate-700 font-bold leading-relaxed">${state.lang === 'ar' ? r.arDesc : r.enDesc}</p>
           </div>
         `;
       }).join('');
@@ -941,9 +943,9 @@
       if (resEl) {
         resEl.innerHTML = state.lang === 'ar'
           ? `<p class="font-extrabold text-navy text-lg md:text-xl">متوسط الإنفاق اليومي للفرد: <span class="text-orangeBrand">${perPersonDay} ريال</span></p>
-             <p class="text-base md:text-lg text-slate-700 font-semibold leading-relaxed">${profileNoteAr} تغطية ${state.family} أفراد بتوفير تقديري نحو <strong>${estMonthlySave} ريال</strong> شهرياً.</p>`
+             <p class="text-base md:text-lg text-slate-700 font-bold leading-relaxed">${profileNoteAr} تغطية ${state.family} أفراد بتوفير تقديري نحو <strong>${estMonthlySave} ريال</strong> شهرياً.</p>`
           : `<p class="font-extrabold text-navy text-lg md:text-xl">Avg. Daily Spend per Person: <span class="text-orangeBrand">${perPersonDay} SAR</span></p>
-             <p class="text-base md:text-lg text-slate-700 font-semibold leading-relaxed">${profileNoteEn} Covers ${state.family} members with roughly <strong>${estMonthlySave} SAR</strong> estimated monthly savings.</p>`;
+             <p class="text-base md:text-lg text-slate-700 font-bold leading-relaxed">${profileNoteEn} Covers ${state.family} members with roughly <strong>${estMonthlySave} SAR</strong> estimated monthly savings.</p>`;
       }
       renderShoppingList();
     }
@@ -957,7 +959,7 @@
             <span class="text-2xl">${tip.icon}</span>
             <h4 class="font-extrabold text-navy text-lg md:text-xl">${state.lang === 'ar' ? tip.arTitle : tip.enTitle}</h4>
           </div>
-          <p class="text-base text-slate-700 font-semibold leading-relaxed">${state.lang === 'ar' ? tip.arBody : tip.enBody}</p>
+          <p class="text-base text-slate-700 font-bold leading-relaxed">${state.lang === 'ar' ? tip.arBody : tip.enBody}</p>
         </div>
       `).join('');
     }
