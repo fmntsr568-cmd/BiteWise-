@@ -221,7 +221,7 @@
         savedStatLabel: 'متوسط التوفير الشهري',
         healthScoreLabel: 'مؤشر التوازن الغذائي',
         compareHeading: 'مقارنة الخيارات الصحية والاقتصادية',
-        searchPlaceholder: 'ابحث عن وجبة أو منتج...',
+        searchPlaceholder: 'ابحث عن وجبة أو منتج أو فاكهة أو لحم...',
         catAll: 'الكل',
         catMeals: 'وجبات صحية',
         catGrocery: 'مقاضي وسوبرماركت',
@@ -240,7 +240,8 @@
         closeBtn: 'إغلاق',
         smartChoice: 'خيار أذكى وأوفر',
         healthScore: 'تقييم الصحة',
-        matchedIng: 'مكونات متوفرة'
+        matchedIng: 'مكونات متوفرة',
+        calUnit: 'سعرة حرارية'
       },
       en: {
         tagline: 'Eat Smart • Better Health for a Better Life',
@@ -260,7 +261,7 @@
         savedStatLabel: 'Avg. Monthly Savings',
         healthScoreLabel: 'Nutrition Balance Index',
         compareHeading: 'Healthy & Economical Comparisons',
-        searchPlaceholder: 'Search a meal or grocery item...',
+        searchPlaceholder: 'Search any meal, grocery, fruit, or protein...',
         catAll: 'All',
         catMeals: 'Healthy Meals',
         catGrocery: 'Groceries',
@@ -279,47 +280,27 @@
         closeBtn: 'Close',
         smartChoice: 'Smarter & Cheaper Pick',
         healthScore: 'Health Score',
-        matchedIng: 'Matched Ingredients'
+        matchedIng: 'Matched Ingredients',
+        calUnit: 'kcal'
       }
     };
 
     const compareItems = [
-      {
-        id: 1, cat: 'meals',
-        arTitle: 'وجبة دجاج مشوي + أرز بني وسلطة', enTitle: 'Grilled Chicken + Brown Rice & Salad',
-        arSub: 'بديل صحي ومشبع مقارنة بالوجبات السريعة المقلية', enSub: 'Filling healthy alternative vs. deep-fried fast food',
-        price: 22, oldPrice: 36, score: 94, badge: true
-      },
-      {
-        id: 2, cat: 'grocery',
-        arTitle: 'شوفان كامل + حليب طازج وموز', enTitle: 'Rolled Oats + Fresh Milk & Banana',
-        arSub: 'فطور غني بالألياف والبروتين بتكلفة منخفضة جداً', enSub: 'High-fiber, high-protein breakfast at low cost',
-        price: 11, oldPrice: 24, score: 96, badge: true
-      },
-      {
-        id: 3, cat: 'kids',
-        arTitle: 'أصابع تفاح وجزر + زبادي طبيعي', enTitle: 'Apple & Carrot Sticks + Plain Yogurt',
-        arSub: 'سناك مدرسي صحي بدون سكريات مضافة أو ألوان', enSub: 'Healthy school snack with zero added sugar or dyes',
-        price: 9, oldPrice: 18, score: 95, badge: true
-      },
-      {
-        id: 4, cat: 'grocery',
-        arTitle: 'عدس أحمر وحمص مجفف (حزمة الأسرة)', enTitle: 'Red Lentils & Chickpeas (Family Pack)',
-        arSub: 'بروتين نباتي عالي الجودة يدعم ميزانية الأسرة طوال الأسبوع', enSub: 'Quality plant protein that stretches weekly family budgets',
-        price: 14, oldPrice: 28, score: 93, badge: true
-      },
-      {
-        id: 5, cat: 'meals',
-        arTitle: 'تونة طبيعية بالماء + خبز حبوب كاملة وخضار', enTitle: 'Water-Packed Tuna + Whole Grain & Veggies',
-        arSub: 'وجبة سريعة غنية بأوميغا 3 ومناسبة للدوام والدراسة', enSub: 'Quick omega-3 meal ideal for work and study days',
-        price: 16, oldPrice: 29, score: 90, badge: false
-      },
-      {
-        id: 6, cat: 'kids',
-        arTitle: 'فطائر شوفان وبيض بالسبانخ للأطفال', enTitle: 'Kids Oat, Egg & Spinach Mini Pancakes',
-        arSub: 'تغذي الصغار بالحديد والبروتين بشكل محبب وسهل', enSub: 'Kid-friendly iron and protein boost made easy',
-        price: 12, oldPrice: 23, score: 92, badge: true
-      }
+      { id: 1, cat: 'meals', arTitle: 'وجبة دجاج مشوي + أرز بني وسلطة', enTitle: 'Grilled Chicken + Brown Rice & Salad', arSub: 'بديل صحي ومشبع مقارنة بالوجبات السريعة المقلية', enSub: 'Filling healthy alternative vs. deep-fried fast food', price: 22, oldPrice: 36, score: 94, kcal: 480, badge: true },
+      { id: 2, cat: 'meals', arTitle: 'تونة طبيعية بالماء + خبز حبوب كاملة وخضار', enTitle: 'Water-Packed Tuna + Whole Grain & Veggies', arSub: 'وجبة سريعة غنية بأوميغا 3 ومناسبة للدوام والدراسة', enSub: 'Quick omega-3 meal ideal for work and study days', price: 16, oldPrice: 29, score: 90, kcal: 390, badge: false },
+      { id: 3, cat: 'meals', arTitle: 'سمك مشوي بالفرن + بطاطس مشوية وبروكلي', enTitle: 'Baked Fish + Roasted Potatoes & Broccoli', arSub: 'بروتين بحري خفيف وألياف غنية بدون زيوت زائدة', enSub: 'Light seafood protein and rich fiber with minimal oil', price: 25, oldPrice: 42, score: 95, kcal: 430, badge: true },
+      { id: 4, cat: 'meals', arTitle: 'كبدة أو لحم بقري خالي الدهن + خضار مطهوة', enTitle: 'Lean Beef or Liver + Steamed Vegetables', arSub: 'مصدر قوي للحديد وفيتامين ب12 لدعم النشاط', enSub: 'Strong iron and vitamin B12 source for daily energy', price: 24, oldPrice: 38, score: 91, kcal: 410, badge: true },
+      { id: 5, cat: 'meals', arTitle: 'فول مدمس بزيت الزيتون والليمون + خبز أسمر', enTitle: 'Fava Beans with Olive Oil & Lemon + Brown Bread', arSub: 'فطور أو عشاء شعبي اقتصادي ومشبع لساعات طويلة', enSub: 'Classic budget-friendly meal with lasting satiety', price: 8, oldPrice: 16, score: 92, kcal: 350, badge: true },
+      { id: 6, cat: 'grocery', arTitle: 'شوفان كامل + حليب طازج وموز', enTitle: 'Rolled Oats + Fresh Milk & Banana', arSub: 'فطور غني بالألياف والبروتين بتكلفة منخفضة جداً', enSub: 'High-fiber, high-protein breakfast at low cost', price: 11, oldPrice: 24, score: 96, kcal: 340, badge: true },
+      { id: 7, cat: 'grocery', arTitle: 'عدس أحمر وحمص مجفف (حزمة الأسرة)', enTitle: 'Red Lentils & Chickpeas (Family Pack)', arSub: 'بروتين نباتي عالي الجودة يدعم ميزانية الأسرة طوال الأسبوع', enSub: 'Quality plant protein that stretches weekly family budgets', price: 14, oldPrice: 28, score: 93, kcal: 360, badge: true },
+      { id: 8, cat: 'grocery', arTitle: 'بيض بلدي أو طازج (طبق 30 حبة)', enTitle: 'Fresh Eggs Tray (30 Eggs)', arSub: 'أحد أكثر مصادر البروتين الكامل اقتصادية وتنوعاً', enSub: 'One of the most economical and versatile complete proteins', price: 21, oldPrice: 29, score: 94, kcal: 155, badge: true },
+      { id: 9, cat: 'grocery', arTitle: 'خضار موسمية مشكلة (طماطم، خيار، كوسا، جزر)', enTitle: 'Seasonal Mixed Veggies (Tomato, Cucumber, Zucchini, Carrot)', arSub: 'سلة خضار طازجة للسلطات والطبخ اليومي بأقل تكلفة', enSub: 'Fresh produce basket for salads and daily cooking at low cost', price: 15, oldPrice: 25, score: 97, kcal: 65, badge: true },
+      { id: 10, cat: 'grocery', arTitle: 'فواكه يومية (تفاح، برتقال، موز، تمر)', enTitle: 'Everyday Fruits (Apple, Orange, Banana, Dates)', arSub: 'تحلية طبيعية غنية بالفيتامينات ومضادات الأكسدة', enSub: 'Natural sweet choice packed with vitamins and antioxidants', price: 18, oldPrice: 30, score: 95, kcal: 110, badge: true },
+      { id: 11, cat: 'grocery', arTitle: 'زبادي يوناني أو طبيعي قليل الدسم + مكسرات نيئة', enTitle: 'Low-Fat Plain Yogurt + Raw Nuts', arSub: 'كالسيوم وبروتين ودهون نافعة للوجبات الخفيفة', enSub: 'Calcium, protein, and healthy fats for smart snacking', price: 17, oldPrice: 27, score: 92, kcal: 240, badge: false },
+      { id: 12, cat: 'kids', arTitle: 'أصابع تفاح وجزر + زبادي طبيعي', enTitle: 'Apple & Carrot Sticks + Plain Yogurt', arSub: 'سناك مدرسي صحي بدون سكريات مضافة أو ألوان', enSub: 'Healthy school snack with zero added sugar or dyes', price: 9, oldPrice: 18, score: 95, kcal: 190, badge: true },
+      { id: 13, cat: 'kids', arTitle: 'فطائر شوفان وبيض بالسبانخ للأطفال', enTitle: 'Kids Oat, Egg & Spinach Mini Pancakes', arSub: 'تغذي الصغار بالحديد والبروتين بشكل محبب وسهل', enSub: 'Kid-friendly iron and protein boost made easy', price: 12, oldPrice: 23, score: 92, kcal: 260, badge: true },
+      { id: 14, cat: 'kids', arTitle: 'ساندويتش جبن قريش أو لبنة خفيفة + خيار', enTitle: 'Light Labneh or Cottage Cheese Sandwich + Cucumber', arSub: 'وجبة خفيفة ومغذية للمدرسة أو بعد اللعب', enSub: 'Light, nutritious snack for school or playtime', price: 8, oldPrice: 15, score: 90, kcal: 220, badge: true },
+      { id: 15, cat: 'kids', arTitle: 'حليب طازج + تمر معجون وشوفان للأطفال', enTitle: 'Fresh Milk + Mashed Dates & Oats Bowl', arSub: 'طاقة طبيعية ومعادن داعمة للنمو دون سكريات مكررة', enSub: 'Natural energy and growth minerals without refined sugar', price: 10, oldPrice: 19, score: 93, kcal: 280, badge: true }
     ];
 
     const ingredientsPool = [
@@ -328,27 +309,48 @@
       { id: 'بيض', ar: 'بيض', en: 'Eggs' },
       { id: 'شوفان', ar: 'شوفان', en: 'Oats' },
       { id: 'بطاطس', ar: 'بطاطس', en: 'Potatoes' },
-      { id: 'رز', ar: 'رز', en: 'Rice' }
+      { id: 'رز', ar: 'رز', en: 'Rice' },
+      { id: 'دجاج', ar: 'دجاج', en: 'Chicken' },
+      { id: 'تونة', ar: 'تونة', en: 'Tuna' },
+      { id: 'فول', ar: 'فول', en: 'Fava Beans' }
     ];
 
     const recipesList = [
       {
         arTitle: 'شوربة العدس والطماطم الذهبية', enTitle: 'Golden Lentil & Tomato Soup',
-        ing: ['عدس', 'طماطم'], cost: '8 SAR', time: '20 min',
+        ing: ['عدس', 'طماطم'], cost: '8 SAR', time: '20 min', kcal: 290,
         arDesc: 'وجبة دافئة ومغذية غنية بالبروتين والحديد واقتصادية جداً للأسرة.',
         enDesc: 'Warm, iron- and protein-rich family meal that is very budget-friendly.'
       },
       {
         arTitle: 'عجة البيض بالخضار والبطاطس المشوية', enTitle: 'Veggie Egg Frittata & Roasted Potatoes',
-        ing: ['بيض', 'بطاطس', 'طماطم'], cost: '10 SAR', time: '25 min',
+        ing: ['بيض', 'بطاطس', 'طماطم'], cost: '10 SAR', time: '25 min', kcal: 350,
         arDesc: 'فطور أو عشاء مشبع يستفيد من بواقي الخضار ويقلل هدر الطعام.',
         enDesc: 'Filling breakfast or dinner using everyday pantry staples with zero waste.'
       },
       {
         arTitle: 'وعاء الشوفان السريع بالبيض أو الفواكه', enTitle: 'Quick Savoury or Sweet Oat Bowl',
-        ing: ['شوفان', 'بيض'], cost: '6 SAR', time: '10 min',
+        ing: ['شوفان', 'بيض'], cost: '6 SAR', time: '10 min', kcal: 310,
         arDesc: 'خيار سريع وموفر للطاقة المستدامة للكبار والصغار.',
         enDesc: 'Fast, low-cost energy bowl suited for both kids and adults.'
+      },
+      {
+        arTitle: 'أرز وخضار بالفرن مع صدور دجاج متبلة', enTitle: 'Baked Rice & Veggies with Seasoned Chicken',
+        ing: ['رز', 'دجاج', 'طماطم'], cost: '18 SAR', time: '35 min', kcal: 460,
+        arDesc: 'وجبة عائلية متكاملة في صينية واحدة بأقل كمية زيت وتنظيف أسهل.',
+        enDesc: 'Complete one-pan family meal with minimal oil and easy cleanup.'
+      },
+      {
+        arTitle: 'سلطة تونة بالخضار والبطاطس المسلوقة', enTitle: 'Tuna Salad with Veggies & Boiled Potatoes',
+        ing: ['تونة', 'بطاطس', 'طماطم'], cost: '12 SAR', time: '15 min', kcal: 340,
+        arDesc: 'وجبة غنية بالبروتين والألياف وسريعة التحضير لأيام العمل المزدحمة.',
+        enDesc: 'Protein- and fiber-rich meal ready quickly for busy workdays.'
+      },
+      {
+        arTitle: 'فول بالكمون والطماطم والليمون للأسرة', enTitle: 'Spiced Fava Beans with Tomato & Lemon',
+        ing: ['فول', 'طماطم'], cost: '7 SAR', time: '12 min', kcal: 320,
+        arDesc: 'خيار اقتصادي عالي الألياف والبروتين النباتي لفطور أو عشاء مشبع.',
+        enDesc: 'Budget-friendly, high-fiber plant protein for a filling breakfast or dinner.'
       }
     ];
 
@@ -462,9 +464,12 @@
             <h4 class="font-extrabold text-navy text-base mb-1">${currentLang === 'ar' ? item.arTitle : item.enTitle}</h4>
             <p class="text-xs text-slate-500 leading-relaxed">${currentLang === 'ar' ? item.arSub : item.enSub}</p>
           </div>
-          <div class="flex items-baseline justify-between pt-3 border-t border-slate-100">
-            <span class="text-lg font-extrabold text-navy">${item.price} SAR</span>
-            <span class="text-xs text-slate-400 line-through">${item.oldPrice} SAR</span>
+          <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+            <div class="flex items-baseline gap-2">
+              <span class="text-lg font-extrabold text-navy">${item.price} SAR</span>
+              <span class="text-xs text-slate-400 line-through">${item.oldPrice} SAR</span>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-navy text-xs font-bold">🔥 ${item.kcal} ${t.calUnit}</span>
           </div>
         </div>
       `).join('');
@@ -483,6 +488,7 @@
       const poolEl = document.getElementById('ingredients-list');
       const gridEl = document.getElementById('recipes-grid');
       if (!poolEl || !gridEl) return;
+      const t = i18n[currentLang];
 
       poolEl.innerHTML = ingredientsPool.map(ing => {
         const active = selectedIngredients.includes(ing.id);
@@ -500,8 +506,8 @@
         return `
           <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-2">
             <div class="flex items-center justify-between text-xs font-bold">
-              <span class="text-greenBrand">${i18n[currentLang].matchedIng}: ${matches}/${r.ing.length}</span>
-              <span class="text-orangeBrand">${r.cost} • ${r.time}</span>
+              <span class="text-greenBrand">${t.matchedIng}: ${matches}/${r.ing.length}</span>
+              <span class="text-orangeBrand">${r.cost} • ${r.time} • 🔥 ${r.kcal} ${t.calUnit}</span>
             </div>
             <h4 class="font-extrabold text-navy text-base">${currentLang === 'ar' ? r.arTitle : r.enTitle}</h4>
             <p class="text-xs text-slate-600 leading-relaxed">${currentLang === 'ar' ? r.arDesc : r.enDesc}</p>
