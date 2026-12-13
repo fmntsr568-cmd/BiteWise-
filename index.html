@@ -54,7 +54,7 @@
       <div class="flex items-center gap-3 mb-8">
         <div class="w-11 h-11 rounded-2xl bg-orangeBrand flex items-center justify-center font-extrabold text-xl text-white shadow-lg">BW</div>
         <div>
-          <h1 class="text-xl font-extrabold tracking-tight"><span class="text-navy">Bite</span><span class="text-orangeBrand">Wise</span></h1>
+          <h1 class="text-xl font-extrabold tracking-tight"><span class="text-white">Bite</span><span class="text-orangeBrand">Wise</span></h1>
           <p class="text-xs text-slate-300 leading-snug" data-i18n="tagline">غذاؤك بذكاء • صحة أفضل لحياة أفضل</p>
         </div>
       </div>
@@ -90,7 +90,7 @@
     <div class="flex items-center gap-2.5">
       <div class="w-9 h-9 rounded-xl bg-orangeBrand flex items-center justify-center font-extrabold text-base">BW</div>
       <div>
-        <div class="font-extrabold text-lg leading-none"><span class="text-navy">Bite</span><span class="text-orangeBrand">Wise</span></div>
+        <div class="font-extrabold text-lg leading-none"><span class="text-white">Bite</span><span class="text-orangeBrand">Wise</span></div>
         <div class="text-xs text-slate-300 mt-0.5" data-i18n="tagline">غذاؤك بذكاء • صحة أفضل لحياة أفضل</div>
       </div>
     </div>
@@ -268,7 +268,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'bitewise_state_v9';
+    const STORAGE_KEY = 'bitewise_state_v10';
     const defaultState = {
       lang: 'ar',
       filter: 'all',
@@ -912,4 +912,72 @@
     function calculatePlan() {
       const famRange = document.getElementById('family-range');
       const budRange = document.getElementById('budget-range');
-      const
+      const profSel = document.getElementById('household-profile');
+
+      if (famRange) state.family = Number(famRange.value);
+      if (budRange) state.budget = Number(budRange.value);
+      if (profSel) state.profile = profSel.value;
+      saveState();
+
+      document.getElementById('family-val').textContent = state.family;
+      document.getElementById('budget-val').textContent = state.budget + ' SAR';
+
+      const perPersonDay = (state.budget / 7 / state.family).toFixed(1);
+      const saveRate = state.profile === 'kids' ? 0.16 : 0.18;
+      const estMonthlySave = Math.round(state.budget * 4 * saveRate);
+      document.getElementById('monthly-savings-display').textContent = estMonthlySave + ' SAR';
+
+      const profileNoteAr = state.profile === 'kids'
+        ? 'مع تعزيز الحليب والبيض والشوفان والفاكهة لنمو الأطفال وتقليل السكريات.'
+        : state.profile === 'seniors'
+          ? 'مع التركيز على الشوربات، الخضار المطهوة، والبروتين خفيف الهضم.'
+          : 'بتوزيع أسبوعي متوازن يجمع بين البقوليات، الخضار الموسمية، والبروتين.';
+
+      const profileNoteEn = state.profile === 'kids'
+        ? 'Prioritizing milk, eggs, oats, and fruit for kids’ growth with less added sugar.'
+        : state.profile === 'seniors'
+          ? 'Focusing on soups, steamed vegetables, and easy-to-digest protein.'
+          : 'Balanced weekly split combining legumes, seasonal produce, and quality protein.';
+
+      const resEl = document.getElementById('budget-result');
+      if (resEl) {
+        resEl.innerHTML = state.lang === 'ar'
+          ? `<p class="font-extrabold text-navy text-base md:text-lg">متوسط الإنفاق اليومي للفرد: <span class="text-orangeBrand">${perPersonDay} ريال</span></p>
+             <p class="text-sm md:text-base text-slate-700 font-semibold leading-relaxed">${profileNoteAr} تغطية ${state.family} أفراد بتوفير تقديري نحو <strong>${estMonthlySave} ريال</strong> شهرياً.</p>`
+          : `<p class="font-extrabold text-navy text-base md:text-lg">Avg. Daily Spend per Person: <span class="text-orangeBrand">${perPersonDay} SAR</span></p>
+             <p class="text-sm md:text-base text-slate-700 font-semibold leading-relaxed">${profileNoteEn} Covers ${state.family} members with roughly <strong>${estMonthlySave} SAR</strong> estimated monthly savings.</p>`;
+      }
+      renderShoppingList();
+    }
+
+    function renderTips() {
+      const grid = document.getElementById('tips-grid');
+      if (!grid) return;
+      grid.innerHTML = tipsList.map(tip => `
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">${tip.icon}</span>
+            <h4 class="font-extrabold text-navy text-base md:text-lg">${state.lang === 'ar' ? tip.arTitle : tip.enTitle}</h4>
+          </div>
+          <p class="text-sm md:text-base text-slate-700 font-semibold leading-relaxed">${state.lang === 'ar' ? tip.arBody : tip.enBody}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderAll() {
+      document.getElementById('family-range').value = state.family;
+      document.getElementById('budget-range').value = state.budget;
+      document.getElementById('household-profile').value = state.profile;
+      setFilter(state.filter);
+      setServiceSort(state.serviceSort);
+      updateSelectionStats();
+      renderRecipes();
+      calculatePlan();
+      renderTips();
+    }
+
+    applyLanguage();
+    renderAll();
+  </script>
+</body>
+</html>
