@@ -140,7 +140,7 @@
     <section id="tab-compare" class="tab-section space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <h3 class="text-lg md:text-xl font-extrabold text-navy" data-i18n="compareHeading">مقارنة الخيارات الصحية والاقتصادية</h3>
-        <input type="text" id="search-input" oninput="renderCompare()" placeholder="ابحث عن وجبة، فاكهة، خضار، لحم، أو ألبان..." class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm md:text-base w-full sm:w-80 focus:outline-none focus:border-orangeBrand" />
+        <input type="text" id="search-input" oninput="renderCompare()" placeholder="ابحث عن وجبة، فاكهة، خضار، لحم، أو ألبان..." class="px-4 py-2.5 rounded-xl border border-slate-400 bg-white text-slate-950 font-bold placeholder:text-slate-700 placeholder:font-bold text-sm md:text-base w-full sm:w-80 focus:outline-none focus:border-orangeBrand" />
       </div>
 
       <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1" id="category-filters">
@@ -268,7 +268,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'bitewise_state_v7';
+    const STORAGE_KEY = 'bitewise_state_v8';
     const defaultState = {
       lang: 'ar',
       filter: 'all',
