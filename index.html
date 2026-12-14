@@ -75,7 +75,7 @@
       box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.45), 0 0 14px rgba(249, 115, 22, 0.3);
     }
 
-    /* Smart Appearance (Dark Mode - Comfortable Slate/Navy Palette) */
+    /* Night / Dark Mode Palette */
     html.dark body {
       background-color: #0A1628;
       color: #F1F5F9;
@@ -175,7 +175,190 @@
 
     /* Smooth horizontal transition for BiteWise Smart Tips */
     .smart-slide-enter {
-      animation: smartSlideIn 0.45s cubic-bezier(0.22, 1, 0
+      animation: smartSlideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes smartSlideIn {
+      from {
+        opacity: 0;
+        transform: translateX(-14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    html[lang="en"] .smart-slide-enter {
+      animation-name: smartSlideInLtr;
+    }
+    @keyframes smartSlideInLtr {
+      from {
+        opacity: 0;
+        transform: translateX(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .smart-slide-enter { animation: none !important; }
+      body { transition: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col md:flex-row pb-24 md:pb-0">
+
+  <!-- Desktop Sidebar -->
+  <aside class="hidden md:flex md:w-72 bg-navy text-white flex-col justify-between p-6 sticky top-0 h-screen shrink-0 shadow-xl">
+    <div>
+      <div class="flex items-center gap-3 mb-8">
+        <div class="w-11 h-11 rounded-2xl bg-orangeBrand glow-orange flex items-center justify-center font-extrabold text-xl text-white">BW</div>
+        <div>
+          <h1 class="text-xl font-extrabold tracking-tight"><span class="text-white">Bite</span><span class="text-orangeBrand">Wise</span></h1>
+          <p class="text-xs text-slate-300 leading-snug" data-i18n="tagline">غذاؤك بذكاء • صحة أفضل لحياة أفضل</p>
+        </div>
+      </div>
+
+      <nav class="space-y-2" id="desktop-nav">
+        <button type="button" data-tab="budget" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition bg-orangeBrand text-white glow-orange">
+          <span>👨‍👩‍👧‍👦</span><span data-i18n="navBudget">تخطيط الوجبات والميزانية</span>
+        </button>
+        <button type="button" data-tab="pantry" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition text-slate-300 hover:bg-navyLight">
+          <span>🧊</span><span data-i18n="navPantry">المخزون والصلاحية</span>
+        </button>
+        <button type="button" data-tab="recipes" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition text-slate-300 hover:bg-navyLight">
+          <span>🥗</span><span data-i18n="navRecipes">وصفات ومكوناتك</span>
+        </button>
+        <button type="button" data-tab="compare" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition text-slate-300 hover:bg-navyLight">
+          <span>🛒</span><span data-i18n="navCompare">البدائل وقائمة التسوق</span>
+        </button>
+        <button type="button" data-tab="tips" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition text-slate-300 hover:bg-navyLight">
+          <span>📰</span><span data-i18n="navTips">مقالات وتنبيهات</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="space-y-2.5 border-t border-slate-700 pt-4">
+      <!-- Lighting Mode Selector (Desktop: Day / Night / Auto) -->
+      <div class="bg-navyLight/90 p-2 rounded-xl border border-emerald-400/25 space-y-1.5">
+        <div class="flex items-center justify-between px-1">
+          <span class="text-xs font-extrabold text-slate-300" data-i18n="themeTitle">اختيار الإضاءة</span>
+          <span id="theme-status-desktop" class="text-[11px] font-bold text-emerald-300">تلقائي</span>
+        </div>
+        <div class="grid grid-cols-3 gap-1" id="desktop-theme-group">
+          <button type="button" data-theme-val="light" class="theme-opt-btn py-1.5 px-1.5 rounded-lg text-xs font-extrabold transition flex items-center justify-center gap-1 text-slate-300 hover:bg-slate-700">
+            <span>☀️</span><span data-i18n="themeLight">نهاري</span>
+          </button>
+          <button type="button" data-theme-val="dark" class="theme-opt-btn py-1.5 px-1.5 rounded-lg text-xs font-extrabold transition flex items-center justify-center gap-1 text-slate-300 hover:bg-slate-700">
+            <span>🌙</span><span data-i18n="themeDark">ليلي</span>
+          </button>
+          <button type="button" data-theme-val="auto" class="theme-opt-btn py-1.5 px-1.5 rounded-lg text-xs font-extrabold transition flex items-center justify-center gap-1 bg-greenBrand text-white glow-green">
+            <span>🖥️</span><span data-i18n="themeAuto">تلقائي</span>
+          </button>
+        </div>
+      </div>
+
+      <button type="button" id="lang-btn-desktop" class="w-full py-2.5 px-4 rounded-xl bg-navyLight hover:bg-slate-700 text-sm font-bold flex items-center justify-center gap-2 transition">
+        <span>🌐</span><span id="lang-label-desktop">English</span>
+      </button>
+      <button type="button" id="vision-btn-desktop" class="w-full py-2.5 px-4 rounded-xl border border-orangeBrand/50 text-orangeBrand hover:bg-orangeBrand/10 text-sm font-bold transition" data-i18n="visionBtn">
+        رؤية وملخص المشروع
+      </button>
+    </div>
+  </aside>
+
+  <!-- Mobile Top Header -->
+  <header class="md:hidden bg-navy text-white px-4 py-3.5 flex items-center justify-between sticky top-0 z-40 shadow-md">
+    <div class="flex items-center gap-2.5">
+      <div class="w-9 h-9 rounded-xl bg-orangeBrand glow-orange flex items-center justify-center font-extrabold text-base">BW</div>
+      <div>
+        <div class="font-extrabold text-lg leading-none"><span class="text-white">Bite</span><span class="text-orangeBrand">Wise</span></div>
+        <div class="text-xs text-slate-300 mt-0.5" data-i18n="tagline">غذاؤك بذكاء • صحة أفضل لحياة أفضل</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-1.5">
+      <button type="button" id="theme-cycle-mobile" class="px-2.5 py-1.5 rounded-lg bg-navyLight border border-emerald-400/40 text-white text-xs font-extrabold flex items-center gap-1" aria-label="Lighting Mode">
+        <span id="theme-icon-mobile">🖥️</span>
+        <span id="theme-label-mobile">تلقائي</span>
+      </button>
+      <button type="button" id="vision-btn-mobile" class="px-2.5 py-1.5 rounded-lg bg-navyLight text-orangeBrand text-xs font-bold" data-i18n="visionShort">الرؤية</button>
+      <button type="button" id="lang-btn-mobile" class="px-2.5 py-1.5 rounded-lg bg-orangeBrand glow-orange text-white text-xs font-bold"><span id="lang-label-mobile">EN</span></button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-4 md:p-8 max-w-6xl mx-auto w-full space-y-5">
+
+    <!-- Hero Banner -->
+    <div class="bg-gradient-to-l from-navy to-navyLight text-white rounded-3xl p-6 md:p-8 shadow-lg relative overflow-hidden border border-emerald-400/15">
+      <div class="max-w-3xl relative z-10">
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-emerald-300 text-xs font-bold shadow-[0_0_12px_rgba(52,211,153,0.25)]" data-i18n="heroBadge">الصحة حق للجميع • من الصغير إلى الكبير</span>
+          <span id="live-today-date-badge" class="inline-block px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-slate-100 text-xs font-extrabold"></span>
+        </div>
+        <h2 class="text-xl md:text-3xl font-extrabold mb-2.5 leading-snug" data-i18n="heroTitle">خطط وجباتك وفق ميزانيتك وتابع مخزونك لتقليل الهدر</h2>
+        <p class="text-slate-200 text-sm md:text-base mb-0 leading-relaxed" data-i18n="heroDesc">ابدأ بتحديد ميزانيتك وعدد أفراد أسرتك، ثم راجع مخزون مطبخك وتواريخ الصلاحية، وولّد قائمة تسوق للنواقص فقط.</p>
+      </div>
+    </div>
+
+    <!-- KPI & Budget Indicators Strip -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div class="bg-white border border-slate-200 px-4 py-3 rounded-2xl shadow-sm">
+        <div class="text-xs text-slate-600 font-bold" data-i18n="dailyPerPersonLabel">متوسط اليوم للفرد</div>
+        <div class="text-base md:text-lg font-extrabold text-greenBrand mt-0.5" id="daily-per-person-display">16.1 SAR</div>
+      </div>
+      <div class="bg-white border border-slate-200 px-4 py-3 rounded-2xl shadow-sm">
+        <div class="text-xs text-slate-600 font-bold" data-i18n="expiringSoonLabel">قريب الانتهاء (≤3 أيام)</div>
+        <div class="text-base md:text-lg font-extrabold text-orangeBrand mt-0.5" id="expiring-count-display">0</div>
+      </div>
+      <div class="bg-white border border-slate-200 px-4 py-3 rounded-2xl shadow-sm">
+        <div class="text-xs text-slate-600 font-bold" data-i18n="selectedCalLabel">سعرات مختارة</div>
+        <div class="text-base md:text-lg font-extrabold text-amber-600 mt-0.5" id="selected-kcal-display">0 kcal</div>
+      </div>
+      <div class="bg-white border border-slate-200 px-4 py-3 rounded-2xl shadow-sm">
+        <div class="text-xs text-slate-600 font-bold" data-i18n="selectedCostLabel">تكلفة المختار (تجريبي)</div>
+        <div class="text-base md:text-lg font-extrabold text-sky-700 mt-0.5" id="selected-cost-display">0 SAR</div>
+      </div>
+    </div>
+
+    <!-- BiteWise Smart Tips | نصائح وتنبيهات ذكية -->
+    <section id="smart-assistant-strip" aria-label="BiteWise Smart Tips | نصائح وتنبيهات ذكية" class="bg-emerald-50/75 border border-emerald-300/90 rounded-2xl p-3.5 md:p-4 strip-illumination space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="px-2.5 py-0.5 rounded-full bg-greenBrand glow-green text-white text-xs font-extrabold tracking-tight" data-i18n="smartTipsBrand">BiteWise Smart Tips</span>
+          <span class="text-xs md:text-sm font-extrabold text-navy" data-i18n="smartTipsSubtitle">نصائح وتنبيهات ذكية</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <div id="smart-strip-dots" class="hidden sm:flex items-center gap-1 mx-1"></div>
+          <span id="smart-strip-counter" class="text-xs font-extrabold text-emerald-900 bg-white/80 px-2 py-0.5 rounded-md border border-emerald-200">1 / 5</span>
+          <button type="button" id="smart-prev-btn" class="w-7 h-7 rounded-lg bg-white hover:bg-emerald-100 border border-emerald-200 text-navy text-xs font-extrabold flex items-center justify-center transition" aria-label="Previous tip">‹</button>
+          <button type="button" id="smart-next-btn" class="w-7 h-7 rounded-lg bg-white hover:bg-emerald-100 border border-emerald-200 text-navy text-xs font-extrabold flex items-center justify-center transition" aria-label="Next tip">›</button>
+        </div>
+      </div>
+
+      <div id="smart-strip-card" role="button" tabindex="0" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3 rounded-xl bg-white hover:bg-emerald-50/40 border border-emerald-200/80 transition cursor-pointer overflow-hidden">
+        <div id="smart-strip-content" class="flex items-start sm:items-center gap-3 smart-slide-enter">
+          <div id="smart-strip-icon-box" class="w-10 h-10 rounded-xl flex items-center justify-center text-xl shrink-0">
+            <span id="smart-strip-icon">🧊</span>
+          </div>
+          <div class="space-y-0.5">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="smart-strip-category" class="text-xs font-extrabold px-2 py-0.5 rounded-md"></span>
+              <span id="smart-strip-title" class="text-sm md:text-base font-extrabold text-navy leading-snug"></span>
+            </div>
+            <p id="smart-strip-desc" class="text-xs md:text-sm text-slate-700 font-semibold leading-relaxed"></p>
+          </div>
+        </div>
+        <span id="smart-strip-cta" class="text-xs md:text-sm font-extrabold text-greenBrand hover:text-emerald-800 shrink-0 self-end sm:self-center"></span>
+      </div>
+    </section>
+
+    <!-- Demo Data & Clear Selection Banner -->
+    <div id="smart-alert-box" class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-950 text-sm font-bold flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 leading-relaxed">
+      <div class="text-xs md:text-sm text-amber-900 font-semibold" data-i18n="demoDisclaimer">تنويه: الأسعار والسعرات المعروضة حالياً بيانات تجريبية لأغراض العرض، بينما تستند الإرشادات الصحية والغذائية والبيئية إلى مصادر عالمية معلنة.</div>
+      <button type="button" id="clear-selection-btn" class="px-3.5 py-1.5 rounded-xl bg-white border border-amber-300 text-amber-900 text-xs md:text-sm font-extrabold shrink-0 self-start sm:self-auto" data-i18n="clearSelectionBtn">إفراغ المختار</button>
+    </div>
+
     <!-- TAB 1: FAMILY BUDGET & MEAL PLANNER (PRIMARY ENTRY) -->
     <section id="tab-budget" class="tab-section space-y-5">
       <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-5">
@@ -447,9 +630,9 @@
           autoShort: 'تلقائي'
         },
         en: {
-          light: 'Light',
-          dark: 'Dark',
-          auto: isDark ? 'Auto (Dark)' : 'Auto (Light)',
+          light: 'Day',
+          dark: 'Night',
+          auto: isDark ? 'Auto (Night)' : 'Auto (Day)',
           autoShort: 'Auto'
         }
       };
@@ -494,7 +677,7 @@
         navRecipesShort: 'وصفاتك',
         navCompareShort: 'التسوق',
         navTipsShort: 'مقالات',
-        themeTitle: 'المظهر الذكي',
+        themeTitle: 'اختيار الإضاءة',
         themeLight: 'نهاري',
         themeDark: 'ليلي',
         themeAuto: 'تلقائي',
@@ -509,4 +692,1117 @@
         expiringSoonLabel: 'قريب الانتهاء (≤3 أيام)',
         selectedCalLabel: 'سعرات مختارة',
         selectedCostLabel: 'تكلفة المختار (تجريبي)',
-        demoDisclaimer: 'تنويه: الأسعار والسعرات المعروضة حالياً بيانات تج
+        demoDisclaimer: 'تنويه: الأسعار والسعرات المعروضة حالياً بيانات تجريبية لأغراض العرض، بينما تستند الإرشادات الصحية والغذائية والبيئية إلى مصادر عالمية معلنة.',
+        clearSelectionBtn: 'إفراغ المختار',
+        budgetTitle: '1. تخطيط الأسرة والميزانية الأسبوعية',
+        stepOneBadge: 'الخطوة الأولى',
+        familySizeLabel: 'عدد أفراد الأسرة:',
+        weeklyBudgetLabel: 'الميزانية الأسبوعية (ريال):',
+        householdProfileLabel: 'فئة الأسرة الغالبة:',
+        profMixed: 'أسرة صغيرة / متنوعة (كبار وأطفال)',
+        profStudents: 'طلاب أو شباب عاملون',
+        profKids: 'تركيز على نمو الأطفال',
+        pantryInvTitle: '2. مخزون الطعام المتبقي وتاريخ الصلاحية',
+        pantryInvSub: 'سجّل المواد المتوفرة لديك وتواريخ انتهائها لتنبيهك بما يجب استهلاكه أولاً وتوليد قائمة تسوق للنواقص فقط.',
+        grpProduce: 'خضار وفواكه',
+        grpProtein: 'بروتين وبيض',
+        grpGrains: 'بقوليات وحبوب',
+        grpDairy: 'ألبان ومبردات',
+        expiryDateLabel: 'تاريخ الانتهاء',
+        addInventoryBtn: '+ إضافة للمخزون',
+        pantryTitle: 'ماذا يوجد في مطبخك اليوم؟',
+        pantrySub: 'اختر المكونات المتوفرة لديك لترتيب الوصفات الاقتصادية وتقليل هدر الطعام:',
+        compareHeading: 'مقارنة الخيارات الصحية والاقتصادية (بيانات تجريبية)',
+        searchPlaceholder: 'ابحث عن وجبة، فاكهة، خضار، أو ألبان...',
+        catAll: 'الكل',
+        catMeals: 'وجبات وبروتين',
+        catProduce: 'خضار وفواكه',
+        catGrocery: 'مقاضي وألبان وبقوليات',
+        catKids: 'تغذية الأطفال',
+        groceryListTitle: '3. قائمة التسوق الذكية (النواقص فقط وحسب الأسرة)',
+        groceryListSub: 'تستبعد تلقائياً الأصناف المتوفرة في مخزونك وتقدّر الكمية حسب عدد أفراد الأسرة.',
+        copyListBtn: 'نسخ القائمة',
+        copiedListBtn: 'تم النسخ ✓',
+        whatsappListBtn: 'مشاركة واتساب',
+        tipsTitle: 'تقارير ومقالات موثقة في التغذية وتقليل الهدر',
+        modalTitle: 'غذاؤك بذكاء • صحة أفضل لحياة أفضل',
+        visionHeading: 'رؤيتنا:',
+        visionText: 'جعل التغذية الصحية خياراً متاحاً للجميع، وليس امتيازاً لفئة محددة، انطلاقاً من إيماننا بأن الصحة حق للجميع، من الصغير إلى الكبير، ومن الغني إلى الفقير.',
+        missionHeading: 'رسالتنا:',
+        missionText: 'مساعدة الأسر الصغيرة والطلاب والشباب العاملين على ضبط مصروف الطعام وتقليل الهدر عبر تخطيط الوجبات والمخزون وقائمة التسوق الذكية.',
+        summaryHeading: 'ملخص المشروع والمنهجية:',
+        summaryProblem: 'الوظائف الثلاث: تخطيط الوجبات وفق الميزانية، قائمة تسوق ذكية للنواقص، وتتبع الطعام المتبقي وتاريخ انتهاء صلاحيته.',
+        summarySolution: 'الشفافية والبيانات: الأسعار والسعرات الحالية بيانات تجريبية لأغراض العرض، بينما تعتمد الإرشادات الصحية والبيئية على تقارير WHO وUNEP و2026 SOFI / Global Nutrition.',
+        closeBtn: 'إغلاق',
+        smartChoice: 'خيار أذكى وأوفر (تجريبي)',
+        healthScore: 'مؤشر صحي (تجريبي)',
+        oldPriceLabel: 'السابق',
+        matchedIng: 'مكونات متوفرة',
+        calUnit: 'سعرة حرارية',
+        addItem: '+ أضف للقائمة',
+        addedItem: '✓ مضاف للقائمة'
+      },
+      en: {
+        tagline: 'Eat Smart • Better Health for a Better Life',
+        navBudget: 'Budget & Meal Plan',
+        navPantry: 'Pantry & Expiry',
+        navRecipes: 'Recipes & Kitchen',
+        navCompare: 'Options & Shopping List',
+        navTips: 'Articles & Alerts',
+        navBudgetShort: 'Budget',
+        navPantryShort: 'Pantry',
+        navRecipesShort: 'Recipes',
+        navCompareShort: 'Shopping',
+        navTipsShort: 'Articles',
+        themeTitle: 'Lighting Mode',
+        themeLight: 'Day',
+        themeDark: 'Night',
+        themeAuto: 'Auto',
+        visionBtn: 'Vision & Project Summary',
+        visionShort: 'Vision',
+        heroBadge: 'Health Is a Right for All • Young & Old',
+        heroTitle: 'Plan Meals Within Budget & Track Expiry to Cut Waste',
+        heroDesc: 'Start with your budget and household size, check pantry stock and expiry dates, and generate a shortages-only shopping list.',
+        smartTipsBrand: 'BiteWise Smart Tips',
+        smartTipsSubtitle: 'Smart Tips & Alerts',
+        dailyPerPersonLabel: 'Daily Spend / Person',
+        expiringSoonLabel: 'Expiring Soon (≤3d)',
+        selectedCalLabel: 'Selected Calories',
+        selectedCostLabel: 'Selected Cost (Demo)',
+        demoDisclaimer: 'Note: Prices and calories shown are sample/demo figures for display, while health, diet-cost, and waste guidance draw on cited global reports.',
+        clearSelectionBtn: 'Clear Selected',
+        budgetTitle: '1. Household & Weekly Budget Planner',
+        stepOneBadge: 'Step 1',
+        familySizeLabel: 'Household Members:',
+        weeklyBudgetLabel: 'Weekly Budget (SAR):',
+        householdProfileLabel: 'Primary Household Type:',
+        profMixed: 'Small / Mixed Household',
+        profStudents: 'Students or Working Youth',
+        profKids: 'Kids Growth Focus',
+        pantryInvTitle: '2. Leftover Food Stock & Expiration Tracker',
+        pantryInvSub: 'Log items on hand and their expiration dates to prioritize what to eat first and buy shortages only.',
+        grpProduce: 'Fruits & Veggies',
+        grpProtein: 'Protein & Eggs',
+        grpGrains: 'Legumes & Grains',
+        grpDairy: 'Dairy & Chilled',
+        expiryDateLabel: 'Expiration Date',
+        addInventoryBtn: '+ Add to Stock',
+        pantryTitle: 'What is in your kitchen today?',
+        pantrySub: 'Select ingredients available at home to rank budget recipes and reduce food waste:',
+        compareHeading: 'Healthy & Economical Options (Demo Data)',
+        searchPlaceholder: 'Search any meal, fruit, veggie, or dairy...',
+        catAll: 'All',
+        catMeals: 'Meals & Protein',
+        catProduce: 'Fruits & Veggies',
+        catGrocery: 'Groceries, Dairy & Legumes',
+        catKids: 'Kids Nutrition',
+        groceryListTitle: '3. Smart Shopping List (Shortages Only & Family-Scaled)',
+        groceryListSub: 'Automatically excludes items already in your stock and scales quantities by household size.',
+        copyListBtn: 'Copy List',
+        copiedListBtn: 'Copied ✓',
+        whatsappListBtn: 'Share WhatsApp',
+        tipsTitle: 'Verified Nutrition & Waste Reduction Reports & Articles',
+        modalTitle: 'Eat Smart • Better Health for a Better Life',
+        visionHeading: 'Our Vision:',
+        visionText: 'Making healthy nutrition accessible to everyone rather than a privilege for a few, grounded in the belief that health is a right for all—young and old, rich and poor.',
+        missionHeading: 'Our Mission:',
+        missionText: 'Helping small households, students, and working youth control food spend and cut waste through meal budgeting, pantry tracking, and smart shopping lists.',
+        summaryHeading: 'Project Summary & Methodology:',
+        summaryProblem: 'Three Core Functions: Budget-based meal planning, shortages-only smart shopping list, and leftover food & expiration tracking.',
+        summarySolution: 'Transparency & Data: Prices and calories in this prototype are sample figures for demonstration, while health and waste guidance reference WHO, UNEP, and 2026 SOFI / Global Nutrition reports.',
+        closeBtn: 'Close',
+        smartChoice: 'Smarter Pick (Demo)',
+        healthScore: 'Health Score (Demo)',
+        oldPriceLabel: 'Was',
+        matchedIng: 'Matched Ingredients',
+        calUnit: 'kcal',
+        addItem: '+ Add to List',
+        addedItem: '✓ Added to List'
+      }
+    };
+
+    const compareItems = [
+      { id: 1, icon: '🍗', cat: 'meals', group: 'protein', arTitle: 'وجبة دجاج مشوي + أرز بني وسلطة', enTitle: 'Grilled Chicken + Brown Rice & Salad', arSub: 'بديل صحي ومشبع مقارنة بالوجبات السريعة المقلية', enSub: 'Filling healthy alternative vs. deep-fried fast food', price: 22, oldPrice: 36, score: 94, kcal: 480, badge: true },
+      { id: 2, icon: '🐟', cat: 'meals', group: 'protein', arTitle: 'تونة طبيعية بالماء + خبز حبوب كاملة وخضار', enTitle: 'Water-Packed Tuna + Whole Grain & Veggies', arSub: 'وجبة سريعة غنية بأوميغا 3 ومناسبة للدوام والدراسة', enSub: 'Quick omega-3 meal ideal for work and study days', price: 16, oldPrice: 29, score: 90, kcal: 390, badge: false },
+      { id: 3, icon: '🥗', cat: 'meals', group: 'grains', arTitle: 'فول مدمس بزيت الزيتون والليمون + خبز أسمر', enTitle: 'Fava Beans with Olive Oil & Lemon + Brown Bread', arSub: 'فطور أو عشاء شعبي اقتصادي ومشبع لساعات طويلة', enSub: 'Classic budget-friendly meal with lasting satiety', price: 8, oldPrice: 16, score: 92, kcal: 350, badge: true },
+      { id: 6, icon: '🥦', cat: 'produce', group: 'produce', arTitle: 'خضار موسمية مشكلة (طماطم، خيار، كوسا، جزر)', enTitle: 'Seasonal Mixed Veggies (Tomato, Cucumber, Zucchini, Carrot)', arSub: 'سلة خضار طازجة للسلطات والطبخ اليومي بأقل تكلفة', enSub: 'Fresh produce basket for salads and daily cooking at low cost', price: 15, oldPrice: 25, score: 97, kcal: 65, badge: true },
+      { id: 7, icon: '🍎', cat: 'produce', group: 'produce', arTitle: 'فواكه يومية (تفاح، برتقال، موز، تمر)', enTitle: 'Everyday Fruits (Apple, Orange, Banana, Dates)', arSub: 'تحلية طبيعية غنية بالفيتامينات ومضادات الأكسدة', enSub: 'Natural sweet choice packed with vitamins and antioxidants', price: 18, oldPrice: 30, score: 95, kcal: 110, badge: true },
+      { id: 9, icon: '🌾', cat: 'grocery', group: 'grains', arTitle: 'شوفان كامل + حليب طازج وموز', enTitle: 'Rolled Oats + Fresh Milk & Banana', arSub: 'فطور غني بالألياف والبروتين بتكلفة منخفضة جداً', enSub: 'High-fiber, high-protein breakfast at low cost', price: 11, oldPrice: 24, score: 96, kcal: 340, badge: true },
+      { id: 10, icon: '🫘', cat: 'grocery', group: 'grains', arTitle: 'عدس أحمر وحمص مجفف (حزمة الأسرة)', enTitle: 'Red Lentils & Chickpeas (Family Pack)', arSub: 'بروتين نباتي عالي الجودة يدعم ميزانية الأسرة طوال الأسبوع', enSub: 'Quality plant protein that stretches weekly family budgets', price: 14, oldPrice: 28, score: 93, kcal: 360, badge: true },
+      { id: 11, icon: '🥚', cat: 'grocery', group: 'protein', arTitle: 'بيض طازج (طبق 30 حبة)', enTitle: 'Fresh Eggs Tray (30 Eggs)', arSub: 'أحد أكثر مصادر البروتين الكامل اقتصادية وتنوعاً', enSub: 'One of the most economical and versatile complete proteins', price: 21, oldPrice: 29, score: 94, kcal: 155, badge: true },
+      { id: 12, icon: '🥛', cat: 'grocery', group: 'dairy', arTitle: 'زبادي طبيعي قليل الدسم + مكسرات نيئة', enTitle: 'Low-Fat Plain Yogurt + Raw Nuts', arSub: 'كالسيوم وبروتين ودهون نافعة للوجبات الخفيفة', enSub: 'Calcium, protein, and healthy fats for smart snacking', price: 17, oldPrice: 27, score: 92, kcal: 240, badge: false },
+      { id: 13, icon: '🥕', cat: 'kids', group: 'produce', arTitle: 'أصابع تفاح وجزر + زبادي طبيعي', enTitle: 'Apple & Carrot Sticks + Plain Yogurt', arSub: 'سناك مدرسي صحي بدون سكريات مضافة أو ألوان', enSub: 'Healthy school snack with zero added sugar or dyes', price: 9, oldPrice: 18, score: 95, kcal: 190, badge: true },
+      { id: 15, icon: '🧀', cat: 'kids', group: 'dairy', arTitle: 'ساندويتش لبنة خفيفة + خيار', enTitle: 'Light Labneh Sandwich + Cucumber', arSub: 'وجبة خفيفة ومغذية للمدرسة أو بعد اللعب', enSub: 'Light, nutritious snack for school or playtime', price: 8, oldPrice: 15, score: 90, kcal: 220, badge: true }
+    ];
+
+    const ingredientsPool = [
+      { id: 'عدس', icon: '🫘', ar: 'عدس', en: 'Lentils' },
+      { id: 'طماطم', icon: '🍅', ar: 'طماطم', en: 'Tomatoes' },
+      { id: 'بيض', icon: '🥚', ar: 'بيض', en: 'Eggs' },
+      { id: 'شوفان', icon: '🌾', ar: 'شوفان', en: 'Oats' },
+      { id: 'بطاطس', icon: '🥔', ar: 'بطاطس', en: 'Potatoes' },
+      { id: 'رز', icon: '🍚', ar: 'رز', en: 'Rice' },
+      { id: 'دجاج', icon: '🍗', ar: 'دجاج', en: 'Chicken' },
+      { id: 'تونة', icon: '🐟', ar: 'تونة', en: 'Tuna' },
+      { id: 'فول', icon: '🥗', ar: 'فول', en: 'Fava Beans' }
+    ];
+
+    const recipesList = [
+      { icon: '🍲', arTitle: 'شوربة العدس والطماطم الذهبية', enTitle: 'Golden Lentil & Tomato Soup', ing: ['عدس', 'طماطم'], baseCost: 8, time: '20 min', kcal: 290, arDesc: 'وجبة دافئة ومغذية غنية بالبروتين والحديد واقتصادية جداً للأسرة.', enDesc: 'Warm, iron- and protein-rich family meal that is very budget-friendly.' },
+      { icon: '🍳', arTitle: 'عجة البيض بالخضار والبطاطس المشوية', enTitle: 'Veggie Egg Frittata & Roasted Potatoes', ing: ['بيض', 'بطاطس', 'طماطم'], baseCost: 10, time: '25 min', kcal: 350, arDesc: 'فطور أو عشاء مشبع يستفيد من بواقي الخضار ويقلل هدر الطعام.', enDesc: 'Filling breakfast or dinner using everyday pantry staples with zero waste.' },
+      { icon: '🥣', arTitle: 'وعاء الشوفان السريع بالبيض أو الفواكه', enTitle: 'Quick Savoury or Sweet Oat Bowl', ing: ['شوفان', 'بيض'], baseCost: 6, time: '10 min', kcal: 310, arDesc: 'خيار سريع وموفر للطاقة المستدامة للطلاب والشباب والأسرة.', enDesc: 'Fast, low-cost energy bowl suited for students, youth, and families.' },
+      { icon: '🍛', arTitle: 'أرز وخضار بالفرن مع صدور دجاج متبلة', enTitle: 'Baked Rice & Veggies with Seasoned Chicken', ing: ['رز', 'دجاج', 'طماطم'], baseCost: 18, time: '35 min', kcal: 460, arDesc: 'وجبة عائلية متكاملة في صينية واحدة بأقل كمية زيت وتنظيف أسهل.', enDesc: 'Complete one-pan family meal with minimal oil and easy cleanup.' },
+      { icon: '🥗', arTitle: 'سلطة تونة بالخضار والبطاطس المسلوقة', enTitle: 'Tuna Salad with Veggies & Boiled Potatoes', ing: ['تونة', 'بطاطس', 'طماطم'], baseCost: 12, time: '15 min', kcal: 340, arDesc: 'وجبة غنية بالبروتين والألياف وسريعة التحضير لأيام العمل والدراسة.', enDesc: 'Protein- and fiber-rich meal ready quickly for busy work or study days.' },
+      { icon: '🥘', arTitle: 'فول بالكمون والطماطم والليمون للأسرة', enTitle: 'Spiced Fava Beans with Tomato & Lemon', ing: ['فول', 'طماطم'], baseCost: 7, time: '12 min', kcal: 320, arDesc: 'خيار اقتصادي عالي الألياف والبروتين النباتي لفطور أو عشاء مشبع.', enDesc: 'Budget-friendly, high-fiber plant protein for a filling breakfast or dinner.' }
+    ];
+
+    const tipsList = [
+      {
+        icon: '🩺',
+        arSource: 'منظمة الصحة العالمية (WHO)',
+        enSource: 'World Health Organization (WHO)',
+        arTitle: 'الحد من السكريات الحرة والصوديوم وتجنب المحلّيات البديلة للتحكم بالوزن',
+        enTitle: 'Limit Free Sugars & Sodium; Avoid Non-Sugar Sweeteners for Weight Control',
+        arBody: 'توصي منظمة الصحة العالمية بأن تقل السكريات الحرة عن 10% من إجمالي الطاقة اليومية (ويُفضّل دون 5%)، وأن يقل الملح عن 5 غرامات يومياً، مع عدم الاعتماد على المحلّيات غير السكرية كوسيلة طويلة الأمد لخفض الوزن.',
+        enBody: 'WHO advises keeping free sugars below 10% of daily energy (ideally under 5%) and salt under 5g/day, while avoiding non-sugar sweeteners as a long-term weight-control strategy.'
+      },
+      {
+        icon: '🌾',
+        arSource: 'إرشادات منظمة الصحة العالمية (WHO)',
+        enSource: 'WHO Healthy Diet Guidance',
+        arTitle: '400 غرام خضار وفواكه و25 غراماً ألياف طبيعية يومياً لمن فوق 10 سنوات',
+        enTitle: '400g Fruits & Vegetables and 25g+ Natural Fiber Daily for Ages 10+',
+        arBody: 'تنصح إرشادات منظمة الصحة العالمية بتناول ما لا يقل عن 400 غرام من الخضار والفواكه يومياً و25 غراماً على الأقل من الألياف الطبيعية عبر الحبوب الكاملة والبقوليات والخضار والفواكه لدعم الصحة القلبية والهضمية.',
+        enBody: 'WHO guidance recommends at least 400g of fruits and vegetables daily and at least 25g/day of naturally occurring dietary fiber via whole grains, pulses, fruits, and vegetables to support cardiometabolic and digestive health.'
+      },
+      {
+        icon: '🌍',
+        arSource: 'تقرير حالة الأمن الغذائي والتغذية 2026 والتغذية العالمي 2026',
+        enSource: 'SOFI 2026 & 2026 Global Nutrition Report',
+        arTitle: 'كلفة الغذاء الصحي والتخطيط المنزلي المتوازن للأسر',
+        enTitle: 'Healthy Diet Affordability & Balanced Home Meal Planning',
+        arBody: 'تبرز تقارير 2026 أن ارتفاع كلفة الغذاء الصحي وتداخل الضغوط المناخية والاقتصادية يزيدان التحدي على الأسر، مما يجعل التخطيط المنزلي والاعتماد على بدائل غذائية متوازنة وميسورة التكلفة ضرورة عملية.',
+        enBody: '2026 global reports underscore that high healthy-diet costs and compounding climate and economic shocks strain households, making home meal planning and affordable, nutrient-dense staples essential.'
+      },
+      {
+        icon: '♻️',
+        arSource: 'تقرير مؤشر هدر الغذاء للأمم المتحدة (UNEP)',
+        enSource: 'UN Environment Programme (UNEP) Food Waste Index',
+        arTitle: '631 مليون طن من هدر الغذاء المنزلي سنوياً — مراجعة المخزون تقلل الهدر والمال',
+        enTitle: '631M Tonnes of Household Food Waste Annually — Stock Checks Cut Waste & Cost',
+        arBody: 'يشير تقرير مؤشر هدر الغذاء الصادر عن برنامج الأمم المتحدة للبيئة إلى أن المنازل تهدر نحو 631 مليون طن من الغذاء سنوياً؛ متابعة تواريخ الصلاحية وطهي المتوفر قبل الشراء يقللان الهدر والانبعاثات ويوفران المال.',
+        enBody: 'UNEP’s Food Waste Index estimates households generate about 631 million tonnes of food waste annually; tracking expiration dates and cooking existing stock before buying cuts waste, emissions, and costs.'
+      }
+    ];
+
+    function t() {
+      return i18n[state.lang] || i18n.ar;
+    }
+
+    function getDaysUntilExpiry(expiryStr) {
+      if (!expiryStr) return 999;
+      const today = getReferenceTodayDate();
+      today.setHours(0, 0, 0, 0);
+      const exp = new Date(expiryStr + 'T00:00:00');
+      if (Number.isNaN(exp.getTime())) return 999;
+      return Math.ceil((exp - today) / (1000 * 60 * 60 * 24));
+    }
+
+    function isItemCoveredByInventory(labelText) {
+      const lower = (labelText || '').toLowerCase();
+      return state.inventory.some((inv) => {
+        const days = getDaysUntilExpiry(inv.expiry);
+        if (days < 0) return false;
+        const name = (inv.name || '').trim().toLowerCase();
+        if (!name) return false;
+        return lower.includes(name) || name.split(/\s+/).some((w) => w.length >= 2 && lower.includes(w));
+      });
+    }
+
+    function buildSmartAssistantItems() {
+      const expiredItems = state.inventory.filter((item) => getDaysUntilExpiry(item.expiry) < 0);
+      const expiringSoon = state.inventory.filter((item) => {
+        const d = getDaysUntilExpiry(item.expiry);
+        return d >= 0 && d <= 3;
+      });
+      const validStock = state.inventory.filter((item) => getDaysUntilExpiry(item.expiry) >= 0);
+      const shortagesCount = getShoppingSections().reduce((sum, s) => sum + s.uniqueItems.length, 0);
+      const hasBudgetData = Number(state.budget) > 0 && Number(state.family) > 0;
+      const perPersonDay = hasBudgetData ? (state.budget / 7 / state.family).toFixed(1) : null;
+
+      const items = [];
+
+      if (expiredItems.length > 0) {
+        const names = expiredItems.slice(0, 2).map((x) => x.name).join(state.lang === 'ar' ? ' و ' : ' & ');
+        items.push({
+          type: 'inventory',
+          icon: '⚠️',
+          iconBg: 'bg-rose-100 text-rose-800',
+          badgeBg: 'bg-rose-100 text-rose-900',
+          badgeText: state.lang === 'ar' ? 'تنبيه سلامة الغذاء' : 'Food Safety Alert',
+          title: state.lang === 'ar'
+            ? `يوجد ${expiredItems.length} صنف منتهي الصلاحية (${names})`
+            : `${expiredItems.length} expired item(s) in stock (${names})`,
+          desc: state.lang === 'ar'
+            ? 'للحفاظ على سلامة الأسرة، راجع مخزونك وتخلّص من الأصناف المنتهية بأمان قبل تحضير الوجبات.'
+            : 'For household food safety, review your stock and safely discard expired items before cooking.',
+          cta: state.lang === 'ar' ? 'فحص المخزون ←' : 'Inspect stock →',
+          targetTab: 'pantry'
+        });
+      } else if (expiringSoon.length > 0) {
+        const names = expiringSoon.slice(0, 2).map((x) => x.name).join(state.lang === 'ar' ? ' و ' : ' & ');
+        items.push({
+          type: 'inventory',
+          icon: '🧊',
+          iconBg: 'bg-amber-100 text-amber-800',
+          badgeBg: 'bg-amber-100 text-amber-900',
+          badgeText: state.lang === 'ar' ? 'تنبيه المخزون والصلاحية' : 'Stock & Expiry Alert',
+          title: state.lang === 'ar'
+            ? `لديك ${expiringSoon.length} صنف يقترب انتهاء صلاحيته (${names})`
+            : `${expiringSoon.length} item(s) expiring soon (${names})`,
+          desc: state.lang === 'ar'
+            ? 'أعطِ الأولوية لاستهلاك هذه الأصناف في وجباتك القادمة لتجنب تلفها.'
+            : 'Prioritize consuming these items in your upcoming meals before they spoil.',
+          cta: state.lang === 'ar' ? 'راجع مخزونك ←' : 'Check stock →',
+          targetTab: 'pantry'
+        });
+      }
+
+      if (shortagesCount > 0) {
+        items.push({
+          type: 'shopping',
+          icon: '🛒',
+          iconBg: 'bg-emerald-100 text-emerald-800',
+          badgeBg: 'bg-emerald-100 text-emerald-900',
+          badgeText: state.lang === 'ar' ? 'التسوق الذكي' : 'Smart Shopping',
+          title: state.lang === 'ar'
+            ? `قائمة التسوق تضم ${shortagesCount} من النواقص الفعلية فقط`
+            : `Shopping list has ${shortagesCount} actual shortage item(s)`,
+          desc: state.lang === 'ar'
+            ? 'تم استبعاد المتوفر في مخزونك تلقائياً لمنع تكرار الشراء وضبط المصروف.'
+            : 'Items already in your pantry were excluded automatically to avoid duplicate purchases.',
+          cta: state.lang === 'ar' ? 'افتح قائمة التسوق ←' : 'Open shopping list →',
+          targetTab: 'compare'
+        });
+      } else {
+        items.push({
+          type: 'shopping',
+          icon: '🛒',
+          iconBg: 'bg-emerald-100 text-emerald-800',
+          badgeBg: 'bg-emerald-100 text-emerald-900',
+          badgeText: state.lang === 'ar' ? 'التسوق الذكي' : 'Smart Shopping',
+          title: state.lang === 'ar'
+            ? 'راجع مخزونك قبل التسوق واشترِ الاحتياجات الفعلية فقط'
+            : 'Check your pantry before shopping and buy actual needs only',
+          desc: state.lang === 'ar'
+            ? 'إعداد قائمة تسوق مسبقة يقلل المشتريات العشوائية ويحافظ على ميزانية الأسرة.'
+            : 'Preparing a focused shopping list prevents impulse buys and protects your budget.',
+          cta: state.lang === 'ar' ? 'قائمة التسوق ←' : 'Shopping list →',
+          targetTab: 'compare'
+        });
+      }
+
+      if (hasBudgetData) {
+        items.push({
+          type: 'budget',
+          icon: '💰',
+          iconBg: 'bg-teal-100 text-teal-800',
+          badgeBg: 'bg-teal-100 text-teal-900',
+          badgeText: state.lang === 'ar' ? 'التوفير والميزانية' : 'Budget & Spend',
+          title: state.lang === 'ar'
+            ? `ميزانيتك الأسبوعية ${state.budget} ريال (${perPersonDay} ريال/فرد يومياً)`
+            : `Weekly budget: ${state.budget} SAR (${perPersonDay} SAR/person/day)`,
+          desc: state.lang === 'ar'
+            ? `موزعة على ${state.family} أفراد؛ اضبط حصص الوجبات الأسبوعية بما يناسب قدرتك الشرائية.`
+            : `Calculated for ${state.family} household member(s); align weekly meals with your spending plan.`,
+          cta: state.lang === 'ar' ? 'تخطيط الميزانية ←' : 'Budget planner →',
+          targetTab: 'budget'
+        });
+      } else {
+        items.push({
+          type: 'budget',
+          icon: '💰',
+          iconBg: 'bg-teal-100 text-teal-800',
+          badgeBg: 'bg-teal-100 text-teal-900',
+          badgeText: state.lang === 'ar' ? 'التوفير والميزانية' : 'Budget & Spend',
+          title: state.lang === 'ar'
+            ? 'حدّد ميزانيتك الأسبوعية لتنظيم مصروف الطعام بوضوح'
+            : 'Set your weekly budget to organize household food spending',
+          desc: state.lang === 'ar'
+            ? 'تقسيم الميزانية على أيام الأسبوع يساعدك على اختيار بدائل صحية واقتصادية.'
+            : 'Dividing your budget across the week helps you pick healthy, economical staples.',
+          cta: state.lang === 'ar' ? 'ابدأ التخطيط ←' : 'Start planning →',
+          targetTab: 'budget'
+        });
+      }
+
+      items.push({
+        type: 'nutrition',
+        icon: '🥗',
+        iconBg: 'bg-green-100 text-greenBrand',
+        badgeBg: 'bg-green-100 text-green-900',
+        badgeText: state.lang === 'ar' ? 'التغذية الصحية' : 'Healthy Nutrition',
+        title: state.lang === 'ar'
+          ? 'نوّع وجباتك بين الخضار والحبوب الكاملة والبروتين المتوازن'
+          : 'Diversify meals with vegetables, whole grains, and balanced protein',
+        desc: state.lang === 'ar'
+          ? 'توصي منظمة الصحة العالمية بتقليل السكريات الحرة والملح وزيادة الخضار والفواكه والألياف اليومية.'
+          : 'WHO recommends limiting free sugars and salt while increasing daily fruits, vegetables, and fiber.',
+        cta: state.lang === 'ar' ? 'تصفح الإرشادات ←' : 'Browse guidance →',
+        targetTab: 'tips'
+      });
+
+      if (validStock.length > 0) {
+        items.push({
+          type: 'waste',
+          icon: '♻️',
+          iconBg: 'bg-emerald-100 text-emerald-800',
+          badgeBg: 'bg-emerald-100 text-emerald-900',
+          badgeText: state.lang === 'ar' ? 'تقليل هدر الطعام' : 'Reduce Food Waste',
+          title: state.lang === 'ar'
+            ? `استفد من ${validStock.length} مكونات متوفرة في مطبخك قبل شراء المزيد`
+            : `Use ${validStock.length} available kitchen item(s) before buying more`,
+          desc: state.lang === 'ar'
+            ? 'استعرض الوصفات المرتبة حسب مكوناتك الحالية لتحويل المتبقي إلى وجبات متكاملة.'
+            : 'Explore recipes ranked by ingredients on hand to turn leftovers into complete meals.',
+          cta: state.lang === 'ar' ? 'وصفات مكوناتك ←' : 'Pantry recipes →',
+          targetTab: 'recipes'
+        });
+      } else {
+        items.push({
+          type: 'waste',
+          icon: '♻️',
+          iconBg: 'bg-emerald-100 text-emerald-800',
+          badgeBg: 'bg-emerald-100 text-emerald-900',
+          badgeText: state.lang === 'ar' ? 'تقليل هدر الطعام' : 'Reduce Food Waste',
+          title: state.lang === 'ar'
+            ? 'سجّل مكونات مطبخك المتبقية لاستثمارها في وجباتك القادمة'
+            : 'Log leftover kitchen items to reuse them in upcoming meals',
+          desc: state.lang === 'ar'
+            ? 'متابعة المتبقي وتواريخ الصلاحية خطوة عملية لتقليل الهدر المنزلي وتوفير المال.'
+            : 'Tracking leftovers and expiration dates is a practical step to cut waste and save money.',
+          cta: state.lang === 'ar' ? 'إدارة المخزون ←' : 'Manage stock →',
+          targetTab: 'pantry'
+        });
+      }
+
+      return items;
+    }
+
+    function renderSmartAssistant() {
+      const items = buildSmartAssistantItems();
+      if (!items.length) return;
+      smartStripIndex = smartStripIndex % items.length;
+      const item = items[smartStripIndex];
+
+      const iconBox = document.getElementById('smart-strip-icon-box');
+      const iconEl = document.getElementById('smart-strip-icon');
+      const catEl = document.getElementById('smart-strip-category');
+      const titleEl = document.getElementById('smart-strip-title');
+      const descEl = document.getElementById('smart-strip-desc');
+      const ctaEl = document.getElementById('smart-strip-cta');
+      const counterEl = document.getElementById('smart-strip-counter');
+      const dotsEl = document.getElementById('smart-strip-dots');
+      const cardEl = document.getElementById('smart-strip-card');
+      const contentEl = document.getElementById('smart-strip-content');
+
+      if (contentEl && !prefersReducedMotion) {
+        contentEl.classList.remove('smart-slide-enter');
+        void contentEl.offsetWidth;
+        contentEl.classList.add('smart-slide-enter');
+      }
+
+      if (iconBox) iconBox.className = `w-10 h-10 rounded-xl flex items-center justify-center text-xl shrink-0 ${item.iconBg}`;
+      if (iconEl) iconEl.textContent = item.icon;
+      if (catEl) {
+        catEl.className = `text-xs font-extrabold px-2 py-0.5 rounded-md ${item.badgeBg}`;
+        catEl.textContent = item.badgeText;
+      }
+      if (titleEl) titleEl.textContent = item.title;
+      if (descEl) descEl.textContent = item.desc;
+      if (ctaEl) ctaEl.textContent = item.cta;
+      if (counterEl) counterEl.textContent = `${smartStripIndex + 1} / ${items.length}`;
+
+      if (dotsEl) {
+        dotsEl.innerHTML = items.map((_, idx) => `
+          <span class="h-1.5 rounded-full transition-all ${idx === smartStripIndex ? 'w-4 bg-greenBrand shadow-[0_0_8px_rgba(22,163,74,0.6)]' : 'w-1.5 bg-emerald-300'}"></span>
+        `).join('');
+      }
+
+      if (cardEl) {
+        cardEl.onclick = () => switchTab(item.targetTab);
+        cardEl.onkeydown = (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            switchTab(item.targetTab);
+          }
+        };
+      }
+    }
+
+    function stopSmartStripTimer() {
+      if (smartStripTimer) {
+        clearInterval(smartStripTimer);
+        smartStripTimer = null;
+      }
+    }
+
+    function startSmartStripTimer() {
+      stopSmartStripTimer();
+      if (prefersReducedMotion || smartStripHovered) return;
+      smartStripTimer = setInterval(() => {
+        const items = buildSmartAssistantItems();
+        if (!items.length) return;
+        smartStripIndex = (smartStripIndex + 1) % items.length;
+        renderSmartAssistant();
+      }, 6500);
+    }
+
+    function applyLanguage() {
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+
+      const dateBadge = document.getElementById('live-today-date-badge');
+      if (dateBadge) {
+        dateBadge.textContent = `📅 ${formatTodayDisplay(state.lang)}`;
+      }
+
+      const dLabel = document.getElementById('lang-label-desktop');
+      const mLabel = document.getElementById('lang-label-mobile');
+      if (dLabel) dLabel.textContent = state.lang === 'ar' ? 'English' : 'العربية';
+      if (mLabel) mLabel.textContent = state.lang === 'ar' ? 'EN' : 'عربي';
+
+      const searchInput = document.getElementById('search-input');
+      if (searchInput) searchInput.placeholder = t().searchPlaceholder;
+
+      const invName = document.getElementById('inv-name');
+      const invQty = document.getElementById('inv-qty');
+      if (invName) invName.placeholder = state.lang === 'ar' ? 'اسم الصنف (مثال: حليب، دجاج)' : 'Item name (e.g. Milk, Chicken)';
+      if (invQty) invQty.placeholder = state.lang === 'ar' ? 'الكمية (مثال: 2 علبة)' : 'Qty (e.g. 2 packs)';
+
+      const manualBtn = document.getElementById('manual-refresh-tips-btn');
+      if (manualBtn) manualBtn.textContent = state.lang === 'ar' ? 'تحديث يدوي' : 'Refresh Now';
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (t()[key]) el.textContent = t()[key];
+      });
+
+      const isDark = document.documentElement.classList.contains('dark');
+      updateThemeControls(isDark);
+    }
+
+    function switchTab(tabName) {
+      state.tab = tabName;
+      saveState();
+
+      document.querySelectorAll('.tab-section').forEach((sec) => sec.classList.add('hidden'));
+      const activeSec = document.getElementById('tab-' + tabName);
+      if (activeSec) activeSec.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        const isActive = btn.getAttribute('data-tab') === tabName;
+        btn.className = isActive
+          ? 'nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition bg-orangeBrand text-white glow-orange'
+          : 'nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition text-slate-300 hover:bg-navyLight';
+      });
+
+      document.querySelectorAll('.m-nav-btn').forEach((btn) => {
+        const isActive = btn.getAttribute('data-tab') === tabName;
+        btn.className = isActive
+          ? 'm-nav-btn flex flex-col items-center text-xs font-extrabold text-orangeBrand drop-shadow-[0_0_8px_rgba(249,115,22,0.55)]'
+          : 'm-nav-btn flex flex-col items-center text-xs font-bold text-slate-600';
+      });
+    }
+
+    function setFilter(cat) {
+      state.filter = cat;
+      saveState();
+      document.querySelectorAll('.cat-btn').forEach((btn) => {
+        const isActive = btn.getAttribute('data-cat') === cat;
+        btn.className = isActive
+          ? 'cat-btn px-4 py-2 rounded-xl text-xs md:text-sm font-bold bg-navy text-white glow-green shrink-0'
+          : 'cat-btn px-4 py-2 rounded-xl text-xs md:text-sm font-bold bg-white text-navy border border-slate-200 shrink-0';
+      });
+      renderCompare();
+    }
+
+    function toggleSelectItem(id) {
+      if (state.selectedIds.includes(id)) {
+        state.selectedIds = state.selectedIds.filter((x) => x !== id);
+      } else {
+        state.selectedIds.push(id);
+      }
+      saveState();
+      updateSelectionStats();
+      renderCompare();
+      renderShoppingList();
+      renderSmartAssistant();
+    }
+
+    function clearSelectedItems() {
+      state.selectedIds = [];
+      saveState();
+      updateSelectionStats();
+      renderCompare();
+      renderShoppingList();
+      renderSmartAssistant();
+    }
+
+    function updateSelectionStats() {
+      const chosen = compareItems.filter((i) => state.selectedIds.includes(i.id));
+      const totalKcal = chosen.reduce((s, i) => s + i.kcal, 0);
+      const totalCost = chosen.reduce((s, i) => s + i.price, 0);
+      const expiringCount = state.inventory.filter((item) => {
+        const d = getDaysUntilExpiry(item.expiry);
+        return d >= 0 && d <= 3;
+      }).length;
+
+      const kcalEl = document.getElementById('selected-kcal-display');
+      const costEl = document.getElementById('selected-cost-display');
+      const expEl = document.getElementById('expiring-count-display');
+
+      if (kcalEl) kcalEl.textContent = totalKcal + ' kcal';
+      if (costEl) costEl.textContent = totalCost + ' SAR';
+      if (expEl) expEl.textContent = String(expiringCount);
+    }
+
+    function addInventoryItem(e) {
+      e.preventDefault();
+      const nameEl = document.getElementById('inv-name');
+      const qtyEl = document.getElementById('inv-qty');
+      const groupEl = document.getElementById('inv-group');
+      const expEl = document.getElementById('inv-expiry');
+
+      const name = (nameEl?.value || '').trim();
+      const qty = (qtyEl?.value || '').trim();
+      const group = groupEl?.value || 'produce';
+      const expiry = expEl?.value || '';
+
+      if (!name || !qty || !expiry) return;
+
+      state.inventory.unshift({
+        id: 'inv-' + Date.now(),
+        name,
+        qty,
+        group,
+        expiry
+      });
+      saveState();
+
+      if (nameEl) nameEl.value = '';
+      if (qtyEl) qtyEl.value = '';
+      if (expEl) expEl.value = '';
+
+      updateSelectionStats();
+      renderInventory();
+      renderRecipes();
+      renderShoppingList();
+      renderSmartAssistant();
+    }
+
+    function removeInventoryItem(id) {
+      state.inventory = state.inventory.filter((i) => i.id !== id);
+      saveState();
+      updateSelectionStats();
+      renderInventory();
+      renderRecipes();
+      renderShoppingList();
+      renderSmartAssistant();
+    }
+
+    function renderInventory() {
+      const container = document.getElementById('inventory-list');
+      if (!container) return;
+
+      if (!state.inventory.length) {
+        container.innerHTML = `
+          <div class="col-span-full p-6 rounded-2xl bg-slate-50 border border-dashed border-slate-300 text-center space-y-1">
+            <div class="font-extrabold text-navy text-base">${state.lang === 'ar' ? 'لا توجد مواد مسجلة في المخزون حالياً' : 'No items recorded in pantry stock yet'}</div>
+            <p class="text-sm text-slate-600 font-semibold">${state.lang === 'ar' ? 'أضف أول صنف وتاريخ صلاحيته من النموذج أعلاه لمتابعة الصلاحية وتجنب شراء المتوفر.' : 'Add your first item and expiration date above to track freshness and avoid buying duplicates.'}</p>
+          </div>
+        `;
+        return;
+      }
+
+      const sorted = [...state.inventory].sort((a, b) => getDaysUntilExpiry(a.expiry) - getDaysUntilExpiry(b.expiry));
+
+      container.innerHTML = sorted.map((item) => {
+        const days = getDaysUntilExpiry(item.expiry);
+        let badgeClass = 'bg-emerald-100 text-greenBrand';
+        let badgeText = state.lang === 'ar' ? `متبقي ${days} يوم` : `${days}d left`;
+
+        if (days < 0) {
+          badgeClass = 'bg-rose-100 text-rose-800';
+          badgeText = state.lang === 'ar' ? `منتهي منذ ${Math.abs(days)} يوم` : `Expired ${Math.abs(days)}d ago`;
+        } else if (days <= 3) {
+          badgeClass = 'bg-amber-100 text-amber-900';
+          badgeText = state.lang === 'ar' ? (days === 0 ? 'ينتهي اليوم!' : `قريب الانتهاء (${days} يوم)`) : (days === 0 ? 'Expires today!' : `Expiring soon (${days}d)`);
+        }
+
+        return `
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between space-y-3">
+            <div class="space-y-1">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${badgeClass}">${badgeText}</span>
+                <button type="button" data-del-inv="${item.id}" class="del-inv-btn text-xs font-extrabold text-rose-700 hover:underline">${state.lang === 'ar' ? 'حذف' : 'Remove'}</button>
+              </div>
+              <h4 class="font-extrabold text-navy text-base">${item.name}</h4>
+              <p class="text-sm text-slate-700 font-semibold">${state.lang === 'ar' ? 'الكمية:' : 'Qty:'} ${item.qty} • ${state.lang === 'ar' ? 'الصلاحية:' : 'Exp:'} ${item.expiry}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.del-inv-btn').forEach((btn) => {
+        btn.addEventListener('click', () => removeInventoryItem(btn.getAttribute('data-del-inv')));
+      });
+    }
+
+    function renderCompare() {
+      const grid = document.getElementById('compare-grid');
+      if (!grid) return;
+      const q = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
+
+      const filtered = compareItems.filter((item) => {
+        const matchCat = state.filter === 'all' || item.cat === state.filter;
+        const title = (state.lang === 'ar' ? item.arTitle : item.enTitle).toLowerCase();
+        const sub = (state.lang === 'ar' ? item.arSub : item.enSub).toLowerCase();
+        return matchCat && (!q || title.includes(q) || sub.includes(q));
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full p-6 rounded-2xl bg-white border border-slate-200 text-center text-sm font-bold text-slate-600">${state.lang === 'ar' ? 'لا توجد أصناف مطابقة للبحث أو التصنيف المحدد.' : 'No items match your current search or category.'}</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((item) => {
+        const isAdded = state.selectedIds.includes(item.id);
+        return `
+          <div class="bg-white rounded-2xl p-5 border ${isAdded ? 'border-orangeBrand ring-2 ring-orangeBrand/35 shadow-[0_0_20px_-4px_rgba(249,115,22,0.3)]' : 'border-slate-200'} shadow-sm flex flex-col justify-between space-y-4 transition">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <div class="flex items-center gap-2">
+                  <span class="w-10 h-10 rounded-2xl bg-slate-100 flex items-center justify-center text-xl">${item.icon}</span>
+                  ${item.badge ? `<span class="px-2.5 py-1 rounded-full bg-green-100 text-greenBrand text-xs font-bold">${t().smartChoice}</span>` : ''}
+                </div>
+                <span class="text-xs md:text-sm font-extrabold text-orangeBrand">${t().healthScore}: ${item.score}%</span>
+              </div>
+              <h4 class="font-extrabold text-navy text-base md:text-lg mb-1 leading-snug">${state.lang === 'ar' ? item.arTitle : item.enTitle}</h4>
+              <p class="text-sm md:text-base text-slate-700 font-semibold leading-relaxed">${state.lang === 'ar' ? item.arSub : item.enSub}</p>
+            </div>
+            <div class="space-y-3 pt-3 border-t border-slate-100">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-baseline gap-2 flex-wrap">
+                  <span class="text-lg md:text-xl font-extrabold text-navy">${item.price} SAR</span>
+                  <span class="text-sm font-bold text-rose-700 bg-rose-50 px-2 py-0.5 rounded-md line-through">${t().oldPriceLabel}: ${item.oldPrice} SAR</span>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-navy text-xs md:text-sm font-bold">🔥 ${item.kcal} ${t().calUnit}</span>
+              </div>
+              <button type="button" data-select-id="${item.id}" class="select-item-btn w-full py-2 rounded-xl text-xs md:text-sm font-extrabold transition ${isAdded ? 'bg-greenBrand text-white glow-green' : 'bg-slate-100 hover:bg-orangeBrand hover:text-white text-navy'}">
+                ${isAdded ? t().addedItem : t().addItem}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.select-item-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          toggleSelectItem(Number(btn.getAttribute('data-select-id')));
+        });
+      });
+    }
+
+    function getShoppingSections() {
+      const chosen = compareItems.filter((i) => state.selectedIds.includes(i.id));
+      const scaleFactor = Math.max(1, Math.ceil(state.family / 2));
+
+      const mapItemWithQty = (label) => {
+        const qtyText = state.lang === 'ar' ? `${scaleFactor} حصة/حزمة (لـ ${state.family})` : `${scaleFactor} pack/portion (for ${state.family})`;
+        return `${label} — ${qtyText}`;
+      };
+
+      const rawSections = [
+        {
+          arName: '🥬 خضار وفواكه',
+          enName: '🥬 Fruits & Veggies',
+          items: [
+            ...chosen.filter((i) => i.group === 'produce').map((i) => mapItemWithQty(state.lang === 'ar' ? i.arTitle : i.enTitle)),
+            ...state.ingredients.filter((x) => ['طماطم', 'بطاطس'].includes(x)).map((x) => mapItemWithQty(x))
+          ]
+        },
+        {
+          arName: '🍗 بروتين وبيض',
+          enName: '🍗 Protein & Eggs',
+          items: [
+            ...chosen.filter((i) => i.group === 'protein').map((i) => mapItemWithQty(state.lang === 'ar' ? i.arTitle : i.enTitle)),
+            ...state.ingredients.filter((x) => ['بيض', 'دجاج', 'تونة'].includes(x)).map((x) => mapItemWithQty(x))
+          ]
+        },
+        {
+          arName: '🫘 بقوليات وحبوب',
+          enName: '🫘 Legumes & Grains',
+          items: [
+            ...chosen.filter((i) => i.group === 'grains').map((i) => mapItemWithQty(state.lang === 'ar' ? i.arTitle : i.enTitle)),
+            ...state.ingredients.filter((x) => ['عدس', 'شوفان', 'رز', 'فول'].includes(x)).map((x) => mapItemWithQty(x))
+          ]
+        },
+        {
+          arName: '🥛 ألبان ومبردات',
+          enName: '🥛 Dairy & Chilled',
+          items: [
+            ...chosen.filter((i) => i.group === 'dairy').map((i) => mapItemWithQty(state.lang === 'ar' ? i.arTitle : i.enTitle))
+          ]
+        }
+      ];
+
+      return rawSections.map((sec) => {
+        const shortagesOnly = [...new Set(sec.items)].filter((line) => !isItemCoveredByInventory(line));
+        return { ...sec, uniqueItems: shortagesOnly };
+      });
+    }
+
+    function buildFormattedShoppingText() {
+      const sections = getShoppingSections();
+      const header = state.lang === 'ar'
+        ? `🛒 قائمة تسوق BiteWise للنواقص (${state.family} أفراد):`
+        : `🛒 BiteWise Shortages Shopping List (${state.family} members):`;
+
+      const body = sections.map((sec) => {
+        const title = state.lang === 'ar' ? sec.arName : sec.enName;
+        const lines = sec.uniqueItems.length
+          ? sec.uniqueItems.map((x) => `• ${x}`).join('\n')
+          : `• ${state.lang === 'ar' ? 'لا توجد نواقص في هذا القسم حالياً' : 'No shortages in this section right now'}`;
+        return `${title}\n${lines}`;
+      }).join('\n\n');
+
+      return `${header}\n\n${body}`;
+    }
+
+    function renderShoppingList() {
+      const container = document.getElementById('shopping-list-container');
+      if (!container) return;
+      const sections = getShoppingSections();
+
+      container.innerHTML = sections.map((sec) => `
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="font-extrabold text-navy text-sm md:text-base">${state.lang === 'ar' ? sec.arName : sec.enName}</div>
+          <ul class="space-y-1 text-sm md:text-base font-semibold text-slate-700 leading-relaxed">
+            ${sec.uniqueItems.length ? sec.uniqueItems.map((x) => `<li>• ${x}</li>`).join('') : `<li class="text-slate-500 text-xs md:text-sm">${state.lang === 'ar' ? 'متوفر في المخزون أو غير مختار' : 'Covered in stock or not selected'}</li>`}
+          </ul>
+        </div>
+      `).join('');
+    }
+
+    function toggleIngredient(id) {
+      if (state.ingredients.includes(id)) {
+        state.ingredients = state.ingredients.filter((x) => x !== id);
+      } else {
+        state.ingredients.push(id);
+      }
+      saveState();
+      renderRecipes();
+      renderShoppingList();
+      renderSmartAssistant();
+    }
+
+    function renderRecipes() {
+      const poolEl = document.getElementById('ingredients-list');
+      const gridEl = document.getElementById('recipes-grid');
+      if (!poolEl || !gridEl) return;
+
+      poolEl.innerHTML = ingredientsPool.map((ing) => {
+        const active = state.ingredients.includes(ing.id);
+        return `<button type="button" data-ing="${ing.id}" class="ing-btn px-3.5 py-1.5 rounded-full text-xs md:text-sm font-bold border transition flex items-center gap-1.5 ${active ? 'bg-orangeBrand text-white border-orangeBrand glow-orange' : 'bg-slate-50 text-navy border-slate-200'}"><span>${ing.icon}</span><span>${state.lang === 'ar' ? ing.ar : ing.en}</span></button>`;
+      }).join('');
+
+      poolEl.querySelectorAll('.ing-btn').forEach((btn) => {
+        btn.addEventListener('click', () => toggleIngredient(btn.getAttribute('data-ing')));
+      });
+
+      const sorted = [...recipesList].sort((a, b) => {
+        const matchA = a.ing.filter((i) => state.ingredients.includes(i) || isItemCoveredByInventory(i)).length;
+        const matchB = b.ing.filter((i) => state.ingredients.includes(i) || isItemCoveredByInventory(i)).length;
+        return matchB - matchA;
+      });
+
+      gridEl.innerHTML = sorted.map((r) => {
+        const matches = r.ing.filter((i) => state.ingredients.includes(i) || isItemCoveredByInventory(i)).length;
+        const estFamilyCost = Math.round(r.baseCost * (1 + (state.family - 1) * 0.25));
+        return `
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-2">
+            <div class="flex items-center justify-between gap-2 flex-wrap text-xs md:text-sm font-bold">
+              <span class="text-greenBrand">${t().matchedIng}: ${matches}/${r.ing.length}</span>
+              <span class="text-orangeBrand">~${estFamilyCost} SAR (${state.lang === 'ar' ? 'تجريبي' : 'demo'}) • ${r.time} • 🔥 ${r.kcal} ${t().calUnit}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-xl">${r.icon}</span>
+              <h4 class="font-extrabold text-navy text-base md:text-lg">${state.lang === 'ar' ? r.arTitle : r.enTitle}</h4>
+            </div>
+            <p class="text-sm md:text-base text-slate-700 font-semibold leading-relaxed">${state.lang === 'ar' ? r.arDesc : r.enDesc}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function calculatePlan() {
+      const famRange = document.getElementById('family-range');
+      const budRange = document.getElementById('budget-range');
+      const profSel = document.getElementById('household-profile');
+
+      if (famRange) state.family = Number(famRange.value);
+      if (budRange) state.budget = Number(budRange.value);
+      if (profSel) state.profile = profSel.value;
+      saveState();
+
+      const famVal = document.getElementById('family-val');
+      const budVal = document.getElementById('budget-val');
+      const dailyEl = document.getElementById('daily-per-person-display');
+
+      if (famVal) famVal.textContent = state.family;
+      if (budVal) budVal.textContent = state.budget + ' SAR';
+
+      const perPersonDay = (state.budget / 7 / state.family).toFixed(1);
+      if (dailyEl) dailyEl.textContent = perPersonDay + ' SAR';
+
+      const weeklyMealsEstimate = Math.min(state.budget, Math.round(state.family * 14 * 4.5));
+
+      const profileNoteAr = state.profile === 'students'
+        ? 'مناسب للطلاب والشباب العاملين مع التركيز على وجبات سريعة واقتصادية وتقليل بواقي الطعام.'
+        : state.profile === 'kids'
+          ? 'مناسب لنمو الأطفال مع التركيز على الحليب والبيض والشوفان والفاكهة وتقليل السكريات.'
+          : 'مناسب للأسرة الصغيرة بتوزيع متوازن بين البقوليات والخضار الموسمية والبروتين.';
+
+      const profileNoteEn = state.profile === 'students'
+        ? 'Suited for students and working youth, focusing on fast budget meals and minimal leftovers.'
+        : state.profile === 'kids'
+          ? 'Suited for kids’ growth, prioritizing milk, eggs, oats, and fruit with less added sugar.'
+          : 'Suited for small households with a balanced mix of legumes, seasonal produce, and protein.';
+
+      const resEl = document.getElementById('budget-result');
+      if (resEl) {
+        resEl.innerHTML = state.lang === 'ar'
+          ? `<p class="font-extrabold text-navy text-base md:text-lg">متوسط الإنفاق اليومي للفرد: <span class="text-orangeBrand">${perPersonDay} ريال</span> <span class="text-xs text-slate-500 font-semibold">(الميزانية ÷ 7 ÷ ${state.family})</span></p>
+             <p class="text-sm md:text-base text-slate-700 font-semibold leading-relaxed">${profileNoteAr} التكلفة التقديرية لـ 14 وجبة أسبوعية للأسرة (بيانات تجريبية): <strong>${weeklyMealsEstimate} ريال</strong> من أصل ${state.budget} ريال.</p>`
+          : `<p class="font-extrabold text-navy text-base md:text-lg">Avg. Daily Spend per Person: <span class="text-orangeBrand">${perPersonDay} SAR</span> <span class="text-xs text-slate-500 font-semibold">(Budget ÷ 7 ÷ ${state.family})</span></p>
+             <p class="text-sm md:text-base text-slate-700 font-semibold leading-relaxed">${profileNoteEn} Estimated 14 weekly household meals (demo figures): <strong>${weeklyMealsEstimate} SAR</strong> out of ${state.budget} SAR.</p>`;
+      }
+      renderRecipes();
+      renderShoppingList();
+      renderSmartAssistant();
+    }
+
+    function getEffectiveTipsOffset() {
+      return (getDayOfYear() + manualTipsOffset) % tipsList.length;
+    }
+
+    function cycleTipsNow() {
+      manualTipsOffset = (manualTipsOffset + 1) % tipsList.length;
+      renderTips();
+    }
+
+    function stopAutoTips() {
+      if (autoTipsTimer) {
+        clearInterval(autoTipsTimer);
+        autoTipsTimer = null;
+      }
+    }
+
+    function startAutoTips() {
+      stopAutoTips();
+      if (!autoTipsEnabled || prefersReducedMotion) return;
+      autoTipsTimer = setInterval(() => {
+        cycleTipsNow();
+      }, 5000);
+    }
+
+    function renderTips() {
+      const grid = document.getElementById('tips-grid');
+      const statusEl = document.getElementById('tips-auto-status');
+      const toggleBtn = document.getElementById('toggle-auto-tips-btn');
+      const metaEl = document.getElementById('daily-article-meta');
+      if (!grid) return;
+
+      const dayNum = getDayOfYear();
+      const activeIdx = getEffectiveTipsOffset();
+      const todayLabel = formatTodayDisplay(state.lang);
+
+      if (metaEl) {
+        metaEl.textContent = state.lang === 'ar'
+          ? `📅 ${todayLabel} (يوم السنة ${dayNum}) • المقال النشط: #${activeIdx + 1} من ${tipsList.length}`
+          : `📅 ${todayLabel} (Day ${dayNum}) • Active article: #${activeIdx + 1} of ${tipsList.length}`;
+      }
+
+      if (statusEl) {
+        statusEl.textContent = (autoTipsEnabled && !prefersReducedMotion)
+          ? (state.lang === 'ar' ? '🔄 تحديث تلقائي نشط (5 ث)' : '🔄 Auto-refresh active (5s)')
+          : (state.lang === 'ar' ? '⏸️ التحديث متوقف' : '⏸️ Auto-refresh paused');
+      }
+      if (toggleBtn) {
+        toggleBtn.textContent = autoTipsEnabled
+          ? (state.lang === 'ar' ? 'إيقاف التحديث' : 'Pause Auto')
+          : (state.lang === 'ar' ? 'تشغيل التحديث' : 'Resume Auto');
+      }
+
+      const orderedTips = tipsList.map((_, idx) => tipsList[(idx + activeIdx) % tipsList.length]);
+
+      grid.innerHTML = orderedTips.map((tip, i) => `
+        <div class="bg-white rounded-2xl p-5 border ${i === 0 ? 'border-orangeBrand ring-2 ring-orangeBrand/25 shadow-[0_0_20px_-4px_rgba(249,115,22,0.28)]' : 'border-slate-200'} shadow-sm space-y-2 transition">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-slate-100 text-navy">${state.lang === 'ar' ? tip.arSource : tip.enSource}</span>
+            ${i === 0 ? `<span class="px-2.5 py-0.5 rounded-full bg-orangeBrand/15 text-orangeBrand text-xs font-extrabold">${state.lang === 'ar' ? (manualTipsOffset === 0 ? 'مقال اليوم • محدّث' : 'محدّث يدوياً الآن') : (manualTipsOffset === 0 ? 'Today’s Pick • Active' : 'Manually Updated')}</span>` : ''}
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xl">${tip.icon}</span>
+            <h4 class="font-extrabold text-navy text-base md:text-lg">${state.lang === 'ar' ? tip.arTitle : tip.enTitle}</h4>
+          </div>
+          <p class="text-sm md:text-base text-slate-700 font-semibold leading-relaxed">${state.lang === 'ar' ? tip.arBody : tip.enBody}</p>
+        </div>
+      `).join('');
+
+      grid.onmouseenter = () => stopAutoTips();
+      grid.onmouseleave = () => startAutoTips();
+    }
+
+    function bindEvents() {
+      document.querySelectorAll('.nav-btn, .m-nav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+      });
+
+      document.querySelectorAll('.cat-btn').forEach((btn) => {
+        btn.addEventListener('click', () => setFilter(btn.getAttribute('data-cat')));
+      });
+
+      document.querySelectorAll('.theme-opt-btn').forEach((btn) => {
+        btn.addEventListener('click', () => applyTheme(btn.getAttribute('data-theme-val')));
+      });
+
+      document.getElementById('theme-cycle-mobile')?.addEventListener('click', () => {
+        const order = ['light', 'dark', 'auto'];
+        const next = order[(order.indexOf(state.theme) + 1) % order.length];
+        applyTheme(next);
+      });
+
+      if (systemDarkMedia && systemDarkMedia.addEventListener) {
+        systemDarkMedia.addEventListener('change', () => {
+          if (state.theme === 'auto') {
+            applyTheme('auto');
+          }
+        });
+      }
+
+      document.getElementById('search-input')?.addEventListener('input', renderCompare);
+      document.getElementById('clear-selection-btn')?.addEventListener('click', clearSelectedItems);
+      document.getElementById('pantry-form')?.addEventListener('submit', addInventoryItem);
+
+      const stripSection = document.getElementById('smart-assistant-strip');
+      stripSection?.addEventListener('mouseenter', () => {
+        smartStripHovered = true;
+        stopSmartStripTimer();
+      });
+      stripSection?.addEventListener('mouseleave', () => {
+        smartStripHovered = false;
+        startSmartStripTimer();
+      });
+
+      document.getElementById('smart-prev-btn')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const items = buildSmartAssistantItems();
+        if (!items.length) return;
+        smartStripIndex = (smartStripIndex - 1 + items.length) % items.length;
+        renderSmartAssistant();
+      });
+
+      document.getElementById('smart-next-btn')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const items = buildSmartAssistantItems();
+        if (!items.length) return;
+        smartStripIndex = (smartStripIndex + 1) % items.length;
+        renderSmartAssistant();
+      });
+
+      const handleLangToggle = () => {
+        state.lang = state.lang === 'ar' ? 'en' : 'ar';
+        saveState();
+        renderAll();
+      };
+      document.getElementById('lang-btn-desktop')?.addEventListener('click', handleLangToggle);
+      document.getElementById('lang-btn-mobile')?.addEventListener('click', handleLangToggle);
+
+      const modal = document.getElementById('vision-modal');
+      const openModal = () => modal?.classList.remove('hidden');
+      const closeModal = () => modal?.classList.add('hidden');
+
+      document.getElementById('vision-btn-desktop')?.addEventListener('click', openModal);
+      document.getElementById('vision-btn-mobile')?.addEventListener('click', openModal);
+      document.getElementById('close-vision-btn')?.addEventListener('click', closeModal);
+      document.getElementById('close-vision-footer-btn')?.addEventListener('click', closeModal);
+
+      document.getElementById('copy-list-btn')?.addEventListener('click', (e) => {
+        const text = buildFormattedShoppingText();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => {});
+        }
+        const btn = e.currentTarget;
+        const orig = btn.textContent;
+        btn.textContent = t().copiedListBtn;
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      });
+
+      document.getElementById('wa-list-btn')?.addEventListener('click', () => {
+        const encoded = encodeURIComponent(buildFormattedShoppingText());
+        window.open(`https://wa.me/?text=${encoded}`, '_blank', 'noopener,noreferrer');
+      });
+
+      document.getElementById('manual-refresh-tips-btn')?.addEventListener('click', () => {
+        cycleTipsNow();
+        if (autoTipsEnabled) startAutoTips();
+      });
+
+      document.getElementById('toggle-auto-tips-btn')?.addEventListener('click', () => {
+        autoTipsEnabled = !autoTipsEnabled;
+        if (autoTipsEnabled) {
+          cycleTipsNow();
+          startAutoTips();
+        } else {
+          stopAutoTips();
+        }
+        renderTips();
+      });
+
+      document.getElementById('family-range')?.addEventListener('input', calculatePlan);
+      document.getElementById('budget-range')?.addEventListener('input', calculatePlan);
+      document.getElementById('household-profile')?.addEventListener('change', calculatePlan);
+    }
+
+    function renderAll() {
+      const famRange = document.getElementById('family-range');
+      const budRange = document.getElementById('budget-range');
+      const profSel = document.getElementById('household-profile');
+
+      if (famRange) famRange.value = state.family;
+      if (budRange) budRange.value = state.budget;
+      if (profSel) profSel.value = state.profile;
+
+      applyTheme(state.theme);
+      applyLanguage();
+      switchTab(state.tab);
+      setFilter(state.filter);
+      updateSelectionStats();
+      renderInventory();
+      renderRecipes();
+      calculatePlan();
+      renderTips();
+      renderSmartAssistant();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      bindEvents();
+      renderAll();
+      startAutoTips();
+      startSmartStripTimer();
+    });
+  </script>
+</body>
+</html>
