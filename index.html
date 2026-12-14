@@ -57,6 +57,24 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
+    /* Illumination / Glow Effects */
+    .glow-orange {
+      box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.35), 0 0 18px rgba(249, 115, 22, 0.45);
+    }
+    .glow-green {
+      box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.35), 0 0 16px rgba(34, 197, 94, 0.4);
+    }
+    .strip-illumination {
+      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.25), 0 8px 26px -6px rgba(22, 163, 74, 0.22);
+    }
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    [role="button"]:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.45), 0 0 14px rgba(249, 115, 22, 0.3);
+    }
+
     /* Smart Appearance (Dark Mode - Comfortable Slate/Navy Palette) */
     html.dark body {
       background-color: #0A1628;
@@ -100,20 +118,22 @@
       color: #94A3B8 !important;
     }
     html.dark #smart-assistant-strip {
-      background-color: rgba(16, 42, 46, 0.85) !important;
-      border-color: rgba(34, 197, 94, 0.35) !important;
+      background-color: rgba(16, 42, 46, 0.9) !important;
+      border-color: rgba(74, 222, 128, 0.45) !important;
+      box-shadow: 0 0 24px -4px rgba(34, 197, 94, 0.28);
     }
     html.dark #smart-strip-card {
       background-color: #11223A !important;
-      border-color: rgba(34, 197, 94, 0.28) !important;
+      border-color: rgba(74, 222, 128, 0.35) !important;
     }
     html.dark #smart-strip-card:hover {
       background-color: #152A47 !important;
+      box-shadow: 0 0 18px rgba(74, 222, 128, 0.22);
     }
     html.dark #smart-strip-counter {
       background-color: #11223A !important;
       color: #86EFAC !important;
-      border-color: rgba(34, 197, 94, 0.35) !important;
+      border-color: rgba(74, 222, 128, 0.4) !important;
     }
     html.dark #smart-prev-btn,
     html.dark #smart-next-btn {
@@ -155,190 +175,7 @@
 
     /* Smooth horizontal transition for BiteWise Smart Tips */
     .smart-slide-enter {
-      animation: smartSlideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    @keyframes smartSlideIn {
-      from {
-        opacity: 0;
-        transform: translateX(-14px);
-      }
-      to {
-        opacity: 1;
-        transform: translateX(0);
-      }
-    }
-    html[lang="en"] .smart-slide-enter {
-      animation-name: smartSlideInLtr;
-    }
-    @keyframes smartSlideInLtr {
-      from {
-        opacity: 0;
-        transform: translateX(14px);
-      }
-      to {
-        opacity: 1;
-        transform: translateX(0);
-      }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .smart-slide-enter { animation: none !important; }
-      body { transition: none !important; }
-    }
-  </style>
-</head>
-<body class="min-h-screen flex flex-col md:flex-row pb-24 md:pb-0">
-
-  <!-- Desktop Sidebar -->
-  <aside class="hidden md:flex md:w-72 bg-navy text-white flex-col justify-between p-6 sticky top-0 h-screen shrink-0 shadow-xl">
-    <div>
-      <div class="flex items-center gap-3 mb-8">
-        <div class="w-11 h-11 rounded-2xl bg-orangeBrand flex items-center justify-center font-extrabold text-xl text-white shadow-lg">BW</div>
-        <div>
-          <h1 class="text-xl font-extrabold tracking-tight"><span class="text-white">Bite</span><span class="text-orangeBrand">Wise</span></h1>
-          <p class="text-xs text-slate-300 leading-snug" data-i18n="tagline">غذاؤك بذكاء • صحة أفضل لحياة أفضل</p>
-        </div>
-      </div>
-
-      <nav class="space-y-2" id="desktop-nav">
-        <button type="button" data-tab="budget" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition bg-orangeBrand text-white">
-          <span>👨‍👩‍👧‍👦</span><span data-i18n="navBudget">تخطيط الوجبات والميزانية</span>
-        </button>
-        <button type="button" data-tab="pantry" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition text-slate-300 hover:bg-navyLight">
-          <span>🧊</span><span data-i18n="navPantry">المخزون والصلاحية</span>
-        </button>
-        <button type="button" data-tab="recipes" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition text-slate-300 hover:bg-navyLight">
-          <span>🥗</span><span data-i18n="navRecipes">وصفات ومكوناتك</span>
-        </button>
-        <button type="button" data-tab="compare" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition text-slate-300 hover:bg-navyLight">
-          <span>🛒</span><span data-i18n="navCompare">البدائل وقائمة التسوق</span>
-        </button>
-        <button type="button" data-tab="tips" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition text-slate-300 hover:bg-navyLight">
-          <span>📰</span><span data-i18n="navTips">مقالات وتنبيهات</span>
-        </button>
-      </nav>
-    </div>
-
-    <div class="space-y-2.5 border-t border-slate-700 pt-4">
-      <!-- Smart Appearance Selector (Desktop) -->
-      <div class="bg-navyLight/90 p-2 rounded-xl border border-slate-700/80 space-y-1.5">
-        <div class="flex items-center justify-between px-1">
-          <span class="text-xs font-extrabold text-slate-300" data-i18n="themeTitle">المظهر الذكي</span>
-          <span id="theme-status-desktop" class="text-[11px] font-bold text-emerald-300">تلقائي</span>
-        </div>
-        <div class="grid grid-cols-3 gap-1" id="desktop-theme-group">
-          <button type="button" data-theme-val="light" class="theme-opt-btn py-1.5 px-1.5 rounded-lg text-xs font-extrabold transition flex items-center justify-center gap-1 text-slate-300 hover:bg-slate-700">
-            <span>☀️</span><span data-i18n="themeLight">نهاري</span>
-          </button>
-          <button type="button" data-theme-val="dark" class="theme-opt-btn py-1.5 px-1.5 rounded-lg text-xs font-extrabold transition flex items-center justify-center gap-1 text-slate-300 hover:bg-slate-700">
-            <span>🌙</span><span data-i18n="themeDark">ليلي</span>
-          </button>
-          <button type="button" data-theme-val="auto" class="theme-opt-btn py-1.5 px-1.5 rounded-lg text-xs font-extrabold transition flex items-center justify-center gap-1 bg-greenBrand text-white">
-            <span>🖥️</span><span data-i18n="themeAuto">تلقائي</span>
-          </button>
-        </div>
-      </div>
-
-      <button type="button" id="lang-btn-desktop" class="w-full py-2.5 px-4 rounded-xl bg-navyLight hover:bg-slate-700 text-sm font-bold flex items-center justify-center gap-2 transition">
-        <span>🌐</span><span id="lang-label-desktop">English</span>
-      </button>
-      <button type="button" id="vision-btn-desktop" class="w-full py-2.5 px-4 rounded-xl border border-orangeBrand/50 text-orangeBrand hover:bg-orangeBrand/10 text-sm font-bold transition" data-i18n="visionBtn">
-        رؤية وملخص المشروع
-      </button>
-    </div>
-  </aside>
-
-  <!-- Mobile Top Header -->
-  <header class="md:hidden bg-navy text-white px-4 py-3.5 flex items-center justify-between sticky top-0 z-40 shadow-md">
-    <div class="flex items-center gap-2.5">
-      <div class="w-9 h-9 rounded-xl bg-orangeBrand flex items-center justify-center font-extrabold text-base">BW</div>
-      <div>
-        <div class="font-extrabold text-lg leading-none"><span class="text-white">Bite</span><span class="text-orangeBrand">Wise</span></div>
-        <div class="text-xs text-slate-300 mt-0.5" data-i18n="tagline">غذاؤك بذكاء • صحة أفضل لحياة أفضل</div>
-      </div>
-    </div>
-    <div class="flex items-center gap-1.5">
-      <button type="button" id="theme-cycle-mobile" class="px-2.5 py-1.5 rounded-lg bg-navyLight border border-slate-600 text-white text-xs font-extrabold flex items-center gap-1" aria-label="Smart Appearance">
-        <span id="theme-icon-mobile">🖥️</span>
-        <span id="theme-label-mobile">تلقائي</span>
-      </button>
-      <button type="button" id="vision-btn-mobile" class="px-2.5 py-1.5 rounded-lg bg-navyLight text-orangeBrand text-xs font-bold" data-i18n="visionShort">الرؤية</button>
-      <button type="button" id="lang-btn-mobile" class="px-2.5 py-1.5 rounded-lg bg-orangeBrand text-white text-xs font-bold"><span id="lang-label-mobile">EN</span></button>
-    </div>
-  </header>
-
-  <!-- Main Content -->
-  <main class="flex-1 p-4 md:p-8 max-w-6xl mx-auto w-full space-y-5">
-
-    <!-- Hero Banner -->
-    <div class="bg-gradient-to-l from-navy to-navyLight text-white rounded-3xl p-6 md:p-8 shadow-lg relative overflow-hidden">
-      <div class="max-w-3xl relative z-10">
-        <div class="flex flex-wrap items-center gap-2 mb-3">
-          <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-400/15 border border-emerald-300/30 text-emerald-300 text-xs font-bold" data-i18n="heroBadge">الصحة حق للجميع • من الصغير إلى الكبير</span>
-          <span id="live-today-date-badge" class="inline-block px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-slate-100 text-xs font-extrabold"></span>
-        </div>
-        <h2 class="text-xl md:text-3xl font-extrabold mb-2.5 leading-snug" data-i18n="heroTitle">خطط وجباتك وفق ميزانيتك وتابع مخزونك لتقليل الهدر</h2>
-        <p class="text-slate-200 text-sm md:text-base mb-0 leading-relaxed" data-i18n="heroDesc">ابدأ بتحديد ميزانيتك وعدد أفراد أسرتك، ثم راجع مخزون مطبخك وتواريخ الصلاحية، وولّد قائمة تسوق للنواقص فقط.</p>
-      </div>
-    </div>
-
-    <!-- KPI & Budget Indicators Strip -->
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-      <div class="bg-white border border-slate-200 px-4 py-3 rounded-2xl shadow-sm">
-        <div class="text-xs text-slate-600 font-bold" data-i18n="dailyPerPersonLabel">متوسط اليوم للفرد</div>
-        <div class="text-base md:text-lg font-extrabold text-greenBrand mt-0.5" id="daily-per-person-display">16.1 SAR</div>
-      </div>
-      <div class="bg-white border border-slate-200 px-4 py-3 rounded-2xl shadow-sm">
-        <div class="text-xs text-slate-600 font-bold" data-i18n="expiringSoonLabel">قريب الانتهاء (≤3 أيام)</div>
-        <div class="text-base md:text-lg font-extrabold text-orangeBrand mt-0.5" id="expiring-count-display">0</div>
-      </div>
-      <div class="bg-white border border-slate-200 px-4 py-3 rounded-2xl shadow-sm">
-        <div class="text-xs text-slate-600 font-bold" data-i18n="selectedCalLabel">سعرات مختارة</div>
-        <div class="text-base md:text-lg font-extrabold text-amber-600 mt-0.5" id="selected-kcal-display">0 kcal</div>
-      </div>
-      <div class="bg-white border border-slate-200 px-4 py-3 rounded-2xl shadow-sm">
-        <div class="text-xs text-slate-600 font-bold" data-i18n="selectedCostLabel">تكلفة المختار (تجريبي)</div>
-        <div class="text-base md:text-lg font-extrabold text-sky-700 mt-0.5" id="selected-cost-display">0 SAR</div>
-      </div>
-    </div>
-
-    <!-- BiteWise Smart Tips | نصائح وتنبيهات ذكية -->
-    <section id="smart-assistant-strip" aria-label="BiteWise Smart Tips | نصائح وتنبيهات ذكية" class="bg-emerald-50/75 border border-emerald-200/90 rounded-2xl p-3.5 md:p-4 shadow-sm space-y-2.5">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2 flex-wrap">
-          <span class="px-2.5 py-0.5 rounded-full bg-greenBrand text-white text-xs font-extrabold tracking-tight" data-i18n="smartTipsBrand">BiteWise Smart Tips</span>
-          <span class="text-xs md:text-sm font-extrabold text-navy" data-i18n="smartTipsSubtitle">نصائح وتنبيهات ذكية</span>
-        </div>
-        <div class="flex items-center gap-1.5">
-          <div id="smart-strip-dots" class="hidden sm:flex items-center gap-1 mx-1"></div>
-          <span id="smart-strip-counter" class="text-xs font-extrabold text-emerald-900 bg-white/80 px-2 py-0.5 rounded-md border border-emerald-200">1 / 5</span>
-          <button type="button" id="smart-prev-btn" class="w-7 h-7 rounded-lg bg-white hover:bg-emerald-100 border border-emerald-200 text-navy text-xs font-extrabold flex items-center justify-center transition" aria-label="Previous tip">‹</button>
-          <button type="button" id="smart-next-btn" class="w-7 h-7 rounded-lg bg-white hover:bg-emerald-100 border border-emerald-200 text-navy text-xs font-extrabold flex items-center justify-center transition" aria-label="Next tip">›</button>
-        </div>
-      </div>
-
-      <div id="smart-strip-card" role="button" tabindex="0" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3 rounded-xl bg-white hover:bg-emerald-50/40 border border-emerald-200/80 transition cursor-pointer overflow-hidden">
-        <div id="smart-strip-content" class="flex items-start sm:items-center gap-3 smart-slide-enter">
-          <div id="smart-strip-icon-box" class="w-10 h-10 rounded-xl flex items-center justify-center text-xl shrink-0">
-            <span id="smart-strip-icon">🧊</span>
-          </div>
-          <div class="space-y-0.5">
-            <div class="flex items-center gap-2 flex-wrap">
-              <span id="smart-strip-category" class="text-xs font-extrabold px-2 py-0.5 rounded-md"></span>
-              <span id="smart-strip-title" class="text-sm md:text-base font-extrabold text-navy leading-snug"></span>
-            </div>
-            <p id="smart-strip-desc" class="text-xs md:text-sm text-slate-700 font-semibold leading-relaxed"></p>
-          </div>
-        </div>
-        <span id="smart-strip-cta" class="text-xs md:text-sm font-extrabold text-greenBrand hover:text-emerald-800 shrink-0 self-end sm:self-center"></span>
-      </div>
-    </section>
-
-    <!-- Demo Data & Clear Selection Banner -->
-    <div id="smart-alert-box" class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-950 text-sm font-bold flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 leading-relaxed">
-      <div class="text-xs md:text-sm text-amber-900 font-semibold" data-i18n="demoDisclaimer">تنويه: الأسعار والسعرات المعروضة حالياً بيانات تجريبية لأغراض العرض، بينما تستند الإرشادات الصحية والغذائية والبيئية إلى مصادر عالمية معلنة.</div>
-      <button type="button" id="clear-selection-btn" class="px-3.5 py-1.5 rounded-xl bg-white border border-amber-300 text-amber-900 text-xs md:text-sm font-extrabold shrink-0 self-start sm:self-auto" data-i18n="clearSelectionBtn">إفراغ المختار</button>
-    </div>
-
+      animation: smartSlideIn 0.45s cubic-bezier(0.22, 1, 0
     <!-- TAB 1: FAMILY BUDGET & MEAL PLANNER (PRIMARY ENTRY) -->
     <section id="tab-budget" class="tab-section space-y-5">
       <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-5">
@@ -390,7 +227,7 @@
             <input type="date" id="inv-expiry" required class="w-full px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-sm font-bold text-navy" />
           </div>
           <div class="flex items-end">
-            <button type="submit" id="inv-submit-btn" class="w-full py-2.5 px-4 rounded-xl bg-orangeBrand hover:bg-orangeDark text-white text-sm font-extrabold transition" data-i18n="addInventoryBtn">+ إضافة للمخزون</button>
+            <button type="submit" id="inv-submit-btn" class="w-full py-2.5 px-4 rounded-xl bg-orangeBrand hover:bg-orangeDark glow-orange text-white text-sm font-extrabold transition" data-i18n="addInventoryBtn">+ إضافة للمخزون</button>
           </div>
         </form>
 
@@ -416,7 +253,7 @@
       </div>
 
       <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1" id="category-filters">
-        <button type="button" data-cat="all" class="cat-btn px-4 py-2 rounded-xl text-xs md:text-sm font-bold bg-navy text-white shrink-0" data-i18n="catAll">الكل</button>
+        <button type="button" data-cat="all" class="cat-btn px-4 py-2 rounded-xl text-xs md:text-sm font-bold bg-navy text-white glow-green shrink-0" data-i18n="catAll">الكل</button>
         <button type="button" data-cat="meals" class="cat-btn px-4 py-2 rounded-xl text-xs md:text-sm font-bold bg-white text-navy border border-slate-200 shrink-0" data-i18n="catMeals">وجبات وبروتين</button>
         <button type="button" data-cat="produce" class="cat-btn px-4 py-2 rounded-xl text-xs md:text-sm font-bold bg-white text-navy border border-slate-200 shrink-0" data-i18n="catProduce">خضار وفواكه</button>
         <button type="button" data-cat="grocery" class="cat-btn px-4 py-2 rounded-xl text-xs md:text-sm font-bold bg-white text-navy border border-slate-200 shrink-0" data-i18n="catGrocery">مقاضي وألبان وبقوليات</button>
@@ -434,7 +271,7 @@
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
             <button type="button" id="copy-list-btn" class="px-4 py-2 rounded-xl bg-navy text-white text-xs md:text-sm font-extrabold" data-i18n="copyListBtn">نسخ القائمة</button>
-            <button type="button" id="wa-list-btn" class="px-4 py-2 rounded-xl bg-greenBrand hover:bg-green-700 text-white text-xs md:text-sm font-extrabold flex items-center gap-1.5 transition">
+            <button type="button" id="wa-list-btn" class="px-4 py-2 rounded-xl bg-greenBrand hover:bg-green-700 glow-green text-white text-xs md:text-sm font-extrabold flex items-center gap-1.5 transition">
               <span>💬</span><span data-i18n="whatsappListBtn">مشاركة واتساب</span>
             </button>
           </div>
@@ -452,7 +289,7 @@
         </div>
         <div class="flex items-center gap-2 flex-wrap">
           <span id="tips-auto-status" class="px-3 py-1 rounded-full bg-green-50 border border-green-200 text-xs md:text-sm font-extrabold text-greenBrand">🔄 تحديث تلقائي نشط (5 ث)</span>
-          <button type="button" id="manual-refresh-tips-btn" class="px-3.5 py-1.5 rounded-xl bg-orangeBrand hover:bg-orangeDark text-white text-xs md:text-sm font-extrabold transition">تحديث يدوي</button>
+          <button type="button" id="manual-refresh-tips-btn" class="px-3.5 py-1.5 rounded-xl bg-orangeBrand hover:bg-orangeDark glow-orange text-white text-xs md:text-sm font-extrabold transition">تحديث يدوي</button>
           <button type="button" id="toggle-auto-tips-btn" class="px-3.5 py-1.5 rounded-xl bg-navy text-white text-xs md:text-sm font-extrabold">إيقاف التحديث</button>
         </div>
       </div>
@@ -463,7 +300,7 @@
 
   <!-- Mobile Bottom Navigation -->
   <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 flex justify-around py-2 z-40 shadow-lg">
-    <button type="button" data-tab="budget" class="m-nav-btn flex flex-col items-center text-xs font-bold text-orangeBrand">
+    <button type="button" data-tab="budget" class="m-nav-btn flex flex-col items-center text-xs font-extrabold text-orangeBrand drop-shadow-[0_0_8px_rgba(249,115,22,0.55)]">
       <span class="text-lg">👨‍👩‍👧‍👦</span><span data-i18n="navBudgetShort">الميزانية</span>
     </button>
     <button type="button" data-tab="pantry" class="m-nav-btn flex flex-col items-center text-xs font-bold text-slate-600">
@@ -639,7 +476,7 @@
       document.querySelectorAll('.theme-opt-btn').forEach((btn) => {
         const active = btn.getAttribute('data-theme-val') === state.theme;
         btn.className = active
-          ? 'theme-opt-btn py-1.5 px-1.5 rounded-lg text-xs font-extrabold transition flex items-center justify-center gap-1 bg-greenBrand text-white shadow-sm'
+          ? 'theme-opt-btn py-1.5 px-1.5 rounded-lg text-xs font-extrabold transition flex items-center justify-center gap-1 bg-greenBrand text-white glow-green'
           : 'theme-opt-btn py-1.5 px-1.5 rounded-lg text-xs font-extrabold transition flex items-center justify-center gap-1 text-slate-300 hover:bg-slate-700';
       });
     }
@@ -672,508 +509,4 @@
         expiringSoonLabel: 'قريب الانتهاء (≤3 أيام)',
         selectedCalLabel: 'سعرات مختارة',
         selectedCostLabel: 'تكلفة المختار (تجريبي)',
-        demoDisclaimer: 'تنويه: الأسعار والسعرات المعروضة حالياً بيانات تجريبية لأغراض العرض، بينما تستند الإرشادات الصحية والغذائية والبيئية إلى مصادر عالمية معلنة.',
-        clearSelectionBtn: 'إفراغ المختار',
-        budgetTitle: '1. تخطيط الأسرة والميزانية الأسبوعية',
-        stepOneBadge: 'الخطوة الأولى',
-        familySizeLabel: 'عدد أفراد الأسرة:',
-        weeklyBudgetLabel: 'الميزانية الأسبوعية (ريال):',
-        householdProfileLabel: 'فئة الأسرة الغالبة:',
-        profMixed: 'أسرة صغيرة / متنوعة (كبار وأطفال)',
-        profStudents: 'طلاب أو شباب عاملون',
-        profKids: 'تركيز على نمو الأطفال',
-        pantryInvTitle: '2. مخزون الطعام المتبقي وتاريخ الصلاحية',
-        pantryInvSub: 'سجّل المواد المتوفرة لديك وتواريخ انتهائها لتنبيهك بما يجب استهلاكه أولاً وتوليد قائمة تسوق للنواقص فقط.',
-        grpProduce: 'خضار وفواكه',
-        grpProtein: 'بروتين وبيض',
-        grpGrains: 'بقوليات وحبوب',
-        grpDairy: 'ألبان ومبردات',
-        expiryDateLabel: 'تاريخ الانتهاء',
-        addInventoryBtn: '+ إضافة للمخزون',
-        pantryTitle: 'ماذا يوجد في مطبخك اليوم؟',
-        pantrySub: 'اختر المكونات المتوفرة لديك لترتيب الوصفات الاقتصادية وتقليل هدر الطعام:',
-        compareHeading: 'مقارنة الخيارات الصحية والاقتصادية (بيانات تجريبية)',
-        searchPlaceholder: 'ابحث عن وجبة، فاكهة، خضار، أو ألبان...',
-        catAll: 'الكل',
-        catMeals: 'وجبات وبروتين',
-        catProduce: 'خضار وفواكه',
-        catGrocery: 'مقاضي وألبان وبقوليات',
-        catKids: 'تغذية الأطفال',
-        groceryListTitle: '3. قائمة التسوق الذكية (النواقص فقط وحسب الأسرة)',
-        groceryListSub: 'تستبعد تلقائياً الأصناف المتوفرة في مخزونك وتقدّر الكمية حسب عدد أفراد الأسرة.',
-        copyListBtn: 'نسخ القائمة',
-        copiedListBtn: 'تم النسخ ✓',
-        whatsappListBtn: 'مشاركة واتساب',
-        tipsTitle: 'تقارير ومقالات موثقة في التغذية وتقليل الهدر',
-        modalTitle: 'غذاؤك بذكاء • صحة أفضل لحياة أفضل',
-        visionHeading: 'رؤيتنا:',
-        visionText: 'جعل التغذية الصحية خياراً متاحاً للجميع، وليس امتيازاً لفئة محددة، انطلاقاً من إيماننا بأن الصحة حق للجميع، من الصغير إلى الكبير، ومن الغني إلى الفقير.',
-        missionHeading: 'رسالتنا:',
-        missionText: 'مساعدة الأسر الصغيرة والطلاب والشباب العاملين على ضبط مصروف الطعام وتقليل الهدر عبر تخطيط الوجبات والمخزون وقائمة التسوق الذكية.',
-        summaryHeading: 'ملخص المشروع والمنهجية:',
-        summaryProblem: 'الوظائف الثلاث: تخطيط الوجبات وفق الميزانية، قائمة تسوق ذكية للنواقص، وتتبع الطعام المتبقي وتاريخ انتهاء صلاحيته.',
-        summarySolution: 'الشفافية والبيانات: الأسعار والسعرات الحالية بيانات تجريبية لأغراض العرض، بينما تعتمد الإرشادات الصحية والبيئية على تقارير WHO وUNEP و2026 SOFI / Global Nutrition.',
-        closeBtn: 'إغلاق',
-        smartChoice: 'خيار أذكى وأوفر (تجريبي)',
-        healthScore: 'مؤشر صحي (تجريبي)',
-        oldPriceLabel: 'السابق',
-        matchedIng: 'مكونات متوفرة',
-        calUnit: 'سعرة حرارية',
-        addItem: '+ أضف للقائمة',
-        addedItem: '✓ مضاف للقائمة'
-      },
-      en: {
-        tagline: 'Eat Smart • Better Health for a Better Life',
-        navBudget: 'Budget & Meal Plan',
-        navPantry: 'Pantry & Expiry',
-        navRecipes: 'Recipes & Kitchen',
-        navCompare: 'Options & Shopping List',
-        navTips: 'Articles & Alerts',
-        navBudgetShort: 'Budget',
-        navPantryShort: 'Pantry',
-        navRecipesShort: 'Recipes',
-        navCompareShort: 'Shopping',
-        navTipsShort: 'Articles',
-        themeTitle: 'Smart Appearance',
-        themeLight: 'Light',
-        themeDark: 'Dark',
-        themeAuto: 'Auto',
-        visionBtn: 'Vision & Project Summary',
-        visionShort: 'Vision',
-        heroBadge: 'Health Is a Right for All • Young & Old',
-        heroTitle: 'Plan Meals Within Budget & Track Expiry to Cut Waste',
-        heroDesc: 'Start with your budget and household size, check pantry stock and expiry dates, and generate a shortages-only shopping list.',
-        smartTipsBrand: 'BiteWise Smart Tips',
-        smartTipsSubtitle: 'Smart Tips & Alerts',
-        dailyPerPersonLabel: 'Daily Spend / Person',
-        expiringSoonLabel: 'Expiring Soon (≤3d)',
-        selectedCalLabel: 'Selected Calories',
-        selectedCostLabel: 'Selected Cost (Demo)',
-        demoDisclaimer: 'Note: Prices and calories shown are sample/demo figures for display, while health, diet-cost, and waste guidance draw on cited global reports.',
-        clearSelectionBtn: 'Clear Selected',
-        budgetTitle: '1. Household & Weekly Budget Planner',
-        stepOneBadge: 'Step 1',
-        familySizeLabel: 'Household Members:',
-        weeklyBudgetLabel: 'Weekly Budget (SAR):',
-        householdProfileLabel: 'Primary Household Type:',
-        profMixed: 'Small / Mixed Household',
-        profStudents: 'Students or Working Youth',
-        profKids: 'Kids Growth Focus',
-        pantryInvTitle: '2. Leftover Food Stock & Expiration Tracker',
-        pantryInvSub: 'Log items on hand and their expiration dates to prioritize what to eat first and buy shortages only.',
-        grpProduce: 'Fruits & Veggies',
-        grpProtein: 'Protein & Eggs',
-        grpGrains: 'Legumes & Grains',
-        grpDairy: 'Dairy & Chilled',
-        expiryDateLabel: 'Expiration Date',
-        addInventoryBtn: '+ Add to Stock',
-        pantryTitle: 'What is in your kitchen today?',
-        pantrySub: 'Select ingredients available at home to rank budget recipes and reduce food waste:',
-        compareHeading: 'Healthy & Economical Options (Demo Data)',
-        searchPlaceholder: 'Search any meal, fruit, veggie, or dairy...',
-        catAll: 'All',
-        catMeals: 'Meals & Protein',
-        catProduce: 'Fruits & Veggies',
-        catGrocery: 'Groceries, Dairy & Legumes',
-        catKids: 'Kids Nutrition',
-        groceryListTitle: '3. Smart Shopping List (Shortages Only & Family-Scaled)',
-        groceryListSub: 'Automatically excludes items already in your stock and scales quantities by household size.',
-        copyListBtn: 'Copy List',
-        copiedListBtn: 'Copied ✓',
-        whatsappListBtn: 'Share WhatsApp',
-        tipsTitle: 'Verified Nutrition & Waste Reduction Reports & Articles',
-        modalTitle: 'Eat Smart • Better Health for a Better Life',
-        visionHeading: 'Our Vision:',
-        visionText: 'Making healthy nutrition accessible to everyone rather than a privilege for a few, grounded in the belief that health is a right for all—young and old, rich and poor.',
-        missionHeading: 'Our Mission:',
-        missionText: 'Helping small households, students, and working youth control food spend and cut waste through meal budgeting, pantry tracking, and smart shopping lists.',
-        summaryHeading: 'Project Summary & Methodology:',
-        summaryProblem: 'Three Core Functions: Budget-based meal planning, shortages-only smart shopping list, and leftover food & expiration tracking.',
-        summarySolution: 'Transparency & Data: Prices and calories in this prototype are sample figures for demonstration, while health and waste guidance reference WHO, UNEP, and 2026 SOFI / Global Nutrition reports.',
-        closeBtn: 'Close',
-        smartChoice: 'Smarter Pick (Demo)',
-        healthScore: 'Health Score (Demo)',
-        oldPriceLabel: 'Was',
-        matchedIng: 'Matched Ingredients',
-        calUnit: 'kcal',
-        addItem: '+ Add to List',
-        addedItem: '✓ Added to List'
-      }
-    };
-
-    const compareItems = [
-      { id: 1, icon: '🍗', cat: 'meals', group: 'protein', arTitle: 'وجبة دجاج مشوي + أرز بني وسلطة', enTitle: 'Grilled Chicken + Brown Rice & Salad', arSub: 'بديل صحي ومشبع مقارنة بالوجبات السريعة المقلية', enSub: 'Filling healthy alternative vs. deep-fried fast food', price: 22, oldPrice: 36, score: 94, kcal: 480, badge: true },
-      { id: 2, icon: '🐟', cat: 'meals', group: 'protein', arTitle: 'تونة طبيعية بالماء + خبز حبوب كاملة وخضار', enTitle: 'Water-Packed Tuna + Whole Grain & Veggies', arSub: 'وجبة سريعة غنية بأوميغا 3 ومناسبة للدوام والدراسة', enSub: 'Quick omega-3 meal ideal for work and study days', price: 16, oldPrice: 29, score: 90, kcal: 390, badge: false },
-      { id: 3, icon: '🥗', cat: 'meals', group: 'grains', arTitle: 'فول مدمس بزيت الزيتون والليمون + خبز أسمر', enTitle: 'Fava Beans with Olive Oil & Lemon + Brown Bread', arSub: 'فطور أو عشاء شعبي اقتصادي ومشبع لساعات طويلة', enSub: 'Classic budget-friendly meal with lasting satiety', price: 8, oldPrice: 16, score: 92, kcal: 350, badge: true },
-      { id: 6, icon: '🥦', cat: 'produce', group: 'produce', arTitle: 'خضار موسمية مشكلة (طماطم، خيار، كوسا، جزر)', enTitle: 'Seasonal Mixed Veggies (Tomato, Cucumber, Zucchini, Carrot)', arSub: 'سلة خضار طازجة للسلطات والطبخ اليومي بأقل تكلفة', enSub: 'Fresh produce basket for salads and daily cooking at low cost', price: 15, oldPrice: 25, score: 97, kcal: 65, badge: true },
-      { id: 7, icon: '🍎', cat: 'produce', group: 'produce', arTitle: 'فواكه يومية (تفاح، برتقال، موز، تمر)', enTitle: 'Everyday Fruits (Apple, Orange, Banana, Dates)', arSub: 'تحلية طبيعية غنية بالفيتامينات ومضادات الأكسدة', enSub: 'Natural sweet choice packed with vitamins and antioxidants', price: 18, oldPrice: 30, score: 95, kcal: 110, badge: true },
-      { id: 9, icon: '🌾', cat: 'grocery', group: 'grains', arTitle: 'شوفان كامل + حليب طازج وموز', enTitle: 'Rolled Oats + Fresh Milk & Banana', arSub: 'فطور غني بالألياف والبروتين بتكلفة منخفضة جداً', enSub: 'High-fiber, high-protein breakfast at low cost', price: 11, oldPrice: 24, score: 96, kcal: 340, badge: true },
-      { id: 10, icon: '🫘', cat: 'grocery', group: 'grains', arTitle: 'عدس أحمر وحمص مجفف (حزمة الأسرة)', enTitle: 'Red Lentils & Chickpeas (Family Pack)', arSub: 'بروتين نباتي عالي الجودة يدعم ميزانية الأسرة طوال الأسبوع', enSub: 'Quality plant protein that stretches weekly family budgets', price: 14, oldPrice: 28, score: 93, kcal: 360, badge: true },
-      { id: 11, icon: '🥚', cat: 'grocery', group: 'protein', arTitle: 'بيض طازج (طبق 30 حبة)', enTitle: 'Fresh Eggs Tray (30 Eggs)', arSub: 'أحد أكثر مصادر البروتين الكامل اقتصادية وتنوعاً', enSub: 'One of the most economical and versatile complete proteins', price: 21, oldPrice: 29, score: 94, kcal: 155, badge: true },
-      { id: 12, icon: '🥛', cat: 'grocery', group: 'dairy', arTitle: 'زبادي طبيعي قليل الدسم + مكسرات نيئة', enTitle: 'Low-Fat Plain Yogurt + Raw Nuts', arSub: 'كالسيوم وبروتين ودهون نافعة للوجبات الخفيفة', enSub: 'Calcium, protein, and healthy fats for smart snacking', price: 17, oldPrice: 27, score: 92, kcal: 240, badge: false },
-      { id: 13, icon: '🥕', cat: 'kids', group: 'produce', arTitle: 'أصابع تفاح وجزر + زبادي طبيعي', enTitle: 'Apple & Carrot Sticks + Plain Yogurt', arSub: 'سناك مدرسي صحي بدون سكريات مضافة أو ألوان', enSub: 'Healthy school snack with zero added sugar or dyes', price: 9, oldPrice: 18, score: 95, kcal: 190, badge: true },
-      { id: 15, icon: '🧀', cat: 'kids', group: 'dairy', arTitle: 'ساندويتش لبنة خفيفة + خيار', enTitle: 'Light Labneh Sandwich + Cucumber', arSub: 'وجبة خفيفة ومغذية للمدرسة أو بعد اللعب', enSub: 'Light, nutritious snack for school or playtime', price: 8, oldPrice: 15, score: 90, kcal: 220, badge: true }
-    ];
-
-    const ingredientsPool = [
-      { id: 'عدس', icon: '🫘', ar: 'عدس', en: 'Lentils' },
-      { id: 'طماطم', icon: '🍅', ar: 'طماطم', en: 'Tomatoes' },
-      { id: 'بيض', icon: '🥚', ar: 'بيض', en: 'Eggs' },
-      { id: 'شوفان', icon: '🌾', ar: 'شوفان', en: 'Oats' },
-      { id: 'بطاطس', icon: '🥔', ar: 'بطاطس', en: 'Potatoes' },
-      { id: 'رز', icon: '🍚', ar: 'رز', en: 'Rice' },
-      { id: 'دجاج', icon: '🍗', ar: 'دجاج', en: 'Chicken' },
-      { id: 'تونة', icon: '🐟', ar: 'تونة', en: 'Tuna' },
-      { id: 'فول', icon: '🥗', ar: 'فول', en: 'Fava Beans' }
-    ];
-
-    const recipesList = [
-      { icon: '🍲', arTitle: 'شوربة العدس والطماطم الذهبية', enTitle: 'Golden Lentil & Tomato Soup', ing: ['عدس', 'طماطم'], baseCost: 8, time: '20 min', kcal: 290, arDesc: 'وجبة دافئة ومغذية غنية بالبروتين والحديد واقتصادية جداً للأسرة.', enDesc: 'Warm, iron- and protein-rich family meal that is very budget-friendly.' },
-      { icon: '🍳', arTitle: 'عجة البيض بالخضار والبطاطس المشوية', enTitle: 'Veggie Egg Frittata & Roasted Potatoes', ing: ['بيض', 'بطاطس', 'طماطم'], baseCost: 10, time: '25 min', kcal: 350, arDesc: 'فطور أو عشاء مشبع يستفيد من بواقي الخضار ويقلل هدر الطعام.', enDesc: 'Filling breakfast or dinner using everyday pantry staples with zero waste.' },
-      { icon: '🥣', arTitle: 'وعاء الشوفان السريع بالبيض أو الفواكه', enTitle: 'Quick Savoury or Sweet Oat Bowl', ing: ['شوفان', 'بيض'], baseCost: 6, time: '10 min', kcal: 310, arDesc: 'خيار سريع وموفر للطاقة المستدامة للطلاب والشباب والأسرة.', enDesc: 'Fast, low-cost energy bowl suited for students, youth, and families.' },
-      { icon: '🍛', arTitle: 'أرز وخضار بالفرن مع صدور دجاج متبلة', enTitle: 'Baked Rice & Veggies with Seasoned Chicken', ing: ['رز', 'دجاج', 'طماطم'], baseCost: 18, time: '35 min', kcal: 460, arDesc: 'وجبة عائلية متكاملة في صينية واحدة بأقل كمية زيت وتنظيف أسهل.', enDesc: 'Complete one-pan family meal with minimal oil and easy cleanup.' },
-      { icon: '🥗', arTitle: 'سلطة تونة بالخضار والبطاطس المسلوقة', enTitle: 'Tuna Salad with Veggies & Boiled Potatoes', ing: ['تونة', 'بطاطس', 'طماطم'], baseCost: 12, time: '15 min', kcal: 340, arDesc: 'وجبة غنية بالبروتين والألياف وسريعة التحضير لأيام العمل والدراسة.', enDesc: 'Protein- and fiber-rich meal ready quickly for busy work or study days.' },
-      { icon: '🥘', arTitle: 'فول بالكمون والطماطم والليمون للأسرة', enTitle: 'Spiced Fava Beans with Tomato & Lemon', ing: ['فول', 'طماطم'], baseCost: 7, time: '12 min', kcal: 320, arDesc: 'خيار اقتصادي عالي الألياف والبروتين النباتي لفطور أو عشاء مشبع.', enDesc: 'Budget-friendly, high-fiber plant protein for a filling breakfast or dinner.' }
-    ];
-
-    const tipsList = [
-      {
-        icon: '🩺',
-        arSource: 'منظمة الصحة العالمية (WHO)',
-        enSource: 'World Health Organization (WHO)',
-        arTitle: 'الحد من السكريات الحرة والصوديوم وتجنب المحلّيات البديلة للتحكم بالوزن',
-        enTitle: 'Limit Free Sugars & Sodium; Avoid Non-Sugar Sweeteners for Weight Control',
-        arBody: 'توصي منظمة الصحة العالمية بأن تقل السكريات الحرة عن 10% من إجمالي الطاقة اليومية (ويُفضّل دون 5%)، وأن يقل الملح عن 5 غرامات يومياً، مع عدم الاعتماد على المحلّيات غير السكرية كوسيلة طويلة الأمد لخفض الوزن.',
-        enBody: 'WHO advises keeping free sugars below 10% of daily energy (ideally under 5%) and salt under 5g/day, while avoiding non-sugar sweeteners as a long-term weight-control strategy.'
-      },
-      {
-        icon: '🌾',
-        arSource: 'إرشادات منظمة الصحة العالمية (WHO)',
-        enSource: 'WHO Healthy Diet Guidance',
-        arTitle: '400 غرام خضار وفواكه و25 غراماً ألياف طبيعية يومياً لمن فوق 10 سنوات',
-        enTitle: '400g Fruits & Vegetables and 25g+ Natural Fiber Daily for Ages 10+',
-        arBody: 'تنصح إرشادات منظمة الصحة العالمية بتناول ما لا يقل عن 400 غرام من الخضار والفواكه يومياً و25 غراماً على الأقل من الألياف الطبيعية عبر الحبوب الكاملة والبقوليات والخضار والفواكه لدعم الصحة القلبية والهضمية.',
-        enBody: 'WHO guidance recommends at least 400g of fruits and vegetables daily and at least 25g/day of naturally occurring dietary fiber via whole grains, pulses, fruits, and vegetables to support cardiometabolic and digestive health.'
-      },
-      {
-        icon: '🌍',
-        arSource: 'تقرير حالة الأمن الغذائي والتغذية 2026 والتغذية العالمي 2026',
-        enSource: 'SOFI 2026 & 2026 Global Nutrition Report',
-        arTitle: 'كلفة الغذاء الصحي والتخطيط المنزلي المتوازن للأسر',
-        enTitle: 'Healthy Diet Affordability & Balanced Home Meal Planning',
-        arBody: 'تبرز تقارير 2026 أن ارتفاع كلفة الغذاء الصحي وتداخل الضغوط المناخية والاقتصادية يزيدان التحدي على الأسر، مما يجعل التخطيط المنزلي والاعتماد على بدائل غذائية متوازنة وميسورة التكلفة ضرورة عملية.',
-        enBody: '2026 global reports underscore that high healthy-diet costs and compounding climate and economic shocks strain households, making home meal planning and affordable, nutrient-dense staples essential.'
-      },
-      {
-        icon: '♻️',
-        arSource: 'تقرير مؤشر هدر الغذاء للأمم المتحدة (UNEP)',
-        enSource: 'UN Environment Programme (UNEP) Food Waste Index',
-        arTitle: '631 مليون طن من هدر الغذاء المنزلي سنوياً — مراجعة المخزون تقلل الهدر والمال',
-        enTitle: '631M Tonnes of Household Food Waste Annually — Stock Checks Cut Waste & Cost',
-        arBody: 'يشير تقرير مؤشر هدر الغذاء الصادر عن برنامج الأمم المتحدة للبيئة إلى أن المنازل تهدر نحو 631 مليون طن من الغذاء سنوياً؛ متابعة تواريخ الصلاحية وطهي المتوفر قبل الشراء يقللان الهدر والانبعاثات ويوفران المال.',
-        enBody: 'UNEP’s Food Waste Index estimates households generate about 631 million tonnes of food waste annually; tracking expiration dates and cooking existing stock before buying cuts waste, emissions, and costs.'
-      }
-    ];
-
-    function t() {
-      return i18n[state.lang] || i18n.ar;
-    }
-
-    function getDaysUntilExpiry(expiryStr) {
-      if (!expiryStr) return 999;
-      const today = getReferenceTodayDate();
-      today.setHours(0, 0, 0, 0);
-      const exp = new Date(expiryStr + 'T00:00:00');
-      if (Number.isNaN(exp.getTime())) return 999;
-      return Math.ceil((exp - today) / (1000 * 60 * 60 * 24));
-    }
-
-    function isItemCoveredByInventory(labelText) {
-      const lower = (labelText || '').toLowerCase();
-      return state.inventory.some((inv) => {
-        const days = getDaysUntilExpiry(inv.expiry);
-        if (days < 0) return false;
-        const name = (inv.name || '').trim().toLowerCase();
-        if (!name) return false;
-        return lower.includes(name) || name.split(/\s+/).some((w) => w.length >= 2 && lower.includes(w));
-      });
-    }
-
-    function buildSmartAssistantItems() {
-      const expiredItems = state.inventory.filter((item) => getDaysUntilExpiry(item.expiry) < 0);
-      const expiringSoon = state.inventory.filter((item) => {
-        const d = getDaysUntilExpiry(item.expiry);
-        return d >= 0 && d <= 3;
-      });
-      const validStock = state.inventory.filter((item) => getDaysUntilExpiry(item.expiry) >= 0);
-      const shortagesCount = getShoppingSections().reduce((sum, s) => sum + s.uniqueItems.length, 0);
-      const hasBudgetData = Number(state.budget) > 0 && Number(state.family) > 0;
-      const perPersonDay = hasBudgetData ? (state.budget / 7 / state.family).toFixed(1) : null;
-
-      const items = [];
-
-      if (expiredItems.length > 0) {
-        const names = expiredItems.slice(0, 2).map((x) => x.name).join(state.lang === 'ar' ? ' و ' : ' & ');
-        items.push({
-          type: 'inventory',
-          icon: '⚠️',
-          iconBg: 'bg-rose-100 text-rose-800',
-          badgeBg: 'bg-rose-100 text-rose-900',
-          badgeText: state.lang === 'ar' ? 'تنبيه سلامة الغذاء' : 'Food Safety Alert',
-          title: state.lang === 'ar'
-            ? `يوجد ${expiredItems.length} صنف منتهي الصلاحية (${names})`
-            : `${expiredItems.length} expired item(s) in stock (${names})`,
-          desc: state.lang === 'ar'
-            ? 'للحفاظ على سلامة الأسرة، راجع مخزونك وتخلّص من الأصناف المنتهية بأمان قبل تحضير الوجبات.'
-            : 'For household food safety, review your stock and safely discard expired items before cooking.',
-          cta: state.lang === 'ar' ? 'فحص المخزون ←' : 'Inspect stock →',
-          targetTab: 'pantry'
-        });
-      } else if (expiringSoon.length > 0) {
-        const names = expiringSoon.slice(0, 2).map((x) => x.name).join(state.lang === 'ar' ? ' و ' : ' & ');
-        items.push({
-          type: 'inventory',
-          icon: '🧊',
-          iconBg: 'bg-amber-100 text-amber-800',
-          badgeBg: 'bg-amber-100 text-amber-900',
-          badgeText: state.lang === 'ar' ? 'تنبيه المخزون والصلاحية' : 'Stock & Expiry Alert',
-          title: state.lang === 'ar'
-            ? `لديك ${expiringSoon.length} صنف يقترب انتهاء صلاحيته (${names})`
-            : `${expiringSoon.length} item(s) expiring soon (${names})`,
-          desc: state.lang === 'ar'
-            ? 'أعطِ الأولوية لاستهلاك هذه الأصناف في وجباتك القادمة لتجنب تلفها.'
-            : 'Prioritize consuming these items in your upcoming meals before they spoil.',
-          cta: state.lang === 'ar' ? 'راجع مخزونك ←' : 'Check stock →',
-          targetTab: 'pantry'
-        });
-      }
-
-      if (shortagesCount > 0) {
-        items.push({
-          type: 'shopping',
-          icon: '🛒',
-          iconBg: 'bg-emerald-100 text-emerald-800',
-          badgeBg: 'bg-emerald-100 text-emerald-900',
-          badgeText: state.lang === 'ar' ? 'التسوق الذكي' : 'Smart Shopping',
-          title: state.lang === 'ar'
-            ? `قائمة التسوق تضم ${shortagesCount} من النواقص الفعلية فقط`
-            : `Shopping list has ${shortagesCount} actual shortage item(s)`,
-          desc: state.lang === 'ar'
-            ? 'تم استبعاد المتوفر في مخزونك تلقائياً لمنع تكرار الشراء وضبط المصروف.'
-            : 'Items already in your pantry were excluded automatically to avoid duplicate purchases.',
-          cta: state.lang === 'ar' ? 'افتح قائمة التسوق ←' : 'Open shopping list →',
-          targetTab: 'compare'
-        });
-      } else {
-        items.push({
-          type: 'shopping',
-          icon: '🛒',
-          iconBg: 'bg-emerald-100 text-emerald-800',
-          badgeBg: 'bg-emerald-100 text-emerald-900',
-          badgeText: state.lang === 'ar' ? 'التسوق الذكي' : 'Smart Shopping',
-          title: state.lang === 'ar'
-            ? 'راجع مخزونك قبل التسوق واشترِ الاحتياجات الفعلية فقط'
-            : 'Check your pantry before shopping and buy actual needs only',
-          desc: state.lang === 'ar'
-            ? 'إعداد قائمة تسوق مسبقة يقلل المشتريات العشوائية ويحافظ على ميزانية الأسرة.'
-            : 'Preparing a focused shopping list prevents impulse buys and protects your budget.',
-          cta: state.lang === 'ar' ? 'قائمة التسوق ←' : 'Shopping list →',
-          targetTab: 'compare'
-        });
-      }
-
-      if (hasBudgetData) {
-        items.push({
-          type: 'budget',
-          icon: '💰',
-          iconBg: 'bg-teal-100 text-teal-800',
-          badgeBg: 'bg-teal-100 text-teal-900',
-          badgeText: state.lang === 'ar' ? 'التوفير والميزانية' : 'Budget & Spend',
-          title: state.lang === 'ar'
-            ? `ميزانيتك الأسبوعية ${state.budget} ريال (${perPersonDay} ريال/فرد يومياً)`
-            : `Weekly budget: ${state.budget} SAR (${perPersonDay} SAR/person/day)`,
-          desc: state.lang === 'ar'
-            ? `موزعة على ${state.family} أفراد؛ اضبط حصص الوجبات الأسبوعية بما يناسب قدرتك الشرائية.`
-            : `Calculated for ${state.family} household member(s); align weekly meals with your spending plan.`,
-          cta: state.lang === 'ar' ? 'تخطيط الميزانية ←' : 'Budget planner →',
-          targetTab: 'budget'
-        });
-      } else {
-        items.push({
-          type: 'budget',
-          icon: '💰',
-          iconBg: 'bg-teal-100 text-teal-800',
-          badgeBg: 'bg-teal-100 text-teal-900',
-          badgeText: state.lang === 'ar' ? 'التوفير والميزانية' : 'Budget & Spend',
-          title: state.lang === 'ar'
-            ? 'حدّد ميزانيتك الأسبوعية لتنظيم مصروف الطعام بوضوح'
-            : 'Set your weekly budget to organize household food spending',
-          desc: state.lang === 'ar'
-            ? 'تقسيم الميزانية على أيام الأسبوع يساعدك على اختيار بدائل صحية واقتصادية.'
-            : 'Dividing your budget across the week helps you pick healthy, economical staples.',
-          cta: state.lang === 'ar' ? 'ابدأ التخطيط ←' : 'Start planning →',
-          targetTab: 'budget'
-        });
-      }
-
-      items.push({
-        type: 'nutrition',
-        icon: '🥗',
-        iconBg: 'bg-green-100 text-greenBrand',
-        badgeBg: 'bg-green-100 text-green-900',
-        badgeText: state.lang === 'ar' ? 'التغذية الصحية' : 'Healthy Nutrition',
-        title: state.lang === 'ar'
-          ? 'نوّع وجباتك بين الخضار والحبوب الكاملة والبروتين المتوازن'
-          : 'Diversify meals with vegetables, whole grains, and balanced protein',
-        desc: state.lang === 'ar'
-          ? 'توصي منظمة الصحة العالمية بتقليل السكريات الحرة والملح وزيادة الخضار والفواكه والألياف اليومية.'
-          : 'WHO recommends limiting free sugars and salt while increasing daily fruits, vegetables, and fiber.',
-        cta: state.lang === 'ar' ? 'تصفح الإرشادات ←' : 'Browse guidance →',
-        targetTab: 'tips'
-      });
-
-      if (validStock.length > 0) {
-        items.push({
-          type: 'waste',
-          icon: '♻️',
-          iconBg: 'bg-emerald-100 text-emerald-800',
-          badgeBg: 'bg-emerald-100 text-emerald-900',
-          badgeText: state.lang === 'ar' ? 'تقليل هدر الطعام' : 'Reduce Food Waste',
-          title: state.lang === 'ar'
-            ? `استفد من ${validStock.length} مكونات متوفرة في مطبخك قبل شراء المزيد`
-            : `Use ${validStock.length} available kitchen item(s) before buying more`,
-          desc: state.lang === 'ar'
-            ? 'استعرض الوصفات المرتبة حسب مكوناتك الحالية لتحويل المتبقي إلى وجبات متكاملة.'
-            : 'Explore recipes ranked by ingredients on hand to turn leftovers into complete meals.',
-          cta: state.lang === 'ar' ? 'وصفات مكوناتك ←' : 'Pantry recipes →',
-          targetTab: 'recipes'
-        });
-      } else {
-        items.push({
-          type: 'waste',
-          icon: '♻️',
-          iconBg: 'bg-emerald-100 text-emerald-800',
-          badgeBg: 'bg-emerald-100 text-emerald-900',
-          badgeText: state.lang === 'ar' ? 'تقليل هدر الطعام' : 'Reduce Food Waste',
-          title: state.lang === 'ar'
-            ? 'سجّل مكونات مطبخك المتبقية لاستثمارها في وجباتك القادمة'
-            : 'Log leftover kitchen items to reuse them in upcoming meals',
-          desc: state.lang === 'ar'
-            ? 'متابعة المتبقي وتواريخ الصلاحية خطوة عملية لتقليل الهدر المنزلي وتوفير المال.'
-            : 'Tracking leftovers and expiration dates is a practical step to cut waste and save money.',
-          cta: state.lang === 'ar' ? 'إدارة المخزون ←' : 'Manage stock →',
-          targetTab: 'pantry'
-        });
-      }
-
-      return items;
-    }
-
-    function renderSmartAssistant() {
-      const items = buildSmartAssistantItems();
-      if (!items.length) return;
-      smartStripIndex = smartStripIndex % items.length;
-      const item = items[smartStripIndex];
-
-      const iconBox = document.getElementById('smart-strip-icon-box');
-      const iconEl = document.getElementById('smart-strip-icon');
-      const catEl = document.getElementById('smart-strip-category');
-      const titleEl = document.getElementById('smart-strip-title');
-      const descEl = document.getElementById('smart-strip-desc');
-      const ctaEl = document.getElementById('smart-strip-cta');
-      const counterEl = document.getElementById('smart-strip-counter');
-      const dotsEl = document.getElementById('smart-strip-dots');
-      const cardEl = document.getElementById('smart-strip-card');
-      const contentEl = document.getElementById('smart-strip-content');
-
-      if (contentEl && !prefersReducedMotion) {
-        contentEl.classList.remove('smart-slide-enter');
-        void contentEl.offsetWidth;
-        contentEl.classList.add('smart-slide-enter');
-      }
-
-      if (iconBox) iconBox.className = `w-10 h-10 rounded-xl flex items-center justify-center text-xl shrink-0 ${item.iconBg}`;
-      if (iconEl) iconEl.textContent = item.icon;
-      if (catEl) {
-        catEl.className = `text-xs font-extrabold px-2 py-0.5 rounded-md ${item.badgeBg}`;
-        catEl.textContent = item.badgeText;
-      }
-      if (titleEl) titleEl.textContent = item.title;
-      if (descEl) descEl.textContent = item.desc;
-      if (ctaEl) ctaEl.textContent = item.cta;
-      if (counterEl) counterEl.textContent = `${smartStripIndex + 1} / ${items.length}`;
-
-      if (dotsEl) {
-        dotsEl.innerHTML = items.map((_, idx) => `
-          <span class="h-1.5 rounded-full transition-all ${idx === smartStripIndex ? 'w-4 bg-greenBrand' : 'w-1.5 bg-emerald-300'}"></span>
-        `).join('');
-      }
-
-      if (cardEl) {
-        cardEl.onclick = () => switchTab(item.targetTab);
-        cardEl.onkeydown = (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            switchTab(item.targetTab);
-          }
-        };
-      }
-    }
-
-    function stopSmartStripTimer() {
-      if (smartStripTimer) {
-        clearInterval(smartStripTimer);
-        smartStripTimer = null;
-      }
-    }
-
-    function startSmartStripTimer() {
-      stopSmartStripTimer();
-      if (prefersReducedMotion || smartStripHovered) return;
-      smartStripTimer = setInterval(() => {
-        const items = buildSmartAssistantItems();
-        if (!items.length) return;
-        smartStripIndex = (smartStripIndex + 1) % items.length;
-        renderSmartAssistant();
-      }, 6500);
-    }
-
-    function applyLanguage() {
-      document.documentElement.lang = state.lang;
-      document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
-
-      const dateBadge = document.getElementById('live-today-date-badge');
-      if (dateBadge) {
-        dateBadge.textContent = `📅 ${formatTodayDisplay(state.lang)}`;
-      }
-
-      const dLabel = document.getElementById('lang-label-desktop');
-      const mLabel = document.getElementById('lang-label-mobile');
-      if (dLabel) dLabel.textContent = state.lang === 'ar' ? 'English' : 'العربية';
-      if (mLabel) mLabel.textContent = state.lang === 'ar' ? 'EN' : 'عربي';
-
-      const searchInput = document.getElementById('search-input');
-      if (searchInput) searchInput.placeholder = t().searchPlaceholder;
-
-      const invName = document.getElementById('inv-name');
-      const invQty = document.getElementById('inv-qty');
-      if (invName) invName.placeholder = state.lang === 'ar' ? 'اسم الصنف (مثال: حليب، دجاج)' : 'Item name (e.g. Milk, Chicken)';
-      if (invQty) invQty.placeholder = state.lang === 'ar' ? 'الكمية (مثال: 2 علبة)' : 'Qty (e.g. 2 packs)';
-
-      const manualBtn = document.getElementById('manual-refresh-tips-btn');
-      if (manualBtn) manualBtn.textContent = state.lang === 'ar' ? 'تحديث يدوي' : 'Refresh Now';
-
-      document.querySelectorAll('[data-i18n]').forEach((el) => {
-        const key = el.getAttribute('data-i18n');
-        if (t()[key]) el.textContent = t()[key];
-      });
-
-      const isDark = document.documentElement.classList.contains('dark');
-      updateThemeControls(isDark);
-    }
-
-    function switchTab(tabName) {
-      state.tab = tabName;
-      saveState();
-
-      document.querySelectorAll('.tab-section').forEach((sec) => sec.class
+        demoDisclaimer: 'تنويه: الأسعار والسعرات المعروضة حالياً بيانات تج
