@@ -8,9 +8,23 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        const raw = localStorage.getItem('bitewise_clean_v6');
+        const parsed = raw ? JSON.parse(raw) : {};
+        const mode = parsed.theme || 'auto';
+        const sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (mode === 'dark' || (mode === 'auto' && sysDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (_) {}
+    })();
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           colors: {
@@ -37,10 +51,107 @@
       color: #0B1F3A;
       font-size: 1rem;
       line-height: 1.75;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
     html[lang="en"] body { font-family: 'Plus Jakarta Sans', sans-serif; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Smart Appearance (Dark Mode - Comfortable Slate/Navy Palette) */
+    html.dark body {
+      background-color: #0A1628;
+      color: #F1F5F9;
+    }
+    html.dark .bg-white {
+      background-color: #11223A !important;
+      color: #F1F5F9;
+    }
+    html.dark .bg-slate-50 {
+      background-color: #0D1B2E !important;
+    }
+    html.dark .bg-slate-100 {
+      background-color: #172C49 !important;
+    }
+    html.dark .border-slate-200,
+    html.dark .border-slate-300,
+    html.dark .border-slate-400,
+    html.dark .border-slate-100 {
+      border-color: #233B5E !important;
+    }
+    html.dark .text-navy {
+      color: #F8FAFC !important;
+    }
+    html.dark .text-slate-950,
+    html.dark .text-slate-700,
+    html.dark .text-slate-600 {
+      color: #CBD5E1 !important;
+    }
+    html.dark .text-slate-500,
+    html.dark .text-slate-400 {
+      color: #94A3B8 !important;
+    }
+    html.dark input,
+    html.dark select {
+      background-color: #0D1B2E !important;
+      color: #F8FAFC !important;
+      border-color: #2A466E !important;
+    }
+    html.dark input::placeholder {
+      color: #94A3B8 !important;
+    }
+    html.dark #smart-assistant-strip {
+      background-color: rgba(16, 42, 46, 0.85) !important;
+      border-color: rgba(34, 197, 94, 0.35) !important;
+    }
+    html.dark #smart-strip-card {
+      background-color: #11223A !important;
+      border-color: rgba(34, 197, 94, 0.28) !important;
+    }
+    html.dark #smart-strip-card:hover {
+      background-color: #152A47 !important;
+    }
+    html.dark #smart-strip-counter {
+      background-color: #11223A !important;
+      color: #86EFAC !important;
+      border-color: rgba(34, 197, 94, 0.35) !important;
+    }
+    html.dark #smart-prev-btn,
+    html.dark #smart-next-btn {
+      background-color: #11223A !important;
+      color: #F8FAFC !important;
+      border-color: #233B5E !important;
+    }
+    html.dark #smart-alert-box {
+      background-color: rgba(69, 43, 14, 0.45) !important;
+      border-color: rgba(245, 158, 11, 0.35) !important;
+      color: #FDE68A !important;
+    }
+    html.dark #smart-alert-box div {
+      color: #FDE68A !important;
+    }
+    html.dark #clear-selection-btn {
+      background-color: #11223A !important;
+      color: #FDE68A !important;
+      border-color: rgba(245, 158, 11, 0.4) !important;
+    }
+    html.dark #tips-auto-status {
+      background-color: rgba(20, 83, 45, 0.35) !important;
+      border-color: rgba(34, 197, 94, 0.35) !important;
+      color: #86EFAC !important;
+    }
+    html.dark .bg-rose-50 {
+      background-color: rgba(136, 19, 55, 0.35) !important;
+      color: #FDA4AF !important;
+    }
+    html.dark .text-rose-700 {
+      color: #FDA4AF !important;
+    }
+    html.dark .text-sky-700 {
+      color: #7DD3FC !important;
+    }
+    html.dark .text-amber-600 {
+      color: #FCD34D !important;
+    }
 
     /* Smooth horizontal transition for BiteWise Smart Tips */
     .smart-slide-enter {
@@ -71,6 +182,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       .smart-slide-enter { animation: none !important; }
+      body { transition: none !important; }
     }
   </style>
 </head>
@@ -106,7 +218,26 @@
       </nav>
     </div>
 
-    <div class="space-y-3 border-t border-slate-700 pt-4">
+    <div class="space-y-2.5 border-t border-slate-700 pt-4">
+      <!-- Smart Appearance Selector (Desktop) -->
+      <div class="bg-navyLight/90 p-2 rounded-xl border border-slate-700/80 space-y-1.5">
+        <div class="flex items-center justify-between px-1">
+          <span class="text-xs font-extrabold text-slate-300" data-i18n="themeTitle">المظهر الذكي</span>
+          <span id="theme-status-desktop" class="text-[11px] font-bold text-emerald-300">تلقائي</span>
+        </div>
+        <div class="grid grid-cols-3 gap-1" id="desktop-theme-group">
+          <button type="button" data-theme-val="light" class="theme-opt-btn py-1.5 px-1.5 rounded-lg text-xs font-extrabold transition flex items-center justify-center gap-1 text-slate-300 hover:bg-slate-700">
+            <span>☀️</span><span data-i18n="themeLight">نهاري</span>
+          </button>
+          <button type="button" data-theme-val="dark" class="theme-opt-btn py-1.5 px-1.5 rounded-lg text-xs font-extrabold transition flex items-center justify-center gap-1 text-slate-300 hover:bg-slate-700">
+            <span>🌙</span><span data-i18n="themeDark">ليلي</span>
+          </button>
+          <button type="button" data-theme-val="auto" class="theme-opt-btn py-1.5 px-1.5 rounded-lg text-xs font-extrabold transition flex items-center justify-center gap-1 bg-greenBrand text-white">
+            <span>🖥️</span><span data-i18n="themeAuto">تلقائي</span>
+          </button>
+        </div>
+      </div>
+
       <button type="button" id="lang-btn-desktop" class="w-full py-2.5 px-4 rounded-xl bg-navyLight hover:bg-slate-700 text-sm font-bold flex items-center justify-center gap-2 transition">
         <span>🌐</span><span id="lang-label-desktop">English</span>
       </button>
@@ -125,7 +256,11 @@
         <div class="text-xs text-slate-300 mt-0.5" data-i18n="tagline">غذاؤك بذكاء • صحة أفضل لحياة أفضل</div>
       </div>
     </div>
-    <div class="flex items-center gap-2">
+    <div class="flex items-center gap-1.5">
+      <button type="button" id="theme-cycle-mobile" class="px-2.5 py-1.5 rounded-lg bg-navyLight border border-slate-600 text-white text-xs font-extrabold flex items-center gap-1" aria-label="Smart Appearance">
+        <span id="theme-icon-mobile">🖥️</span>
+        <span id="theme-label-mobile">تلقائي</span>
+      </button>
       <button type="button" id="vision-btn-mobile" class="px-2.5 py-1.5 rounded-lg bg-navyLight text-orangeBrand text-xs font-bold" data-i18n="visionShort">الرؤية</button>
       <button type="button" id="lang-btn-mobile" class="px-2.5 py-1.5 rounded-lg bg-orangeBrand text-white text-xs font-bold"><span id="lang-label-mobile">EN</span></button>
     </div>
@@ -166,7 +301,7 @@
       </div>
     </div>
 
-    <!-- BiteWise Smart Tips | نصائح وتنبيهات ذكية (Placed right below KPIs and before Weekly Budget Planner) -->
+    <!-- BiteWise Smart Tips | نصائح وتنبيهات ذكية -->
     <section id="smart-assistant-strip" aria-label="BiteWise Smart Tips | نصائح وتنبيهات ذكية" class="bg-emerald-50/75 border border-emerald-200/90 rounded-2xl p-3.5 md:p-4 shadow-sm space-y-2.5">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2 flex-wrap">
@@ -389,6 +524,7 @@
 
     const defaultState = {
       lang: 'ar',
+      theme: 'auto',
       tab: 'budget',
       filter: 'all',
       ingredients: ['عدس', 'طماطم', 'بيض'],
@@ -411,6 +547,7 @@
         return {
           ...defaultState,
           ...parsed,
+          theme: ['light', 'dark', 'auto'].includes(parsed.theme) ? parsed.theme : 'auto',
           inventory: Array.isArray(parsed.inventory) ? parsed.inventory : [...defaultState.inventory]
         };
       } catch (_) {
@@ -427,6 +564,7 @@
     let smartStripTimer = null;
     let smartStripHovered = false;
     const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const systemDarkMedia = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 
     function getDayOfYear() {
       const now = getReferenceTodayDate();
@@ -439,6 +577,71 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (_) {}
+    }
+
+    function applyTheme(mode) {
+      const validMode = ['light', 'dark', 'auto'].includes(mode) ? mode : 'auto';
+      state.theme = validMode;
+      saveState();
+
+      const sysDark = systemDarkMedia ? systemDarkMedia.matches : false;
+      const isDark = validMode === 'dark' || (validMode === 'auto' && sysDark);
+
+      document.documentElement.classList.toggle('dark', isDark);
+
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) {
+        metaTheme.setAttribute('content', isDark ? '#0A1628' : '#0B1F3A');
+      }
+
+      updateThemeControls(isDark);
+    }
+
+    function updateThemeControls(isDark) {
+      const statusDesktop = document.getElementById('theme-status-desktop');
+      const iconMobile = document.getElementById('theme-icon-mobile');
+      const labelMobile = document.getElementById('theme-label-mobile');
+
+      const labels = {
+        ar: {
+          light: 'نهاري',
+          dark: 'ليلي',
+          auto: isDark ? 'تلقائي (ليلي)' : 'تلقائي (نهاري)',
+          autoShort: 'تلقائي'
+        },
+        en: {
+          light: 'Light',
+          dark: 'Dark',
+          auto: isDark ? 'Auto (Dark)' : 'Auto (Light)',
+          autoShort: 'Auto'
+        }
+      };
+
+      const l = labels[state.lang] || labels.ar;
+
+      if (statusDesktop) {
+        statusDesktop.textContent = state.theme === 'auto' ? l.auto : l[state.theme];
+      }
+
+      if (iconMobile && labelMobile) {
+        if (state.theme === 'light') {
+          iconMobile.textContent = '☀️';
+          labelMobile.textContent = l.light;
+        } else if (state.theme === 'dark') {
+          iconMobile.textContent = '🌙';
+          labelMobile.textContent = l.dark;
+        } else {
+          iconMobile.textContent = '🖥️';
+          labelMobile.textContent = l.autoShort;
+        }
+      }
+
+      document.querySelectorAll('.theme-opt-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-theme-val') === state.theme;
+        btn.className = active
+          ? 'theme-opt-btn py-1.5 px-1.5 rounded-lg text-xs font-extrabold transition flex items-center justify-center gap-1 bg-greenBrand text-white shadow-sm'
+          : 'theme-opt-btn py-1.5 px-1.5 rounded-lg text-xs font-extrabold transition flex items-center justify-center gap-1 text-slate-300 hover:bg-slate-700';
+      });
     }
 
     const i18n = {
@@ -454,6 +657,10 @@
         navRecipesShort: 'وصفاتك',
         navCompareShort: 'التسوق',
         navTipsShort: 'مقالات',
+        themeTitle: 'المظهر الذكي',
+        themeLight: 'نهاري',
+        themeDark: 'ليلي',
+        themeAuto: 'تلقائي',
         visionBtn: 'رؤية وملخص المشروع',
         visionShort: 'الرؤية',
         heroBadge: 'الصحة حق للجميع • من الصغير إلى الكبير',
@@ -527,6 +734,10 @@
         navRecipesShort: 'Recipes',
         navCompareShort: 'Shopping',
         navTipsShort: 'Articles',
+        themeTitle: 'Smart Appearance',
+        themeLight: 'Light',
+        themeDark: 'Dark',
+        themeAuto: 'Auto',
         visionBtn: 'Vision & Project Summary',
         visionShort: 'Vision',
         heroBadge: 'Health Is a Right for All • Young & Old',
@@ -688,7 +899,6 @@
       });
     }
 
-    // Priority-ordered Smart Tips generator (5 categories, strictly grounded in real user state)
     function buildSmartAssistantItems() {
       const expiredItems = state.inventory.filter((item) => getDaysUntilExpiry(item.expiry) < 0);
       const expiringSoon = state.inventory.filter((item) => {
@@ -702,7 +912,6 @@
 
       const items = [];
 
-      // Priority 1: Inventory & Expiration Alerts (Expired food safety + Expiring soon)
       if (expiredItems.length > 0) {
         const names = expiredItems.slice(0, 2).map((x) => x.name).join(state.lang === 'ar' ? ' و ' : ' & ');
         items.push({
@@ -739,7 +948,6 @@
         });
       }
 
-      // Priority 2: Smart Shopping & Stock Check
       if (shortagesCount > 0) {
         items.push({
           type: 'shopping',
@@ -774,7 +982,6 @@
         });
       }
 
-      // Priority 3: Budget & Spend Planning (Only show real computed figures when available)
       if (hasBudgetData) {
         items.push({
           type: 'budget',
@@ -809,7 +1016,6 @@
         });
       }
 
-      // Priority 4: Healthy Nutrition (General balanced guidance without unverified claims)
       items.push({
         type: 'nutrition',
         icon: '🥗',
@@ -826,7 +1032,6 @@
         targetTab: 'tips'
       });
 
-      // Priority 5: Reducing Food Waste (Grounded in available stock or general guidance)
       if (validStock.length > 0) {
         items.push({
           type: 'waste',
@@ -962,600 +1167,13 @@
         const key = el.getAttribute('data-i18n');
         if (t()[key]) el.textContent = t()[key];
       });
+
+      const isDark = document.documentElement.classList.contains('dark');
+      updateThemeControls(isDark);
     }
 
     function switchTab(tabName) {
       state.tab = tabName;
       saveState();
 
-      document.querySelectorAll('.tab-section').forEach((sec) => sec.classList.add('hidden'));
-      const activeSec = document.getElementById('tab-' + tabName);
-      if (activeSec) activeSec.classList.remove('hidden');
-
-      document.querySelectorAll('.nav-btn').forEach((btn) => {
-        const isActive = btn.getAttribute('data-tab') === tabName;
-        btn.className = isActive
-          ? 'nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition bg-orangeBrand text-white'
-          : 'nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition text-slate-300 hover:bg-navyLight';
-      });
-
-      document.querySelectorAll('.m-nav-btn').forEach((btn) => {
-        const isActive = btn.getAttribute('data-tab') === tabName;
-        btn.className = isActive
-          ? 'm-nav-btn flex flex-col items-center text-xs font-bold text-orangeBrand'
-          : 'm-nav-btn flex flex-col items-center text-xs font-bold text-slate-600';
-      });
-    }
-
-    function setFilter(cat) {
-      state.filter = cat;
-      saveState();
-      document.querySelectorAll('.cat-btn').forEach((btn) => {
-        const isActive = btn.getAttribute('data-cat') === cat;
-        btn.className = isActive
-          ? 'cat-btn px-4 py-2 rounded-xl text-xs md:text-sm font-bold bg-navy text-white shrink-0'
-          : 'cat-btn px-4 py-2 rounded-xl text-xs md:text-sm font-bold bg-white text-navy border border-slate-200 shrink-0';
-      });
-      renderCompare();
-    }
-
-    function toggleSelectItem(id) {
-      if (state.selectedIds.includes(id)) {
-        state.selectedIds = state.selectedIds.filter((x) => x !== id);
-      } else {
-        state.selectedIds.push(id);
-      }
-      saveState();
-      updateSelectionStats();
-      renderCompare();
-      renderShoppingList();
-      renderSmartAssistant();
-    }
-
-    function clearSelectedItems() {
-      state.selectedIds = [];
-      saveState();
-      updateSelectionStats();
-      renderCompare();
-      renderShoppingList();
-      renderSmartAssistant();
-    }
-
-    function updateSelectionStats() {
-      const chosen = compareItems.filter((i) => state.selectedIds.includes(i.id));
-      const totalKcal = chosen.reduce((s, i) => s + i.kcal, 0);
-      const totalCost = chosen.reduce((s, i) => s + i.price, 0);
-      const expiringCount = state.inventory.filter((item) => {
-        const d = getDaysUntilExpiry(item.expiry);
-        return d >= 0 && d <= 3;
-      }).length;
-
-      const kcalEl = document.getElementById('selected-kcal-display');
-      const costEl = document.getElementById('selected-cost-display');
-      const expEl = document.getElementById('expiring-count-display');
-
-      if (kcalEl) kcalEl.textContent = totalKcal + ' kcal';
-      if (costEl) costEl.textContent = totalCost + ' SAR';
-      if (expEl) expEl.textContent = String(expiringCount);
-    }
-
-    function addInventoryItem(e) {
-      e.preventDefault();
-      const nameEl = document.getElementById('inv-name');
-      const qtyEl = document.getElementById('inv-qty');
-      const groupEl = document.getElementById('inv-group');
-      const expEl = document.getElementById('inv-expiry');
-
-      const name = (nameEl?.value || '').trim();
-      const qty = (qtyEl?.value || '').trim();
-      const group = groupEl?.value || 'produce';
-      const expiry = expEl?.value || '';
-
-      if (!name || !qty || !expiry) return;
-
-      state.inventory.unshift({
-        id: 'inv-' + Date.now(),
-        name,
-        qty,
-        group,
-        expiry
-      });
-      saveState();
-
-      if (nameEl) nameEl.value = '';
-      if (qtyEl) qtyEl.value = '';
-      if (expEl) expEl.value = '';
-
-      updateSelectionStats();
-      renderInventory();
-      renderRecipes();
-      renderShoppingList();
-      renderSmartAssistant();
-    }
-
-    function removeInventoryItem(id) {
-      state.inventory = state.inventory.filter((i) => i.id !== id);
-      saveState();
-      updateSelectionStats();
-      renderInventory();
-      renderRecipes();
-      renderShoppingList();
-      renderSmartAssistant();
-    }
-
-    function renderInventory() {
-      const container = document.getElementById('inventory-list');
-      if (!container) return;
-
-      if (!state.inventory.length) {
-        container.innerHTML = `
-          <div class="col-span-full p-6 rounded-2xl bg-slate-50 border border-dashed border-slate-300 text-center space-y-1">
-            <div class="font-extrabold text-navy text-base">${state.lang === 'ar' ? 'لا توجد مواد مسجلة في المخزون حالياً' : 'No items recorded in pantry stock yet'}</div>
-            <p class="text-sm text-slate-600 font-semibold">${state.lang === 'ar' ? 'أضف أول صنف وتاريخ صلاحيته من النموذج أعلاه لمتابعة الصلاحية وتجنب شراء المتوفر.' : 'Add your first item and expiration date above to track freshness and avoid buying duplicates.'}</p>
-          </div>
-        `;
-        return;
-      }
-
-      const sorted = [...state.inventory].sort((a, b) => getDaysUntilExpiry(a.expiry) - getDaysUntilExpiry(b.expiry));
-
-      container.innerHTML = sorted.map((item) => {
-        const days = getDaysUntilExpiry(item.expiry);
-        let badgeClass = 'bg-emerald-100 text-greenBrand';
-        let badgeText = state.lang === 'ar' ? `متبقي ${days} يوم` : `${days}d left`;
-
-        if (days < 0) {
-          badgeClass = 'bg-rose-100 text-rose-800';
-          badgeText = state.lang === 'ar' ? `منتهي منذ ${Math.abs(days)} يوم` : `Expired ${Math.abs(days)}d ago`;
-        } else if (days <= 3) {
-          badgeClass = 'bg-amber-100 text-amber-900';
-          badgeText = state.lang === 'ar' ? (days === 0 ? 'ينتهي اليوم!' : `قريب الانتهاء (${days} يوم)`) : (days === 0 ? 'Expires today!' : `Expiring soon (${days}d)`);
-        }
-
-        return `
-          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between space-y-3">
-            <div class="space-y-1">
-              <div class="flex items-center justify-between gap-2 flex-wrap">
-                <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${badgeClass}">${badgeText}</span>
-                <button type="button" data-del-inv="${item.id}" class="del-inv-btn text-xs font-extrabold text-rose-700 hover:underline">${state.lang === 'ar' ? 'حذف' : 'Remove'}</button>
-              </div>
-              <h4 class="font-extrabold text-navy text-base">${item.name}</h4>
-              <p class="text-sm text-slate-700 font-semibold">${state.lang === 'ar' ? 'الكمية:' : 'Qty:'} ${item.qty} • ${state.lang === 'ar' ? 'الصلاحية:' : 'Exp:'} ${item.expiry}</p>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      container.querySelectorAll('.del-inv-btn').forEach((btn) => {
-        btn.addEventListener('click', () => removeInventoryItem(btn.getAttribute('data-del-inv')));
-      });
-    }
-
-    function renderCompare() {
-      const grid = document.getElementById('compare-grid');
-      if (!grid) return;
-      const q = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
-
-      const filtered = compareItems.filter((item) => {
-        const matchCat = state.filter === 'all' || item.cat === state.filter;
-        const title = (state.lang === 'ar' ? item.arTitle : item.enTitle).toLowerCase();
-        const sub = (state.lang === 'ar' ? item.arSub : item.enSub).toLowerCase();
-        return matchCat && (!q || title.includes(q) || sub.includes(q));
-      });
-
-      if (!filtered.length) {
-        grid.innerHTML = `<div class="col-span-full p-6 rounded-2xl bg-white border border-slate-200 text-center text-sm font-bold text-slate-600">${state.lang === 'ar' ? 'لا توجد أصناف مطابقة للبحث أو التصنيف المحدد.' : 'No items match your current search or category.'}</div>`;
-        return;
-      }
-
-      grid.innerHTML = filtered.map((item) => {
-        const isAdded = state.selectedIds.includes(item.id);
-        return `
-          <div class="bg-white rounded-2xl p-5 border ${isAdded ? 'border-orangeBrand ring-2 ring-orangeBrand/20' : 'border-slate-200'} shadow-sm flex flex-col justify-between space-y-4">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-2.5">
-                <div class="flex items-center gap-2">
-                  <span class="w-10 h-10 rounded-2xl bg-slate-100 flex items-center justify-center text-xl">${item.icon}</span>
-                  ${item.badge ? `<span class="px-2.5 py-1 rounded-full bg-green-100 text-greenBrand text-xs font-bold">${t().smartChoice}</span>` : ''}
-                </div>
-                <span class="text-xs md:text-sm font-extrabold text-orangeBrand">${t().healthScore}: ${item.score}%</span>
-              </div>
-              <h4 class="font-extrabold text-navy text-base md:text-lg mb-1 leading-snug">${state.lang === 'ar' ? item.arTitle : item.enTitle}</h4>
-              <p class="text-sm md:text-base text-slate-700 font-semibold leading-relaxed">${state.lang === 'ar' ? item.arSub : item.enSub}</p>
-            </div>
-            <div class="space-y-3 pt-3 border-t border-slate-100">
-              <div class="flex items-center justify-between gap-2 flex-wrap">
-                <div class="flex items-baseline gap-2 flex-wrap">
-                  <span class="text-lg md:text-xl font-extrabold text-navy">${item.price} SAR</span>
-                  <span class="text-sm font-bold text-rose-700 bg-rose-50 px-2 py-0.5 rounded-md line-through">${t().oldPriceLabel}: ${item.oldPrice} SAR</span>
-                </div>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-navy text-xs md:text-sm font-bold">🔥 ${item.kcal} ${t().calUnit}</span>
-              </div>
-              <button type="button" data-select-id="${item.id}" class="select-item-btn w-full py-2 rounded-xl text-xs md:text-sm font-extrabold transition ${isAdded ? 'bg-greenBrand text-white' : 'bg-slate-100 hover:bg-orangeBrand hover:text-white text-navy'}">
-                ${isAdded ? t().addedItem : t().addItem}
-              </button>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      grid.querySelectorAll('.select-item-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          toggleSelectItem(Number(btn.getAttribute('data-select-id')));
-        });
-      });
-    }
-
-    function getShoppingSections() {
-      const chosen = compareItems.filter((i) => state.selectedIds.includes(i.id));
-      const scaleFactor = Math.max(1, Math.ceil(state.family / 2));
-
-      const mapItemWithQty = (label) => {
-        const qtyText = state.lang === 'ar' ? `${scaleFactor} حصة/حزمة (لـ ${state.family})` : `${scaleFactor} pack/portion (for ${state.family})`;
-        return `${label} — ${qtyText}`;
-      };
-
-      const rawSections = [
-        {
-          arName: '🥬 خضار وفواكه',
-          enName: '🥬 Fruits & Veggies',
-          items: [
-            ...chosen.filter((i) => i.group === 'produce').map((i) => mapItemWithQty(state.lang === 'ar' ? i.arTitle : i.enTitle)),
-            ...state.ingredients.filter((x) => ['طماطم', 'بطاطس'].includes(x)).map((x) => mapItemWithQty(x))
-          ]
-        },
-        {
-          arName: '🍗 بروتين وبيض',
-          enName: '🍗 Protein & Eggs',
-          items: [
-            ...chosen.filter((i) => i.group === 'protein').map((i) => mapItemWithQty(state.lang === 'ar' ? i.arTitle : i.enTitle)),
-            ...state.ingredients.filter((x) => ['بيض', 'دجاج', 'تونة'].includes(x)).map((x) => mapItemWithQty(x))
-          ]
-        },
-        {
-          arName: '🫘 بقوليات وحبوب',
-          enName: '🫘 Legumes & Grains',
-          items: [
-            ...chosen.filter((i) => i.group === 'grains').map((i) => mapItemWithQty(state.lang === 'ar' ? i.arTitle : i.enTitle)),
-            ...state.ingredients.filter((x) => ['عدس', 'شوفان', 'رز', 'فول'].includes(x)).map((x) => mapItemWithQty(x))
-          ]
-        },
-        {
-          arName: '🥛 ألبان ومبردات',
-          enName: '🥛 Dairy & Chilled',
-          items: [
-            ...chosen.filter((i) => i.group === 'dairy').map((i) => mapItemWithQty(state.lang === 'ar' ? i.arTitle : i.enTitle))
-          ]
-        }
-      ];
-
-      return rawSections.map((sec) => {
-        const shortagesOnly = [...new Set(sec.items)].filter((line) => !isItemCoveredByInventory(line));
-        return { ...sec, uniqueItems: shortagesOnly };
-      });
-    }
-
-    function buildFormattedShoppingText() {
-      const sections = getShoppingSections();
-      const header = state.lang === 'ar'
-        ? `🛒 قائمة تسوق BiteWise للنواقص (${state.family} أفراد):`
-        : `🛒 BiteWise Shortages Shopping List (${state.family} members):`;
-
-      const body = sections.map((sec) => {
-        const title = state.lang === 'ar' ? sec.arName : sec.enName;
-        const lines = sec.uniqueItems.length
-          ? sec.uniqueItems.map((x) => `• ${x}`).join('\n')
-          : `• ${state.lang === 'ar' ? 'لا توجد نواقص في هذا القسم حالياً' : 'No shortages in this section right now'}`;
-        return `${title}\n${lines}`;
-      }).join('\n\n');
-
-      return `${header}\n\n${body}`;
-    }
-
-    function renderShoppingList() {
-      const container = document.getElementById('shopping-list-container');
-      if (!container) return;
-      const sections = getShoppingSections();
-
-      container.innerHTML = sections.map((sec) => `
-        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-          <div class="font-extrabold text-navy text-sm md:text-base">${state.lang === 'ar' ? sec.arName : sec.enName}</div>
-          <ul class="space-y-1 text-sm md:text-base font-semibold text-slate-700 leading-relaxed">
-            ${sec.uniqueItems.length ? sec.uniqueItems.map((x) => `<li>• ${x}</li>`).join('') : `<li class="text-slate-500 text-xs md:text-sm">${state.lang === 'ar' ? 'متوفر في المخزون أو غير مختار' : 'Covered in stock or not selected'}</li>`}
-          </ul>
-        </div>
-      `).join('');
-    }
-
-    function toggleIngredient(id) {
-      if (state.ingredients.includes(id)) {
-        state.ingredients = state.ingredients.filter((x) => x !== id);
-      } else {
-        state.ingredients.push(id);
-      }
-      saveState();
-      renderRecipes();
-      renderShoppingList();
-      renderSmartAssistant();
-    }
-
-    function renderRecipes() {
-      const poolEl = document.getElementById('ingredients-list');
-      const gridEl = document.getElementById('recipes-grid');
-      if (!poolEl || !gridEl) return;
-
-      poolEl.innerHTML = ingredientsPool.map((ing) => {
-        const active = state.ingredients.includes(ing.id);
-        return `<button type="button" data-ing="${ing.id}" class="ing-btn px-3.5 py-1.5 rounded-full text-xs md:text-sm font-bold border transition flex items-center gap-1.5 ${active ? 'bg-orangeBrand text-white border-orangeBrand' : 'bg-slate-50 text-navy border-slate-200'}"><span>${ing.icon}</span><span>${state.lang === 'ar' ? ing.ar : ing.en}</span></button>`;
-      }).join('');
-
-      poolEl.querySelectorAll('.ing-btn').forEach((btn) => {
-        btn.addEventListener('click', () => toggleIngredient(btn.getAttribute('data-ing')));
-      });
-
-      const sorted = [...recipesList].sort((a, b) => {
-        const matchA = a.ing.filter((i) => state.ingredients.includes(i) || isItemCoveredByInventory(i)).length;
-        const matchB = b.ing.filter((i) => state.ingredients.includes(i) || isItemCoveredByInventory(i)).length;
-        return matchB - matchA;
-      });
-
-      gridEl.innerHTML = sorted.map((r) => {
-        const matches = r.ing.filter((i) => state.ingredients.includes(i) || isItemCoveredByInventory(i)).length;
-        const estFamilyCost = Math.round(r.baseCost * (1 + (state.family - 1) * 0.25));
-        return `
-          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-2">
-            <div class="flex items-center justify-between gap-2 flex-wrap text-xs md:text-sm font-bold">
-              <span class="text-greenBrand">${t().matchedIng}: ${matches}/${r.ing.length}</span>
-              <span class="text-orangeBrand">~${estFamilyCost} SAR (${state.lang === 'ar' ? 'تجريبي' : 'demo'}) • ${r.time} • 🔥 ${r.kcal} ${t().calUnit}</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="text-xl">${r.icon}</span>
-              <h4 class="font-extrabold text-navy text-base md:text-lg">${state.lang === 'ar' ? r.arTitle : r.enTitle}</h4>
-            </div>
-            <p class="text-sm md:text-base text-slate-700 font-semibold leading-relaxed">${state.lang === 'ar' ? r.arDesc : r.enDesc}</p>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function calculatePlan() {
-      const famRange = document.getElementById('family-range');
-      const budRange = document.getElementById('budget-range');
-      const profSel = document.getElementById('household-profile');
-
-      if (famRange) state.family = Number(famRange.value);
-      if (budRange) state.budget = Number(budRange.value);
-      if (profSel) state.profile = profSel.value;
-      saveState();
-
-      const famVal = document.getElementById('family-val');
-      const budVal = document.getElementById('budget-val');
-      const dailyEl = document.getElementById('daily-per-person-display');
-
-      if (famVal) famVal.textContent = state.family;
-      if (budVal) budVal.textContent = state.budget + ' SAR';
-
-      const perPersonDay = (state.budget / 7 / state.family).toFixed(1);
-      if (dailyEl) dailyEl.textContent = perPersonDay + ' SAR';
-
-      const weeklyMealsEstimate = Math.min(state.budget, Math.round(state.family * 14 * 4.5));
-
-      const profileNoteAr = state.profile === 'students'
-        ? 'مناسب للطلاب والشباب العاملين مع التركيز على وجبات سريعة واقتصادية وتقليل بواقي الطعام.'
-        : state.profile === 'kids'
-          ? 'مناسب لنمو الأطفال مع التركيز على الحليب والبيض والشوفان والفاكهة وتقليل السكريات.'
-          : 'مناسب للأسرة الصغيرة بتوزيع متوازن بين البقوليات والخضار الموسمية والبروتين.';
-
-      const profileNoteEn = state.profile === 'students'
-        ? 'Suited for students and working youth, focusing on fast budget meals and minimal leftovers.'
-        : state.profile === 'kids'
-          ? 'Suited for kids’ growth, prioritizing milk, eggs, oats, and fruit with less added sugar.'
-          : 'Suited for small households with a balanced mix of legumes, seasonal produce, and protein.';
-
-      const resEl = document.getElementById('budget-result');
-      if (resEl) {
-        resEl.innerHTML = state.lang === 'ar'
-          ? `<p class="font-extrabold text-navy text-base md:text-lg">متوسط الإنفاق اليومي للفرد: <span class="text-orangeBrand">${perPersonDay} ريال</span> <span class="text-xs text-slate-500 font-semibold">(الميزانية ÷ 7 ÷ ${state.family})</span></p>
-             <p class="text-sm md:text-base text-slate-700 font-semibold leading-relaxed">${profileNoteAr} التكلفة التقديرية لـ 14 وجبة أسبوعية للأسرة (بيانات تجريبية): <strong>${weeklyMealsEstimate} ريال</strong> من أصل ${state.budget} ريال.</p>`
-          : `<p class="font-extrabold text-navy text-base md:text-lg">Avg. Daily Spend per Person: <span class="text-orangeBrand">${perPersonDay} SAR</span> <span class="text-xs text-slate-500 font-semibold">(Budget ÷ 7 ÷ ${state.family})</span></p>
-             <p class="text-sm md:text-base text-slate-700 font-semibold leading-relaxed">${profileNoteEn} Estimated 14 weekly household meals (demo figures): <strong>${weeklyMealsEstimate} SAR</strong> out of ${state.budget} SAR.</p>`;
-      }
-      renderRecipes();
-      renderShoppingList();
-      renderSmartAssistant();
-    }
-
-    function getEffectiveTipsOffset() {
-      return (getDayOfYear() + manualTipsOffset) % tipsList.length;
-    }
-
-    function cycleTipsNow() {
-      manualTipsOffset = (manualTipsOffset + 1) % tipsList.length;
-      renderTips();
-    }
-
-    function stopAutoTips() {
-      if (autoTipsTimer) {
-        clearInterval(autoTipsTimer);
-        autoTipsTimer = null;
-      }
-    }
-
-    function startAutoTips() {
-      stopAutoTips();
-      if (!autoTipsEnabled || prefersReducedMotion) return;
-      autoTipsTimer = setInterval(() => {
-        cycleTipsNow();
-      }, 5000);
-    }
-
-    function renderTips() {
-      const grid = document.getElementById('tips-grid');
-      const statusEl = document.getElementById('tips-auto-status');
-      const toggleBtn = document.getElementById('toggle-auto-tips-btn');
-      const metaEl = document.getElementById('daily-article-meta');
-      if (!grid) return;
-
-      const dayNum = getDayOfYear();
-      const activeIdx = getEffectiveTipsOffset();
-      const todayLabel = formatTodayDisplay(state.lang);
-
-      if (metaEl) {
-        metaEl.textContent = state.lang === 'ar'
-          ? `📅 ${todayLabel} (يوم السنة ${dayNum}) • المقال النشط: #${activeIdx + 1} من ${tipsList.length}`
-          : `📅 ${todayLabel} (Day ${dayNum}) • Active article: #${activeIdx + 1} of ${tipsList.length}`;
-      }
-
-      if (statusEl) {
-        statusEl.textContent = (autoTipsEnabled && !prefersReducedMotion)
-          ? (state.lang === 'ar' ? '🔄 تحديث تلقائي نشط (5 ث)' : '🔄 Auto-refresh active (5s)')
-          : (state.lang === 'ar' ? '⏸️ التحديث متوقف' : '⏸️ Auto-refresh paused');
-      }
-      if (toggleBtn) {
-        toggleBtn.textContent = autoTipsEnabled
-          ? (state.lang === 'ar' ? 'إيقاف التحديث' : 'Pause Auto')
-          : (state.lang === 'ar' ? 'تشغيل التحديث' : 'Resume Auto');
-      }
-
-      const orderedTips = tipsList.map((_, idx) => tipsList[(idx + activeIdx) % tipsList.length]);
-
-      grid.innerHTML = orderedTips.map((tip, i) => `
-        <div class="bg-white rounded-2xl p-5 border ${i === 0 ? 'border-orangeBrand ring-2 ring-orangeBrand/20' : 'border-slate-200'} shadow-sm space-y-2 transition">
-          <div class="flex items-center justify-between gap-2 flex-wrap">
-            <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-slate-100 text-navy">${state.lang === 'ar' ? tip.arSource : tip.enSource}</span>
-            ${i === 0 ? `<span class="px-2.5 py-0.5 rounded-full bg-orangeBrand/15 text-orangeBrand text-xs font-extrabold">${state.lang === 'ar' ? (manualTipsOffset === 0 ? 'مقال اليوم • محدّث' : 'محدّث يدوياً الآن') : (manualTipsOffset === 0 ? 'Today’s Pick • Active' : 'Manually Updated')}</span>` : ''}
-          </div>
-          <div class="flex items-center gap-2">
-            <span class="text-xl">${tip.icon}</span>
-            <h4 class="font-extrabold text-navy text-base md:text-lg">${state.lang === 'ar' ? tip.arTitle : tip.enTitle}</h4>
-          </div>
-          <p class="text-sm md:text-base text-slate-700 font-semibold leading-relaxed">${state.lang === 'ar' ? tip.arBody : tip.enBody}</p>
-        </div>
-      `).join('');
-
-      grid.onmouseenter = () => stopAutoTips();
-      grid.onmouseleave = () => startAutoTips();
-    }
-
-    function bindEvents() {
-      document.querySelectorAll('.nav-btn, .m-nav-btn').forEach((btn) => {
-        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
-      });
-
-      document.querySelectorAll('.cat-btn').forEach((btn) => {
-        btn.addEventListener('click', () => setFilter(btn.getAttribute('data-cat')));
-      });
-
-      document.getElementById('search-input')?.addEventListener('input', renderCompare);
-      document.getElementById('clear-selection-btn')?.addEventListener('click', clearSelectedItems);
-      document.getElementById('pantry-form')?.addEventListener('submit', addInventoryItem);
-
-      const stripSection = document.getElementById('smart-assistant-strip');
-      stripSection?.addEventListener('mouseenter', () => {
-        smartStripHovered = true;
-        stopSmartStripTimer();
-      });
-      stripSection?.addEventListener('mouseleave', () => {
-        smartStripHovered = false;
-        startSmartStripTimer();
-      });
-
-      document.getElementById('smart-prev-btn')?.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const items = buildSmartAssistantItems();
-        if (!items.length) return;
-        smartStripIndex = (smartStripIndex - 1 + items.length) % items.length;
-        renderSmartAssistant();
-      });
-
-      document.getElementById('smart-next-btn')?.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const items = buildSmartAssistantItems();
-        if (!items.length) return;
-        smartStripIndex = (smartStripIndex + 1) % items.length;
-        renderSmartAssistant();
-      });
-
-      const handleLangToggle = () => {
-        state.lang = state.lang === 'ar' ? 'en' : 'ar';
-        saveState();
-        renderAll();
-      };
-      document.getElementById('lang-btn-desktop')?.addEventListener('click', handleLangToggle);
-      document.getElementById('lang-btn-mobile')?.addEventListener('click', handleLangToggle);
-
-      const modal = document.getElementById('vision-modal');
-      const openModal = () => modal?.classList.remove('hidden');
-      const closeModal = () => modal?.classList.add('hidden');
-
-      document.getElementById('vision-btn-desktop')?.addEventListener('click', openModal);
-      document.getElementById('vision-btn-mobile')?.addEventListener('click', openModal);
-      document.getElementById('close-vision-btn')?.addEventListener('click', closeModal);
-      document.getElementById('close-vision-footer-btn')?.addEventListener('click', closeModal);
-
-      document.getElementById('copy-list-btn')?.addEventListener('click', (e) => {
-        const text = buildFormattedShoppingText();
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).catch(() => {});
-        }
-        const btn = e.currentTarget;
-        const orig = btn.textContent;
-        btn.textContent = t().copiedListBtn;
-        setTimeout(() => { btn.textContent = orig; }, 1600);
-      });
-
-      document.getElementById('wa-list-btn')?.addEventListener('click', () => {
-        const encoded = encodeURIComponent(buildFormattedShoppingText());
-        window.open(`https://wa.me/?text=${encoded}`, '_blank', 'noopener,noreferrer');
-      });
-
-      document.getElementById('manual-refresh-tips-btn')?.addEventListener('click', () => {
-        cycleTipsNow();
-        if (autoTipsEnabled) startAutoTips();
-      });
-
-      document.getElementById('toggle-auto-tips-btn')?.addEventListener('click', () => {
-        autoTipsEnabled = !autoTipsEnabled;
-        if (autoTipsEnabled) {
-          cycleTipsNow();
-          startAutoTips();
-        } else {
-          stopAutoTips();
-        }
-        renderTips();
-      });
-
-      document.getElementById('family-range')?.addEventListener('input', calculatePlan);
-      document.getElementById('budget-range')?.addEventListener('input', calculatePlan);
-      document.getElementById('household-profile')?.addEventListener('change', calculatePlan);
-    }
-
-    function renderAll() {
-      const famRange = document.getElementById('family-range');
-      const budRange = document.getElementById('budget-range');
-      const profSel = document.getElementById('household-profile');
-
-      if (famRange) famRange.value = state.family;
-      if (budRange) budRange.value = state.budget;
-      if (profSel) profSel.value = state.profile;
-
-      applyLanguage();
-      switchTab(state.tab);
-      setFilter(state.filter);
-      updateSelectionStats();
-      renderInventory();
-      renderRecipes();
-      calculatePlan();
-      renderTips();
-      renderSmartAssistant();
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      bindEvents();
-      renderAll();
-      startAutoTips();
-      startSmartStripTimer();
-    });
-  </script>
-</body>
-</html>
+      document.querySelectorAll('.tab-section').forEach((sec) => sec.class
