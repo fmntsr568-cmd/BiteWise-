@@ -4,234 +4,1157 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080D1A">
-<title>BiteWise | غذاء وحياة أذكى</title>
+<title>BiteWise | التخطيط الغذائي ومطبخك الذكي</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
-:root{--bg:#f4f7fc;--surface:rgba(255,255,255,.82);--surface-solid:#fff;--surface-2:#edf2fa;--text:#17233b;--muted:#697790;--line:rgba(64,91,135,.14);--navy:#122442;--blue:#4285F4;--cyan:#4796E3;--purple:#9168C0;--coral:#CA6673;--green:#169b78;--orange:#f29a52;--shadow:0 18px 55px rgba(35,55,95,.09);--glow:0 0 24px rgba(66,133,244,.12);--radius:22px}
-html[data-theme="dark"]{--bg:#080D1A;--surface:rgba(17,26,45,.78);--surface-solid:#111A2D;--surface-2:#17233a;--text:#F4F6FC;--muted:#AAB6CC;--line:rgba(153,174,220,.16);--navy:#dce8ff;--shadow:0 20px 65px rgba(0,0,0,.34);--glow:0 0 30px rgba(66,133,244,.18)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:"IBM Plex Sans Arabic",Inter,sans-serif;min-height:100vh;transition:background .35s,color .35s;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 12% 5%,rgba(71,150,227,.13),transparent 32%),radial-gradient(ellipse at 88% 12%,rgba(145,104,192,.12),transparent 30%),radial-gradient(ellipse at 80% 90%,rgba(202,102,115,.08),transparent 28%)}
+:root{
+  --bg:#f2f6fc;
+  --surface:rgba(255,255,255,.78);
+  --surface-solid:#ffffff;
+  --surface-2:rgba(235,242,252,.85);
+  --text:#10213d;
+  --muted:#5a6b86;
+  --line:rgba(20,45,90,.11);
+  --blue:#1e64d4;
+  --cyan:#3898ec;
+  --honey:#e89a3c;
+  --coral:#e06d73;
+  --purple:#6f58c9;
+  --green:#149674;
+  --danger:#c94256;
+  --shadow:0 16px 42px rgba(22,48,96,.08);
+  --glow:0 0 26px rgba(30,100,212,.14);
+  --radius:22px;
+}
+html[data-theme="dark"]{
+  --bg:#080D1A;
+  --surface:rgba(17,26,45,.72);
+  --surface-solid:#111A2D;
+  --surface-2:rgba(24,36,62,.82);
+  --text:#F4F6FC;
+  --muted:#A3B1CC;
+  --line:rgba(153,174,220,.16);
+  --blue:#4285F4;
+  --cyan:#4796E3;
+  --honey:#f0a850;
+  --coral:#CA6673;
+  --purple:#9168C0;
+  --green:#27b590;
+  --danger:#e05b70;
+  --shadow:0 22px 60px rgba(0,0,0,.42);
+  --glow:0 0 32px rgba(66,133,244,.22);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:"IBM Plex Sans Arabic",Inter,sans-serif;
+  min-height:100vh;
+  transition:background .35s ease,color .35s ease;
+  overflow-x:hidden;
+}
 html[dir="ltr"] body{font-family:Inter,"IBM Plex Sans Arabic",sans-serif}
-button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}
-.app{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh;max-width:1600px;margin:auto}
-.sidebar{position:sticky;top:0;height:100vh;padding:24px 17px;border-inline-end:1px solid var(--line);background:var(--surface);backdrop-filter:blur(22px);z-index:10;display:flex;flex-direction:column}
-.brand{display:flex;align-items:center;gap:11px;padding:4px 8px 28px}.brand-mark{width:43px;height:43px;border-radius:15px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:19px;background:linear-gradient(135deg,var(--blue),var(--purple) 62%,var(--coral));box-shadow:0 8px 25px rgba(92,111,220,.3)}.brand-name{font-size:22px;font-weight:800;letter-spacing:-.7px}.brand-name span{background:linear-gradient(100deg,var(--blue),var(--purple),var(--coral));background-clip:text;color:transparent}
-.nav-label{font-size:11px;color:var(--muted);font-weight:700;padding:8px 12px 10px;letter-spacing:.7px}.nav{display:grid;gap:6px}.nav button{border:1px solid transparent;background:transparent;color:var(--muted);padding:12px 13px;border-radius:14px;text-align:start;display:flex;align-items:center;gap:12px;transition:.2s;font-weight:600}.nav button i{width:20px;text-align:center;font-size:16px}.nav button:hover{background:var(--surface-2);color:var(--text)}.nav button.active{background:linear-gradient(110deg,rgba(66,133,244,.15),rgba(145,104,192,.13),rgba(202,102,115,.08));border-color:rgba(105,132,220,.22);color:var(--text);box-shadow:var(--glow)}
-.sidebar-bottom{margin-top:auto;display:grid;gap:10px}.theme-box{border:1px solid var(--line);border-radius:17px;padding:12px;background:var(--surface-2)}.theme-box label{display:block;color:var(--muted);font-size:12px;margin-bottom:8px}.theme-controls{display:flex;gap:5px}.theme-controls button,.lang-btn{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:10px;padding:8px 10px;font-size:12px;flex:1}.theme-controls button.selected{background:linear-gradient(110deg,var(--blue),var(--purple));color:#fff;border-color:transparent}
-.main{min-width:0;padding:25px clamp(16px,3vw,42px) 90px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}.eyebrow{color:var(--muted);font-size:13px}.top-actions{display:flex;align-items:center;gap:9px}.icon-btn{width:42px;height:42px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);backdrop-filter:blur(16px)}.icon-btn:hover{border-color:var(--blue);box-shadow:var(--glow)}.page{display:none;animation:fade .35s ease}.page.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
-.welcome{position:relative;overflow:hidden;border-radius:28px;padding:clamp(25px,4vw,42px);color:#fff;background:linear-gradient(115deg,#101c36 0%,#17284a 45%,#30264f 78%,#442b4c 100%);box-shadow:0 25px 65px rgba(20,32,65,.23);isolation:isolate}.welcome:before,.welcome:after{content:"";position:absolute;border-radius:50%;filter:blur(2px);z-index:-1}.welcome:before{width:330px;height:330px;inset-inline-end:-80px;top:-190px;background:radial-gradient(circle,rgba(66,133,244,.7),transparent 68%)}.welcome:after{width:280px;height:280px;inset-inline-start:35%;bottom:-220px;background:radial-gradient(circle,rgba(202,102,115,.5),transparent 68%)}.welcome h1{font-size:clamp(25px,3.5vw,38px);margin:0 0 10px;max-width:700px}.welcome p{color:#d7e1f5;margin:0;line-height:1.9;max-width:680px}.welcome .welcome-tag{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.09);padding:7px 12px;border-radius:99px;font-size:12px;margin-bottom:17px;backdrop-filter:blur(12px)}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 0 15px}.section-head h2{font-size:20px;margin:0}.section-head p{font-size:12px;color:var(--muted);margin:5px 0 0}.grid{display:grid;gap:15px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:18px}.card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:19px;backdrop-filter:blur(20px);box-shadow:var(--shadow);overflow:hidden}.card:after{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);pointer-events:none}.stat{display:flex;align-items:center;gap:13px}.stat-icon{width:45px;height:45px;border-radius:15px;display:grid;place-items:center;color:white;background:linear-gradient(140deg,var(--blue),var(--purple));font-size:17px;flex-shrink:0}.stat:nth-child(2) .stat-icon{background:linear-gradient(140deg,#24a78a,#4796e3)}.stat:nth-child(3) .stat-icon{background:linear-gradient(140deg,#e89a50,#ca6673)}.stat:nth-child(4) .stat-icon{background:linear-gradient(140deg,#9168c0,#ca6673)}.stat strong{display:block;font-size:23px}.stat small{color:var(--muted);font-size:12px}
-.quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.quick-card{display:flex;align-items:center;gap:13px;cursor:pointer;transition:.2s}.quick-card:hover{transform:translateY(-3px);border-color:rgba(66,133,244,.45)}.quick-card i{font-size:20px;background:linear-gradient(130deg,var(--blue),var(--purple),var(--coral));background-clip:text;color:transparent}.quick-card strong{display:block}.quick-card small{color:var(--muted)}
-.btn{border:0;border-radius:13px;padding:10px 15px;background:linear-gradient(110deg,var(--blue),var(--purple));color:#fff;font-weight:700;box-shadow:0 7px 20px rgba(83,116,220,.2)}.btn:hover{filter:brightness(1.07);transform:translateY(-1px)}.btn.secondary{background:var(--surface-2);color:var(--text);border:1px solid var(--line);box-shadow:none}.btn.danger{background:#bd5264}.btn.small{padding:7px 11px;font-size:12px}
-.form-row{display:flex;gap:9px;flex-wrap:wrap}.field{background:var(--surface-solid);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:11px 13px;min-width:0;flex:1;outline:none}.field:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(66,133,244,.12)}.field::placeholder{color:var(--muted)}.list{display:grid;gap:9px;margin-top:15px}.list-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface-solid)}.list-item small{display:block;color:var(--muted);margin-top:3px}.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:16px}
-.magazine-intro{border-radius:24px;padding:22px;background:linear-gradient(120deg,rgba(66,133,244,.12),rgba(145,104,192,.12),rgba(202,102,115,.1));border:1px solid var(--line)}.category-chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.chip{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:99px;padding:8px 13px;font-size:12px}.chip.active{background:linear-gradient(110deg,var(--blue),var(--purple));color:#fff;border-color:transparent}.article-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.article{min-height:210px;display:flex;flex-direction:column}.article-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.article-icon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;color:#fff;font-size:17px}.article h3{font-size:16px;line-height:1.55;margin:14px 0 8px}.article p{color:var(--muted);font-size:13px;line-height:1.75;margin:0 0 14px}.article-meta{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px}.article-meta a{color:var(--blue);font-weight:700}.tag{border-radius:99px;padding:5px 9px;font-size:11px;background:var(--surface-2);color:var(--text)}.magazine-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.ticker{overflow:hidden;border-radius:15px;background:var(--surface-solid);border:1px solid var(--line);padding:11px 0;margin-top:15px}.ticker-track{display:flex;gap:45px;white-space:nowrap;width:max-content;animation:ticker 38s linear infinite;color:var(--muted);font-size:12px}.ticker:hover .ticker-track{animation-play-state:paused}.ticker span:before{content:"✦";color:var(--purple);margin-inline-end:10px}@keyframes ticker{to{transform:translateX(-50%)}}
-.calendar-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin-top:14px}.day-name{text-align:center;color:var(--muted);font-size:12px;padding:8px 0}.day{min-height:84px;border:1px solid var(--line);border-radius:13px;background:var(--surface);padding:8px;text-align:start;color:var(--text);font-size:12px}.day.today{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue),var(--glow)}.day.selected{background:linear-gradient(145deg,rgba(66,133,244,.2),rgba(145,104,192,.16))}.day .meal-dot{display:block;margin-top:6px;font-size:10px;color:var(--green);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+  background:
+    radial-gradient(ellipse at 10% 8%, rgba(56,152,236,.16), transparent 36%),
+    radial-gradient(ellipse at 90% 10%, rgba(232,154,60,.12), transparent 34%),
+    radial-gradient(ellipse at 78% 88%, rgba(224,109,115,.11), transparent 34%);
+}
+html[data-theme="dark"] body::before{
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(66,133,244,.22), transparent 38%),
+    radial-gradient(ellipse at 88% 14%, rgba(145,104,192,.22), transparent 36%),
+    radial-gradient(ellipse at 78% 88%, rgba(202,102,115,.16), transparent 36%);
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+
+.app{
+  display:grid;
+  grid-template-columns:270px minmax(0,1fr);
+  min-height:100vh;
+  max-width:1620px;
+  margin:auto;
+}
+.sidebar{
+  position:sticky;
+  top:0;
+  height:100vh;
+  padding:22px 16px;
+  border-inline-end:1px solid var(--line);
+  background:var(--surface);
+  backdrop-filter:blur(22px);
+  -webkit-backdrop-filter:blur(22px);
+  display:flex;
+  flex-direction:column;
+  z-index:20;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:4px 8px 22px;
+}
+.brand-mark{
+  width:44px;height:44px;border-radius:15px;
+  display:grid;place-items:center;
+  color:#fff;font-weight:800;font-size:18px;
+  background:linear-gradient(135deg,var(--blue),var(--purple) 62%,var(--coral));
+  box-shadow:0 8px 24px rgba(66,133,244,.32);
+}
+.brand-name{font-size:22px;font-weight:800;letter-spacing:-.6px}
+.brand-name span{
+  background:linear-gradient(100deg,var(--blue),var(--purple),var(--coral));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.nav-label{font-size:11px;color:var(--muted);font-weight:700;padding:8px 12px 10px;letter-spacing:.6px}
+.nav{display:grid;gap:5px;overflow-y:auto}
+.nav button{
+  border:1px solid transparent;background:transparent;color:var(--muted);
+  padding:11px 13px;border-radius:14px;text-align:start;
+  display:flex;align-items:center;gap:12px;transition:.2s;font-weight:600;font-size:14px;
+}
+.nav button i{width:20px;text-align:center;font-size:16px}
+.nav button:hover{background:var(--surface-2);color:var(--text)}
+.nav button.active{
+  background:linear-gradient(110deg,rgba(66,133,244,.16),rgba(145,104,192,.14),rgba(202,102,115,.1));
+  border-color:rgba(66,133,244,.25);color:var(--text);box-shadow:var(--glow);
+}
+.sidebar-bottom{margin-top:auto;display:grid;gap:10px;padding-top:12px}
+.theme-box{
+  border:1px solid var(--line);border-radius:16px;padding:11px;background:var(--surface-2);
+}
+.theme-box label{display:block;color:var(--muted);font-size:11px;font-weight:700;margin-bottom:8px}
+.theme-controls{display:flex;gap:6px}
+.theme-controls button,.lang-btn{
+  border:1px solid var(--line);background:var(--surface-solid);color:var(--text);
+  border-radius:10px;padding:8px 10px;font-size:12px;font-weight:600;flex:1;transition:.2s;
+}
+.theme-controls button.selected{
+  background:linear-gradient(110deg,var(--blue),var(--purple));
+  color:#fff;border-color:transparent;
+}
+
+.main{min-width:0;padding:24px clamp(16px,3vw,40px) 100px}
+.topbar{
+  display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px;
+}
+.eyebrow{color:var(--muted);font-size:12px}
+.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.icon-btn{
+  width:40px;height:40px;border-radius:13px;border:1px solid var(--line);
+  background:var(--surface);color:var(--text);backdrop-filter:blur(16px);
+  display:grid;place-items:center;transition:.2s;
+}
+.icon-btn:hover{border-color:var(--blue);box-shadow:var(--glow)}
+
+.page{display:none;animation:fade .3s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.hero{
+  position:relative;overflow:hidden;border-radius:26px;
+  padding:clamp(22px,3.5vw,38px);color:#fff;
+  background:linear-gradient(118deg,#0e2447 0%,#1d4b8f 52%,#3a3a7a 100%);
+  box-shadow:0 22px 58px rgba(14,36,71,.22);isolation:isolate;
+}
+html[data-theme="dark"] .hero{
+  background:linear-gradient(118deg,#0f1a33 0%,#1a2952 46%,#352754 78%,#4b2c4c 100%);
+}
+.hero::before,.hero::after{
+  content:"";position:absolute;border-radius:50%;z-index:-1;filter:blur(6px);
+}
+.hero::before{
+  width:320px;height:320px;inset-inline-end:-80px;top:-170px;
+  background:radial-gradient(circle,rgba(66,133,244,.75),transparent 68%);
+}
+.hero::after{
+  width:260px;height:260px;inset-inline-start:32%;bottom:-190px;
+  background:radial-gradient(circle,rgba(202,102,115,.55),transparent 68%);
+}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:7px;
+  border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);
+  padding:6px 12px;border-radius:99px;font-size:12px;margin-bottom:14px;
+}
+.hero h1{font-size:clamp(24px,3.2vw,36px);margin:0 0 10px}
+.hero p{color:#dde7fb;margin:0;line-height:1.85;max-width:680px;font-size:14px}
+
+.section-head{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  gap:12px;margin:26px 0 14px;flex-wrap:wrap;
+}
+.section-head h2{font-size:20px;margin:0}
+.section-head p{font-size:12px;color:var(--muted);margin:4px 0 0}
+
+.grid{display:grid;gap:14px}
+.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+.card{
+  position:relative;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:18px;
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  box-shadow:var(--shadow);overflow:hidden;
+}
+.stat{display:flex;align-items:center;gap:13px}
+.stat-icon{
+  width:46px;height:46px;border-radius:15px;display:grid;place-items:center;
+  color:#fff;font-size:18px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--blue),var(--cyan));
+}
+.stat.purple .stat-icon{background:linear-gradient(135deg,var(--purple),var(--coral))}
+.stat.honey .stat-icon{background:linear-gradient(135deg,var(--honey),var(--coral))}
+.stat.green .stat-icon{background:linear-gradient(135deg,var(--green),var(--cyan))}
+.stat strong{display:block;font-size:22px;line-height:1.2}
+.stat small{color:var(--muted);font-size:12px}
+
+.btn{
+  border:0;border-radius:12px;padding:10px 15px;
+  background:linear-gradient(110deg,var(--blue),var(--purple));
+  color:#fff;font-weight:700;font-size:13px;
+  display:inline-flex;align-items:center;gap:7px;justify-content:center;
+  box-shadow:0 7px 18px rgba(66,133,244,.22);transition:.2s;
+}
+.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn.secondary{background:var(--surface-solid);color:var(--text);border:1px solid var(--line);box-shadow:none}
+.btn.danger{background:var(--danger);box-shadow:none}
+.btn.small{padding:7px 11px;font-size:12px;border-radius:10px}
+
+.form-row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.field{
+  background:var(--surface-solid);color:var(--text);
+  border:1px solid var(--line);border-radius:12px;
+  padding:10px 13px;min-width:120px;flex:1;outline:none;font-size:14px;
+}
+.field:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(66,133,244,.14)}
+.field::placeholder{color:var(--muted)}
+
+.list{display:grid;gap:9px;margin-top:14px}
+.list-item{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:13px 14px;border:1px solid var(--line);border-radius:14px;
+  background:var(--surface-solid);
+}
+.list-item small{display:block;color:var(--muted);margin-top:3px;font-size:12px}
+.badge{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:4px 9px;border-radius:99px;font-size:11px;font-weight:700;
+  background:var(--surface-2);color:var(--text);
+}
+.badge.warn{background:rgba(232,154,60,.18);color:#c26f14}
+html[data-theme="dark"] .badge.warn{color:#f6b868}
+.badge.expired{background:rgba(224,91,112,.18);color:var(--danger)}
+.badge.ok{background:rgba(20,150,116,.16);color:var(--green)}
+.empty{padding:26px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:15px;font-size:13px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{
+  border:1px solid var(--line);background:var(--surface-solid);color:var(--text);
+  border-radius:99px;padding:7px 14px;font-size:12px;font-weight:600;transition:.2s;
+}
+.chip.active{background:linear-gradient(110deg,var(--blue),var(--purple));color:#fff;border-color:transparent}
+
+.progress-track{
+  width:100%;height:12px;border-radius:99px;background:var(--surface-2);
+  overflow:hidden;border:1px solid var(--line);margin-top:10px;
+}
+.progress-fill{
+  height:100%;border-radius:99px;
+  background:linear-gradient(90deg,var(--green),var(--cyan));
+  transition:width .35s ease;
+}
+.progress-fill.over{background:linear-gradient(90deg,var(--honey),var(--danger))}
+
+.calendar-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:14px}
+.day-name{text-align:center;color:var(--muted);font-size:12px;font-weight:700;padding:6px 0}
+.day{
+  min-height:86px;border:1px solid var(--line);border-radius:13px;
+  background:var(--surface-solid);padding:7px;text-align:start;
+  font-size:12px;display:flex;flex-direction:column;gap:3px;
+}
+.day.today{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.day.selected{background:linear-gradient(145deg,rgba(66,133,244,.16),rgba(145,104,192,.14))}
+.meal-dot{
+  font-size:10px;padding:2px 6px;border-radius:6px;
+  background:rgba(20,150,116,.14);color:var(--green);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+
+.mag-hero{
+  border-radius:24px;padding:28px;color:#fff;position:relative;overflow:hidden;
+  min-height:260px;display:flex;flex-direction:column;justify-content:space-between;
+  box-shadow:var(--shadow);transition:background .45s ease;
+}
+.mag-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px}
+.mag-dots{display:flex;gap:7px;align-items:center}
+.mag-dot{width:10px;height:10px;border-radius:99px;background:rgba(255,255,255,.38);border:0;padding:0;transition:.25s}
+.mag-dot.active{width:28px;background:#fff}
+
 .bottom-nav{display:none}
-.toast{position:fixed;bottom:22px;inset-inline-end:22px;background:var(--surface-solid);border:1px solid var(--line);box-shadow:var(--shadow);padding:13px 17px;border-radius:14px;z-index:100;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:none}
-.modal-backdrop{position:fixed;inset:0;background:rgba(3,8,20,.58);backdrop-filter:blur(8px);display:none;place-items:center;z-index:50;padding:18px}.modal-backdrop.show{display:grid}.modal{width:min(520px,100%);background:var(--surface-solid);border:1px solid var(--line);border-radius:23px;padding:22px;box-shadow:var(--shadow)}.modal h3{margin-top:0}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}
-@media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.article-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:760px){.app{display:block}.sidebar{display:none}.main{padding:17px 14px 95px}.topbar{margin-bottom:17px}.bottom-nav{position:fixed;display:flex;z-index:30;bottom:0;inset-inline:0;justify-content:space-around;padding:8px 5px calc(8px + env(safe-area-inset-bottom));background:var(--surface);backdrop-filter:blur(22px);border-top:1px solid var(--line)}.bottom-nav button{background:none;border:0;color:var(--muted);display:grid;gap:3px;justify-items:center;font-size:10px;padding:5px 8px}.bottom-nav button i{font-size:17px}.bottom-nav button.active{color:var(--blue)}.quick-grid{grid-template-columns:repeat(2,1fr)}.article-grid{grid-template-columns:1fr}.welcome{border-radius:22px}.calendar{gap:4px}.day{min-height:65px;padding:5px;font-size:11px}.day .meal-dot{font-size:9px}.section-head{align-items:start;flex-direction:column}.top-actions .lang-btn{display:none}}
-@media(max-width:390px){.stats{grid-template-columns:1fr 1fr}.stat{gap:8px}.stat-icon{width:37px;height:37px}.stat strong{font-size:19px}.quick-grid{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.toast{
+  position:fixed;bottom:22px;inset-inline-end:22px;
+  background:var(--surface-solid);border:1px solid var(--line);
+  box-shadow:var(--shadow);padding:12px 18px;border-radius:14px;
+  z-index:100;opacity:0;transform:translateY(10px);transition:.25s;
+  pointer-events:none;font-size:13px;font-weight:600;
+}
+.toast.show{opacity:1;transform:none}
+
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(5,10,22,.62);
+  backdrop-filter:blur(8px);display:none;place-items:center;
+  z-index:60;padding:16px;
+}
+.modal-backdrop.show{display:grid}
+.modal{
+  width:min(520px,100%);background:var(--surface-solid);
+  border:1px solid var(--line);border-radius:22px;padding:22px;
+  box-shadow:var(--shadow);max-height:90vh;overflow-y:auto;
+}
+.modal h3{margin:0 0 14px}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.price-card{display:flex;flex-direction:column;gap:12px}
+.price-card.featured{border-color:var(--blue);box-shadow:var(--glow),var(--shadow)}
+.price-num{font-size:30px;font-weight:800}
+
+@media(max-width:1100px){
+  .grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:780px){
+  .app{display:block}
+  .sidebar{display:none}
+  .main{padding:16px 14px 96px}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .bottom-nav{
+    position:fixed;display:flex;z-index:40;bottom:0;inset-inline:0;
+    justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));
+    background:var(--surface-solid);border-top:1px solid var(--line);
+  }
+  .bottom-nav button{
+    background:none;border:0;color:var(--muted);
+    display:grid;gap:3px;justify-items:center;font-size:10px;padding:4px 6px;
+  }
+  .bottom-nav button i{font-size:17px}
+  .bottom-nav button.active{color:var(--blue)}
+  .calendar{gap:4px}
+  .day{min-height:62px;padding:4px;font-size:11px}
+}
+@media(max-width:420px){
+  .grid-4{grid-template-columns:1fr 1fr}
+  .stat{gap:8px}
+  .stat-icon{width:38px;height:38px;font-size:15px}
+  .stat strong{font-size:18px}
+}
 </style>
 </head>
 <body>
 <div class="app">
-<aside class="sidebar">
-  <div class="brand"><div class="brand-mark">BW</div><div class="brand-name">Bite<span>Wise</span></div></div>
-  <div class="nav-label" data-i18n="workspace">مساحة العمل</div>
-  <nav class="nav" id="sideNav">
-    <button class="active" data-page="home"><i class="fa-solid fa-house"></i><span data-i18n="home">الرئيسية</span></button>
-    <button data-page="calendar"><i class="fa-regular fa-calendar-days"></i><span data-i18n="calendar">تقويم الوجبات</span></button>
-    <button data-page="pantry"><i class="fa-solid fa-kitchen-set"></i><span data-i18n="pantry">مطبخي</span></button>
-    <button data-page="recipes"><i class="fa-solid fa-book-open"></i><span data-i18n="recipes">الوصفات</span></button>
-    <button data-page="shopping"><i class="fa-solid fa-cart-shopping"></i><span data-i18n="shopping">المشتريات</span></button>
-    <button data-page="market"><i class="fa-solid fa-store"></i><span data-i18n="market">سوق الأسر المنتجة</span></button>
-    <button data-page="orders"><i class="fa-solid fa-box"></i><span data-i18n="orders">طلباتي</span></button>
-    <button data-page="magazine"><i class="fa-regular fa-newspaper"></i><span data-i18n="magazine">مجلة BiteWise</span></button>
-  </nav>
-  <div class="sidebar-bottom">
-    <div class="theme-box"><label data-i18n="appearance">المظهر</label><div class="theme-controls">
-      <button data-theme-choice="light">☀️</button><button data-theme-choice="dark">🌙</button><button data-theme-choice="auto" class="selected">◐</button>
-    </div></div>
-    <button class="lang-btn" id="languageToggle">English / العربية</button>
-  </div>
-</aside>
-<main class="main">
-  <header class="topbar"><div><div class="eyebrow" data-i18n="eyebrow">مساحة صغيرة لقرارات يومية أفضل</div><strong style="font-size:17px">BiteWise</strong></div><div class="top-actions">
-    <button class="icon-btn" id="themeQuick" aria-label="Change appearance"><i class="fa-solid fa-moon"></i></button>
-    <button class="lang-btn" id="languageToggleTop">EN</button>
-  </div></header>
-
-  <section class="page active" id="page-home">
-    <div class="welcome"><div class="welcome-tag"><i class="fa-solid fa-sparkles"></i><span data-i18n="welcomeTag">خطوات صغيرة، أثر أكبر</span></div><h1 data-i18n="welcomeTitle">مطبخ أكثر تنظيماً، وقرارات أذكى</h1><p data-i18n="welcomeText">خطط وجباتك، تابع مخزونك، واكتشف أفكاراً تساعدك على إدارة ميزانيتك وغذائك بسهولة.</p></div>
-    <div class="grid stats">
-      <div class="card stat"><div class="stat-icon"><i class="fa-solid fa-basket-shopping"></i></div><div><strong id="statPantry">0</strong><small data-i18n="pantryItems">مكونات في مطبخي</small></div></div>
-      <div class="card stat"><div class="stat-icon"><i class="fa-solid fa-calendar-check"></i></div><div><strong id="statMeals">0</strong><small data-i18n="plannedMeals">وجبات مخططة</small></div></div>
-      <div class="card stat"><div class="stat-icon"><i class="fa-solid fa-list-check"></i></div><div><strong id="statShopping">0</strong><small data-i18n="shoppingItems">احتياجات التسوق</small></div></div>
-      <div class="card stat"><div class="stat-icon"><i class="fa-solid fa-receipt"></i></div><div><strong id="statOrders">0</strong><small data-i18n="ordersCount">الطلبات</small></div></div>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">BW</div>
+      <div class="brand-name">Bite<span>Wise</span></div>
     </div>
-    <div class="section-head"><div><h2 data-i18n="shortcuts">اختصارات سريعة</h2><p data-i18n="shortcutsSub">انتقل مباشرة إلى ما تحتاجه</p></div></div>
-    <div class="grid quick-grid">
-      <div class="card quick-card" data-go="calendar"><i class="fa-regular fa-calendar-days"></i><div><strong data-i18n="planMeal">خطط وجبة</strong><small data-i18n="planMealSub">نظم أسبوعك وشهرك</small></div></div>
-      <div class="card quick-card" data-go="pantry"><i class="fa-solid fa-kitchen-set"></i><div><strong data-i18n="managePantry">أدر المخزون</strong><small data-i18n="managePantrySub">تابع الكميات والصلاحية</small></div></div>
-      <div class="card quick-card" data-go="recipes"><i class="fa-solid fa-utensils"></i><div><strong data-i18n="findRecipe">اكتشف وصفة</strong><small data-i18n="findRecipeSub">أفكار من مكوناتك</small></div></div>
-      <div class="card quick-card" data-go="shopping"><i class="fa-solid fa-cart-shopping"></i><div><strong data-i18n="shoppingList">قائمة التسوق</strong><small data-i18n="shoppingListSub">اجمع احتياجاتك</small></div></div>
-      <div class="card quick-card" data-go="market"><i class="fa-solid fa-store"></i><div><strong data-i18n="supportHome">ادعم الأسر المنتجة</strong><small data-i18n="supportHomeSub">اكتشف أطباقاً محلية</small></div></div>
-      <div class="card quick-card" data-go="magazine"><i class="fa-regular fa-newspaper"></i><div><strong data-i18n="readMagazine">اقرأ المجلة</strong><small data-i18n="readMagazineSub">محتوى موثوق ومتجدد</small></div></div>
+    <div class="nav-label" data-i18n="nav_workspace">مساحة العمل</div>
+    <nav class="nav" id="sideNav">
+      <button class="active" data-page="home"><i class="fa-solid fa-house"></i><span data-i18n="nav_home">الرئيسية</span></button>
+      <button data-page="calendar"><i class="fa-regular fa-calendar-days"></i><span data-i18n="nav_calendar">التقويم الغذائي</span></button>
+      <button data-page="budget"><i class="fa-solid fa-wallet"></i><span data-i18n="nav_budget">الميزانية الغذائية</span></button>
+      <button data-page="pantry"><i class="fa-solid fa-kitchen-set"></i><span data-i18n="nav_pantry">المخزون والمطبخ</span></button>
+      <button data-page="recipes"><i class="fa-solid fa-utensils"></i><span data-i18n="nav_recipes">الوصفات</span></button>
+      <button data-page="shopping"><i class="fa-solid fa-cart-shopping"></i><span data-i18n="nav_shopping">قائمة التسوق</span></button>
+      <button data-page="magazine"><i class="fa-regular fa-newspaper"></i><span data-i18n="nav_magazine">مجلة BiteWise</span></button>
+      <button data-page="market"><i class="fa-solid fa-store"></i><span data-i18n="nav_market">سوق الأسر المنتجة</span></button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="theme-box">
+        <label data-i18n="appearance">المظهر</label>
+        <div class="theme-controls">
+          <button data-theme-choice="light" title="النهار">☀️</button>
+          <button data-theme-choice="dark" title="الليل">🌙</button>
+          <button data-theme-choice="auto" class="selected" title="تلقائي">🔄</button>
+        </div>
+      </div>
+      <button class="lang-btn" id="langToggleSide">English</button>
     </div>
-    <div class="section-head"><div><h2 data-i18n="dailyTip">ومضة اليوم</h2><p data-i18n="dailyTipSub">تذكير بسيط لعادات أفضل</p></div></div>
-    <div class="card" id="dailyTipCard"><strong data-i18n="tipTitle">التنوع يصنع الفرق</strong><p style="color:var(--muted);line-height:1.8;margin-bottom:0" data-i18n="tipText">اجعل طبقك متنوعاً، وأضف الخضروات والفواكه والحبوب الكاملة ضمن نمط غذائي متوازن.</p></div>
-  </section>
+  </aside>
 
-  <section class="page" id="page-calendar">
-    <div class="section-head"><div><h2 data-i18n="mealCalendar">تقويم الوجبات</h2><p data-i18n="calendarSub">خطط وجباتك ونظم أيامك</p></div><button class="btn" id="addMealBtn"><i class="fa-solid fa-plus"></i> <span data-i18n="addMeal">إضافة وجبة</span></button></div>
-    <div class="card"><div class="calendar-head"><button class="icon-btn" id="prevMonth"><i class="fa-solid fa-chevron-right"></i></button><strong id="monthLabel"></strong><button class="icon-btn" id="nextMonth"><i class="fa-solid fa-chevron-left"></i></button></div><div class="calendar" id="calendarGrid"></div></div>
-    <div class="section-head"><div><h2 data-i18n="planned">الوجبات المخططة</h2><p data-i18n="plannedSub">تظهر هنا الوجبات التي أضفتها</p></div></div><div id="mealList" class="list"></div>
-  </section>
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow" data-i18n="eyebrow">منصة سعودية للتخطيط الغذائي وإدارة المطبخ</div>
+        <strong style="font-size:18px">BiteWise</strong>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="themeQuick" aria-label="Theme"><i class="fa-solid fa-circle-half-stroke"></i></button>
+        <button class="lang-btn" id="langToggleTop" style="flex:0 0 auto">EN</button>
+      </div>
+    </header>
 
-  <section class="page" id="page-pantry">
-    <div class="section-head"><div><h2 data-i18n="myPantry">مطبخي</h2><p data-i18n="pantrySub">تابع المكونات والكميات وتواريخ الصلاحية</p></div></div>
-    <div class="card"><form id="pantryForm" class="form-row"><input class="field" id="pantryName" required placeholder="اسم المكون"><input class="field" id="pantryQty" placeholder="الكمية"><input class="field" id="pantryExpiry" type="date" aria-label="Expiry date"><button class="btn" data-i18n="add">إضافة</button></form><div id="pantryList" class="list"></div></div>
-  </section>
+    <!-- HOME -->
+    <section class="page active" id="page-home">
+      <div class="hero">
+        <div class="hero-tag"><i class="fa-solid fa-sparkles"></i><span data-i18n="hero_tag">تنظيم يومي أذكى للأسرة والطالب والموظف</span></div>
+        <h1 data-i18n="hero_title">مطبخ منظم وميزانية أوضح كل يوم</h1>
+        <p data-i18n="hero_desc">خطط وجباتك، راقب مخزونك وتواريخ الصلاحية، تحكم بميزانية الطعام، واستفد من الوصفات المتوافقة مع ما تملكه فعلياً في مطبخك.</p>
+      </div>
 
-  <section class="page" id="page-recipes">
-    <div class="section-head"><div><h2 data-i18n="recipesTitle">أفكار ووصفات</h2><p data-i18n="recipesSub">إلهام بسيط لوجبات يومية</p></div></div>
-    <div class="grid article-grid" id="recipeGrid"></div>
-  </section>
+      <div class="grid grid-4" style="margin-top:16px">
+        <div class="card stat"><div class="stat-icon"><i class="fa-solid fa-wallet"></i></div><div><strong id="homeBudgetLeft">0</strong><small data-i18n="stat_budget_left">المتبقي الشهري (ر.س)</small></div></div>
+        <div class="card stat green"><div class="stat-icon"><i class="fa-solid fa-kitchen-set"></i></div><div><strong id="homePantryCount">0</strong><small data-i18n="stat_pantry">أصناف في المخزون</small></div></div>
+        <div class="card stat honey"><div class="stat-icon"><i class="fa-solid fa-hourglass-half"></i></div><div><strong id="homeExpiringCount">0</strong><small data-i18n="stat_expiring">قريبة الانتهاء / منتهية</small></div></div>
+        <div class="card stat purple"><div class="stat-icon"><i class="fa-solid fa-calendar-check"></i></div><div><strong id="homeMealsCount">0</strong><small data-i18n="stat_meals">وجبات مخططة</small></div></div>
+      </div>
 
-  <section class="page" id="page-shopping">
-    <div class="section-head"><div><h2 data-i18n="shoppingTitle">قائمة المشتريات</h2><p data-i18n="shoppingSub">أضف احتياجاتك وضع علامة عند الشراء</p></div><button class="btn secondary" id="shareShopping"><i class="fa-brands fa-whatsapp"></i> <span data-i18n="share">مشاركة</span></button></div>
-    <div class="card"><form id="shoppingForm" class="form-row"><input class="field" id="shoppingName" required placeholder="ما الذي تحتاجه؟"><button class="btn" data-i18n="addItem">إضافة عنصر</button></form><div id="shoppingList" class="list"></div></div>
-  </section>
+      <div class="section-head"><div><h2 data-i18n="shortcuts">اختصارات سريعة</h2><p data-i18n="shortcuts_sub">انتقل مباشرة للأداة التي تحتاجها</p></div></div>
+      <div class="grid grid-3">
+        <button class="card stat" style="text-align:start;cursor:pointer" data-go="calendar"><div class="stat-icon"><i class="fa-regular fa-calendar-days"></i></div><div><strong style="font-size:15px" data-i18n="nav_calendar">التقويم الغذائي</strong><small data-i18n="sc_cal">تخطيط شهري وأسبوعي</small></div></button>
+        <button class="card stat" style="text-align:start;cursor:pointer" data-go="pantry"><div class="stat-icon green"><i class="fa-solid fa-box-open"></i></div><div><strong style="font-size:15px" data-i18n="nav_pantry">المخزون والمطبخ</strong><small data-i18n="sc_pantry">متابعة الكميات والصلاحية</small></div></button>
+        <button class="card stat" style="text-align:start;cursor:pointer" data-go="recipes"><div class="stat-icon purple"><i class="fa-solid fa-utensils"></i></div><div><strong style="font-size:15px" data-i18n="nav_recipes">الوصفات</strong><small data-i18n="sc_recipes">اقتراحات حسب مخزونك</small></div></button>
+      </div>
 
-  <section class="page" id="page-market">
-    <div class="welcome"><div class="welcome-tag"><i class="fa-solid fa-heart"></i><span data-i18n="localTag">من مطابخ محلية</span></div><h1 data-i18n="marketTitle">سوق الأسر المنتجة</h1><p data-i18n="marketText">اكتشف أطباقاً منزلية من مشاريع وأسر محلية، وادعم الأعمال الصغيرة.</p></div>
-    <div class="section-head"><div><h2 data-i18n="featuredDishes">أطباق معروضة</h2><p data-i18n="demoNote">عناصر تجريبية للعرض — ليست عروض بيع فعلية</p></div></div><div class="grid article-grid" id="marketGrid"></div>
-  </section>
+      <div class="grid grid-2" style="margin-top:16px">
+        <div class="card">
+          <h3 style="margin:0 0 10px" data-i18n="expiring_soon_title">منتجات تحتاج استهلاكاً قريباً</h3>
+          <div id="homeExpiringList" class="list"></div>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 10px" data-i18n="latest_mag_title">من مجلة BiteWise</h3>
+          <div id="homeMagPreview"></div>
+        </div>
+      </div>
+    </section>
 
-  <section class="page" id="page-orders">
-    <div class="section-head"><div><h2 data-i18n="myOrders">طلباتي</h2><p data-i18n="ordersSub">متابعة طلباتك التجريبية</p></div></div><div id="ordersList" class="list"></div>
-  </section>
+    <!-- CALENDAR -->
+    <section class="page" id="page-calendar">
+      <div class="section-head">
+        <div><h2 data-i18n="nav_calendar">التقويم الغذائي</h2><p data-i18n="cal_sub">أضف، عدّل، واحذف الوجبات مع عرض شهري وأسبوعي</p></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn secondary small" id="calViewMonthly" data-i18n="monthly">شهري</button>
+          <button class="btn secondary small" id="calViewWeekly" data-i18n="weekly">أسبوعي</button>
+          <button class="btn" id="addMealBtn"><i class="fa-solid fa-plus"></i> <span data-i18n="add_meal">إضافة وجبة</span></button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="calendar-head">
+          <button class="icon-btn" id="prevPeriod"><i class="fa-solid fa-chevron-right"></i></button>
+          <strong id="calLabel"></strong>
+          <button class="icon-btn" id="nextPeriod"><i class="fa-solid fa-chevron-left"></i></button>
+        </div>
+        <div class="calendar" id="calendarGrid"></div>
+      </div>
+      <div class="section-head"><div><h2 data-i18n="day_meals">وجبات اليوم المحدد</h2><p id="selectedDateLabel"></p></div></div>
+      <div id="mealList" class="list"></div>
+    </section>
 
-  <section class="page" id="page-magazine">
-    <div class="magazine-intro"><div class="welcome-tag"><i class="fa-solid fa-wand-magic-sparkles"></i><span data-i18n="dailyEdition">إصدار يومي</span></div><h1 style="margin:0 0 8px;font-size:27px" data-i18n="magTitle">مجلة BiteWise</h1><p style="margin:0;color:var(--muted);line-height:1.8" data-i18n="magDesc">معرفة موثوقة تساعدك على الاهتمام بصحتك وحياتك كل يوم.</p><div class="magazine-controls" style="margin-top:15px"><span class="tag" id="magDate"></span><span class="tag" id="lastUpdated"></span><button class="btn small" id="refreshArticles"><i class="fa-solid fa-rotate"></i> <span data-i18n="refresh">تحديث المقالات</span></button></div></div>
-    <div class="category-chips" id="categoryChips"></div>
-    <div class="section-head"><div><h2 data-i18n="todaysArticles">مختارات اليوم</h2><p data-i18n="sourceNote">روابط لمراجع صحية موثوقة. قد يتطلب تحديث الأخبار اتصالاً بالإنترنت.</p></div></div>
-    <div class="grid article-grid" id="articleGrid"></div>
-    <div class="ticker"><div class="ticker-track" id="tickerTrack"></div></div>
-    <div class="section-head"><div><h2 data-i18n="sources">المصادر المعتمدة</h2><p data-i18n="sourcesSub">مصادر مؤسسية وطبية للمراجعة والقراءة</p></div></div>
-    <div class="grid quick-grid" id="sourceCards"></div>
-  </section>
-</main>
+    <!-- BUDGET -->
+    <section class="page" id="page-budget">
+      <div class="section-head">
+        <div><h2 data-i18n="nav_budget">الميزانية الغذائية</h2><p data-i18n="budget_sub">حسابات حقيقية للمصروفات والمتبقي ومقارنتها بميزانيتك</p></div>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 12px" data-i18n="set_budgets">تحديد الميزانيات (ر.س)</h3>
+        <form id="budgetForm" class="form-row">
+          <input class="field" id="bDaily" type="number" min="0" step="1" placeholder="اليومية">
+          <input class="field" id="bWeekly" type="number" min="0" step="1" placeholder="الأسبوعية">
+          <input class="field" id="bMonthly" type="number" min="0" step="1" placeholder="الشهرية">
+          <button class="btn" type="submit" data-i18n="save">حفظ</button>
+        </form>
+      </div>
+      <div class="grid grid-3" style="margin-top:14px">
+        <div class="card"><small data-i18n="monthly_budget">الميزانية الشهرية</small><h2 id="bMonthlyVal" style="margin:6px 0">0</h2><small id="bMonthlyHint"></small></div>
+        <div class="card"><small data-i18n="spent_total">إجمالي المصروفات</small><h2 id="bSpentVal" style="margin:6px 0;color:var(--coral)">0</h2><small id="bSpentHint"></small></div>
+        <div class="card"><small data-i18n="remaining">المتبقي</small><h2 id="bRemainVal" style="margin:6px 0;color:var(--green)">0</h2><div class="progress-track"><div class="progress-fill" id="bProgress" style="width:0%"></div></div></div>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <h3 style="margin:0 0 12px" data-i18n="add_expense">تسجيل مصروف طعام</h3>
+        <form id="expenseForm" class="form-row">
+          <input class="field" id="expTitle" required placeholder="الوصف (مثال: مقاضي الأسبوع)">
+          <input class="field" id="expAmount" type="number" min="0.5" step="0.5" required placeholder="المبلغ">
+          <input class="field" id="expDate" type="date" required>
+          <button class="btn" type="submit" data-i18n="add">إضافة</button>
+        </form>
+        <div id="expenseList" class="list"></div>
+      </div>
+      <div class="section-head"><div><h2 data-i18n="econ_meals">وجبات اقتصادية مقترحة</h2></div></div>
+      <div class="grid grid-3" id="econMealsGrid"></div>
+    </section>
+
+    <!-- PANTRY -->
+    <section class="page" id="page-pantry">
+      <div class="section-head"><div><h2 data-i18n="nav_pantry">المخزون والمطبخ</h2><p data-i18n="pantry_sub">إدارة المنتجات وتنبيهات الصلاحية والبحث والتصفية</p></div></div>
+      <div class="card">
+        <form id="pantryForm" class="form-row">
+          <input class="field" id="pName" required placeholder="اسم المنتج">
+          <input class="field" id="pQty" type="number" min="0.1" step="0.1" required placeholder="الكمية">
+          <select class="field" id="pUnit">
+            <option value="قطعة">قطعة</option>
+            <option value="كجم">كجم</option>
+            <option value="جم">جم</option>
+            <option value="لتر">لتر</option>
+            <option value="علبة">علبة</option>
+            <option value="كوب">كوب</option>
+          </select>
+          <input class="field" id="pExpiry" type="date" required>
+          <button class="btn" type="submit" data-i18n="add">إضافة</button>
+        </form>
+        <div class="form-row" style="margin-top:12px">
+          <input class="field" id="pSearch" placeholder="ابحث في المخزون...">
+          <select class="field" id="pFilter" style="max-width:200px">
+            <option value="all">الكل</option>
+            <option value="ok">صالح</option>
+            <option value="soon">قريب الانتهاء (≤ 3 أيام)</option>
+            <option value="expired">منتهي</option>
+          </select>
+        </div>
+        <div id="pantryList" class="list"></div>
+      </div>
+    </section>
+
+    <!-- RECIPES -->
+    <section class="page" id="page-recipes">
+      <div class="section-head"><div><h2 data-i18n="nav_recipes">مكتبة الوصفات</h2><p data-i18n="recipes_sub">لا تُعرض الوصفة كمناسبة إلا إذا كانت مكوناتها الأساسية متوفرة في مخزونك</p></div></div>
+      <div class="card">
+        <div class="form-row">
+          <input class="field" id="rSearch" placeholder="ابحث باسم الوصفة أو المكون...">
+          <select class="field" id="rCategory" style="max-width:190px">
+            <option value="all">كل التصنيفات</option>
+            <option value="breakfast">فطور</option>
+            <option value="lunch">غداء</option>
+            <option value="dinner">عشاء</option>
+            <option value="soup">شوربات وسلطات</option>
+          </select>
+          <label style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;cursor:pointer">
+            <input type="checkbox" id="rOnlyMatch"> <span data-i18n="only_matching">المناسبة لمخزوني فقط</span>
+          </label>
+        </div>
+      </div>
+      <div class="grid grid-3" id="recipesGrid" style="margin-top:14px"></div>
+    </section>
+
+    <!-- SHOPPING -->
+    <section class="page" id="page-shopping">
+      <div class="section-head">
+        <div><h2 data-i18n="nav_shopping">قائمة التسوق الذكية</h2><p data-i18n="shopping_sub">تحذير تلقائي إذا كان المنتج متوفراً بكمية كافية في مخزونك</p></div>
+        <button class="btn secondary" id="shareWaBtn"><i class="fa-brands fa-whatsapp"></i> <span data-i18n="share_wa">مشاركة واتساب</span></button>
+      </div>
+      <div class="card">
+        <form id="shoppingForm" class="form-row">
+          <input class="field" id="sName" required placeholder="اسم المنتج">
+          <input class="field" id="sQty" type="number" min="1" step="1" value="1" placeholder="الكمية" style="max-width:110px">
+          <input class="field" id="sPrice" type="number" min="0" step="0.5" placeholder="السعر التقديري" style="max-width:140px">
+          <button class="btn" type="submit" data-i18n="add">إضافة</button>
+        </form>
+        <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <strong id="shoppingTotal">التكلفة التقديرية: 0 ر.س</strong>
+          <button class="btn secondary small" id="clearDoneBtn" data-i18n="clear_done">حذف المشتراة</button>
+        </div>
+        <div id="shoppingList" class="list"></div>
+      </div>
+    </section>
+
+    <!-- MAGAZINE -->
+    <section class="page" id="page-magazine">
+      <div class="section-head">
+        <div><h2 data-i18n="nav_magazine">مجلة BiteWise</h2><p data-i18n="mag_sub">المحتوى تثقيفي عام ولا يغني عن استشارة المختص الطبي أو الغذائي</p></div>
+      </div>
+      <div class="mag-hero" id="magHero">
+        <div>
+          <span class="hero-tag" id="magHeroCat"></span>
+          <h2 id="magHeroTitle" style="font-size:clamp(20px,2.8vw,28px);margin:8px 0 10px"></h2>
+          <p id="magHeroDesc" style="margin:0;color:rgba(255,255,255,.9);line-height:1.8;max-width:720px;font-size:14px"></p>
+        </div>
+        <div class="mag-controls">
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <a class="btn secondary small" id="magHeroLink" target="_blank" rel="noopener noreferrer" style="color:#10213d;background:#fff" data-i18n="read_article">قراءة المصدر ↗</a>
+            <button class="btn secondary small" id="magPrev" style="background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.3)">‹</button>
+            <button class="btn secondary small" id="magTogglePlay" style="background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.3)">⏸</button>
+            <button class="btn secondary small" id="magNext" style="background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.3)">›</button>
+          </div>
+          <div class="mag-dots" id="magDots"></div>
+        </div>
+      </div>
+      <div class="chips" id="magCats"></div>
+      <div class="grid grid-3" id="magGrid"></div>
+    </section>
+
+    <!-- MARKET -->
+    <section class="page" id="page-market">
+      <div class="hero">
+        <div class="hero-tag"><i class="fa-solid fa-store"></i><span>BiteWise Market</span></div>
+        <h1 data-i18n="market_title">سوق الأسر المنتجة</h1>
+        <p data-i18n="market_desc">واجهة متكاملة للعميل ولوحة البائع وخطط الاشتراك. ملاحظة شفافة: بوابات الدفع والتوصيل الحية تتطلب ربط خدمة خلفية خارجية (API).</p>
+      </div>
+      <div class="tabs" style="margin-top:16px">
+        <button class="chip active" data-mtab="browse" data-i18n="tab_browse">تصفح السوق</button>
+        <button class="chip" data-mtab="vendor" data-i18n="tab_vendor">لوحة الأسرة المنتجة</button>
+        <button class="chip" data-mtab="plans" data-i18n="tab_plans">الاشتراكات</button>
+        <button class="chip" data-mtab="orders" data-i18n="tab_orders">الطلبات</button>
+      </div>
+      <div id="marketContent"></div>
+    </section>
+  </main>
 </div>
-<nav class="bottom-nav" id="bottomNav">
-<button class="active" data-page="home"><i class="fa-solid fa-house"></i><span data-i18n="home">الرئيسية</span></button>
-<button data-page="calendar"><i class="fa-regular fa-calendar-days"></i><span data-i18n="calendarShort">التقويم</span></button>
-<button data-page="pantry"><i class="fa-solid fa-kitchen-set"></i><span data-i18n="pantry">مطبخي</span></button>
-<button data-page="market"><i class="fa-solid fa-store"></i><span data-i18n="marketShort">السوق</span></button>
-<button data-page="magazine"><i class="fa-regular fa-newspaper"></i><span data-i18n="magazineShort">المجلة</span></button>
-</nav>
-<div class="toast" id="toast"></div>
-<div class="modal-backdrop" id="modalBackdrop"><div class="modal"><h3 id="modalTitle"></h3><div id="modalBody"></div><div class="modal-actions"><button class="btn secondary" id="modalCancel" data-i18n="cancel">إلغاء</button><button class="btn" id="modalSave" data-i18n="save">حفظ</button></div></div></div>
-<script>
-const I18N={
-ar:{workspace:"مساحة العمل",home:"الرئيسية",calendar:"تقويم الوجبات",calendarShort:"التقويم",pantry:"مطبخي",recipes:"الوصفات",shopping:"المشتريات",market:"سوق الأسر المنتجة",marketShort:"السوق",orders:"طلباتي",magazine:"مجلة BiteWise",magazineShort:"المجلة",appearance:"المظهر",eyebrow:"مساحة صغيرة لقرارات يومية أفضل",welcomeTag:"خطوات صغيرة، أثر أكبر",welcomeTitle:"مطبخ أكثر تنظيماً، وقرارات أذكى",welcomeText:"خطط وجباتك، تابع مخزونك، واكتشف أفكاراً تساعدك على إدارة ميزانيتك وغذائك بسهولة.",pantryItems:"مكونات في مطبخي",plannedMeals:"وجبات مخططة",shoppingItems:"احتياجات التسوق",ordersCount:"الطلبات",shortcuts:"اختصارات سريعة",shortcutsSub:"انتقل مباشرة إلى ما تحتاجه",planMeal:"خطط وجبة",planMealSub:"نظم أسبوعك وشهرك",managePantry:"أدر المخزون",managePantrySub:"تابع الكميات والصلاحية",findRecipe:"اكتشف وصفة",findRecipeSub:"أفكار من مكوناتك",shoppingList:"قائمة التسوق",shoppingListSub:"اجمع احتياجاتك",supportHome:"ادعم الأسر المنتجة",supportHomeSub:"اكتشف أطباقاً محلية",readMagazine:"اقرأ المجلة",readMagazineSub:"محتوى موثوق ومتجدد",dailyTip:"ومضة اليوم",dailyTipSub:"تذكير بسيط لعادات أفضل",tipTitle:"التنوع يصنع الفرق",tipText:"اجعل طبقك متنوعاً، وأضف الخضروات والفواكه والحبوب الكاملة ضمن نمط غذائي متوازن.",mealCalendar:"تقويم الوجبات",calendarSub:"خطط وجباتك ونظم أيامك",addMeal:"إضافة وجبة",planned:"الوجبات المخططة",plannedSub:"تظهر هنا الوجبات التي أضفتها",myPantry:"مطبخي",pantrySub:"تابع المكونات والكميات وتواريخ الصلاحية",add:"إضافة",recipesTitle:"أفكار ووصفات",recipesSub:"إلهام بسيط لوجبات يومية",shoppingTitle:"قائمة المشتريات",shoppingSub:"أضف احتياجاتك وضع علامة عند الشراء",share:"مشاركة",addItem:"إضافة عنصر",localTag:"من مطابخ محلية",marketTitle:"سوق الأسر المنتجة",marketText:"اكتشف أطباقاً منزلية من مشاريع وأسر محلية، وادعم الأعمال الصغيرة.",featuredDishes:"أطباق معروضة",demoNote:"عناصر تجريبية للعرض — ليست عروض بيع فعلية",myOrders:"طلباتي",ordersSub:"متابعة طلباتك التجريبية",dailyEdition:"إصدار يومي",magTitle:"مجلة BiteWise",magDesc:"معرفة موثوقة تساعدك على الاهتمام بصحتك وحياتك كل يوم.",refresh:"تحديث المقالات",todaysArticles:"مختارات اليوم",sourceNote:"روابط لمراجع صحية موثوقة. قد يتطلب تحديث الأخبار اتصالاً بالإنترنت.",sources:"المصادر المعتمدة",sourcesSub:"مصادر مؤسسية وطبية للمراجعة والقراءة",cancel:"إلغاء",save:"حفظ",empty:"لا توجد عناصر بعد.",delete:"حذف",done:"تم",mealName:"اسم الوجبة",mealDate:"تاريخ الوجبة",ingredient:"اسم المكون",quantity:"الكمية",expiry:"تاريخ الصلاحية",addSuccess:"تمت الإضافة",deleteSuccess:"تم الحذف",ordered:"طلب تجريبي",orderNow:"اطلب تجريبياً",price:"السعر التجريبي",source:"المصدر",readMore:"اقرأ المصدر",updated:"آخر تحديث",today:"اليوم",days:"أيام",breakfast:"فطور",lunch:"غداء",dinner:"عشاء",jan:"يناير",feb:"فبراير",mar:"مارس",apr:"أبريل",may:"مايو",jun:"يونيو",jul:"يوليو",aug:"أغسطس",sep:"سبتمبر",oct:"أكتوبر",nov:"نوفمبر",dec:"ديسمبر",sun:"أحد",mon:"إثنين",tue:"ثلاثاء",wed:"أربعاء",thu:"خميس",fri:"جمعة",sat:"سبت",noArticles:"تعذر جلب مقالات جديدة حالياً. اعرض الروابط المرجعية أدناه أو أعد المحاولة لاحقاً.",loading:"جارٍ تحديث المحتوى…",checked:"تم التحديث",deleteConfirm:"هل تريد حذف هذا العنصر؟",orderedToast:"أضيف الطلب إلى قائمتك التجريبية.",dailyRefresh:"تتجدد المختارات بحسب التاريخ والمصادر المتاحة."},
-en:{workspace:"WORKSPACE",home:"Home",calendar:"Meal calendar",calendarShort:"Calendar",pantry:"My pantry",recipes:"Recipes",shopping:"Shopping",market:"Home businesses",marketShort:"Market",orders:"My orders",magazine:"BiteWise Magazine",magazineShort:"Magazine",appearance:"Appearance",eyebrow:"A little space for better daily choices",welcomeTag:"Small steps, bigger impact",welcomeTitle:"A more organised kitchen, smarter choices",welcomeText:"Plan meals, track your pantry and discover ideas to manage your food and budget with ease.",pantryItems:"Items in my pantry",plannedMeals:"Planned meals",shoppingItems:"Shopping needs",ordersCount:"Orders",shortcuts:"Quick actions",shortcutsSub:"Go straight to what you need",planMeal:"Plan a meal",planMealSub:"Organise your week and month",managePantry:"Manage pantry",managePantrySub:"Track quantities and expiry",findRecipe:"Find a recipe",findRecipeSub:"Ideas from your ingredients",shoppingList:"Shopping list",shoppingListSub:"Collect what you need",supportHome:"Support home businesses",supportHomeSub:"Discover local dishes",readMagazine:"Read the magazine",readMagazineSub:"Trusted, refreshed content",dailyTip:"Today's thought",dailyTipSub:"A simple reminder for better habits",tipTitle:"Variety makes a difference",tipText:"Build a varied plate and include vegetables, fruits and whole grains as part of a balanced eating pattern.",mealCalendar:"Meal calendar",calendarSub:"Plan meals and organise your days",addMeal:"Add meal",planned:"Planned meals",plannedSub:"Meals you add will appear here",myPantry:"My pantry",pantrySub:"Track ingredients, quantities and expiry dates",add:"Add",recipesTitle:"Ideas & recipes",recipesSub:"Simple inspiration for everyday meals",shoppingTitle:"Shopping list",shoppingSub:"Add what you need and tick items when purchased",share:"Share",addItem:"Add item",localTag:"From local kitchens",marketTitle:"Home businesses market",marketText:"Discover homemade dishes from local families and small businesses.",featuredDishes:"Featured dishes",demoNote:"Demo listings only — these are not live sales offers",myOrders:"My orders",ordersSub:"Track your demo orders",dailyEdition:"Daily edition",magTitle:"BiteWise Magazine",magDesc:"Trusted knowledge to help you care for your health and everyday life.",refresh:"Refresh articles",todaysArticles:"Today's picks",sourceNote:"Links to trusted health references. Fresh feeds may require an internet connection.",sources:"Trusted sources",sourcesSub:"Institutional and medical resources for further reading",cancel:"Cancel",save:"Save",empty:"Nothing here yet.",delete:"Delete",done:"Done",mealName:"Meal name",mealDate:"Meal date",ingredient:"Ingredient name",quantity:"Quantity",expiry:"Expiry date",addSuccess:"Added successfully",deleteSuccess:"Deleted",ordered:"Demo order",orderNow:"Place demo order",price:"Demo price",source:"Source",readMore:"Read source",updated:"Last updated",today:"Today",days:"days",breakfast:"Breakfast",lunch:"Lunch",dinner:"Dinner",jan:"January",feb:"February",mar:"March",apr:"April",may:"May",jun:"June",jul:"July",aug:"August",sep:"September",oct:"October",nov:"November",dec:"December",sun:"Sun",mon:"Mon",tue:"Tue",wed:"Wed",thu:"Thu",fri:"Fri",sat:"Sat",noArticles:"New articles could not be fetched right now. Use the trusted reference links below or try again later.",loading:"Refreshing content…",checked:"Updated",deleteConfirm:"Delete this item?",orderedToast:"Added to your demo orders.",dailyRefresh:"Daily picks rotate by date and available sources."}
-};
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const storeKey="bitewise_fresh_v1", themeKey="bitewise_theme", langKey="bitewise_language";
-let lang=localStorage.getItem(langKey)||"ar", theme=localStorage.getItem(themeKey)||"auto";
-let data={pantry:[],meals:[],shopping:[],orders:[]};
-try{const old=JSON.parse(localStorage.getItem(storeKey)||"{}");data={...data,...old};}catch(e){}
-const t=k=>I18N[lang][k]||I18N.ar[k]||k;
-function persist(){localStorage.setItem(storeKey,JSON.stringify(data));renderStats()}
-function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";$$("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(I18N[lang][k])el.textContent=t(k)});$("#languageToggle").textContent=lang==="ar"?"English":"العربية";$("#languageToggleTop").textContent=lang==="ar"?"EN":"AR";renderAll()}
-function setLang(){lang=lang==="ar"?"en":"ar";localStorage.setItem(langKey,lang);applyLang()}
-function resolveTheme(){if(theme==="auto"){const h=new Date().getHours();return h>=6&&h<18?"light":"dark"}return theme}
-function applyTheme(){const actual=resolveTheme();document.documentElement.dataset.theme=actual;$$("[data-theme-choice]").forEach(b=>b.classList.toggle("selected",b.dataset.themeChoice===theme));$("#themeQuick").innerHTML=actual==="dark"?'<i class="fa-solid fa-sun"></i>':'<i class="fa-solid fa-moon"></i>';const meta=document.querySelector('meta[name="theme-color"]');meta.content=actual==="dark"?"#080D1A":"#f4f7fc"}
-function setTheme(v){theme=v;localStorage.setItem(themeKey,v);applyTheme()}
-$$("[data-theme-choice]").forEach(b=>b.addEventListener("click",()=>setTheme(b.dataset.themeChoice)));
-$("#themeQuick").onclick=()=>setTheme(resolveTheme()==="dark"?"light":"dark");
-$("#languageToggle").onclick=setLang;$("#languageToggleTop").onclick=setLang;
-setInterval(()=>{if(theme==="auto")applyTheme()},60000);
-function showToast(msg){const el=$("#toast");el.textContent=msg;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2300)}
-function go(page){$$(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+page));$$("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));window.scrollTo({top:0,behavior:"smooth"});if(page==="calendar")renderCalendar();if(page==="magazine")renderMagazine()}
-$$("[data-page]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));$$("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
-function renderStats(){$("#statPantry").textContent=data.pantry.length;$("#statMeals").textContent=data.meals.length;$("#statShopping").textContent=data.shopping.filter(x=>!x.done).length;$("#statOrders").textContent=data.orders.length}
-function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function itemRow(title,sub,onDelete,extra=""){return `<div class="list-item"><div><strong>${safe(title)}</strong>${sub?`<small>${safe(sub)}</small>`:""}</div><div style="display:flex;gap:7px;align-items:center">${extra}<button class="icon-btn" style="width:34px;height:34px" data-delete="${onDelete}" aria-label="${t("delete")}"><i class="fa-solid fa-trash"></i></button></div></div>`}
-function renderPantry(){$("#pantryList").innerHTML=data.pantry.length?data.pantry.map((x,i)=>itemRow(x.name,[x.qty,x.expiry].filter(Boolean).join(" • "),"pantry:"+i)).join(""):`<div class="empty">${t("empty")}</div>`}
-$("#pantryForm").onsubmit=e=>{e.preventDefault();data.pantry.push({name:$("#pantryName").value.trim(),qty:$("#pantryQty").value.trim(),expiry:$("#pantryExpiry").value});e.target.reset();persist();renderPantry();showToast(t("addSuccess"))};
-function renderShopping(){$("#shoppingList").innerHTML=data.shopping.length?data.shopping.map((x,i)=>itemRow((x.done?"✓ ":"")+x.name,x.done?t("done"):"","shopping:"+i,`<input type="checkbox" data-check="${i}" ${x.done?"checked":""}>`)).join(""):`<div class="empty">${t("empty")}</div>`}
-$("#shoppingForm").onsubmit=e=>{e.preventDefault();data.shopping.push({name:$("#shoppingName").value.trim(),done:false});e.target.reset();persist();renderShopping();showToast(t("addSuccess"))};
-document.addEventListener("click",e=>{const d=e.target.closest("[data-delete]");if(d){const [type,n]=d.dataset.delete.split(":");if(confirm(t("deleteConfirm"))){data[type].splice(+n,1);persist();renderAll();showToast(t("deleteSuccess"))}}});
-document.addEventListener("change",e=>{if(e.target.matches("[data-check]")){data.shopping[+e.target.dataset.check].done=e.target.checked;persist();renderShopping()}});
-$("#shareShopping").onclick=()=>{const txt=data.shopping.filter(x=>!x.done).map(x=>"• "+x.name).join("\n");if(navigator.share)navigator.share({title:"BiteWise",text:txt||t("empty")}).catch(()=>{});else window.open("https://wa.me/?text="+encodeURIComponent(txt||t("empty")),"_blank")};
-let monthCursor=new Date(),selectedDate=new Date().toISOString().slice(0,10);
-const months=["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"],week=["sun","mon","tue","wed","thu","fri","sat"];
-function renderCalendar(){const y=monthCursor.getFullYear(),m=monthCursor.getMonth(),first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();$("#monthLabel").textContent=(lang==="ar"?t(months[m]):t(months[m]))+" "+y;let out=week.map(k=>`<div class="day-name">${t(k)}</div>`).join("");for(let i=0;i<first;i++)out+='<div></div>';for(let d=1;d<=days;d++){const date=`${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`,meals=data.meals.filter(x=>x.date===date);out+=`<button class="day ${date===new Date().toISOString().slice(0,10)?"today":""} ${date===selectedDate?"selected":""}" data-date="${date}">${d}${meals.map(x=>`<span class="meal-dot">${safe(x.name)}</span>`).join("")}</button>`}$("#calendarGrid").innerHTML=out;renderMeals()}
-function renderMeals(){const arr=data.meals.filter(x=>x.date===selectedDate);$("#mealList").innerHTML=arr.length?arr.map((x)=>itemRow(x.name,x.date,"meals:"+data.meals.indexOf(x))).join(""):`<div class="empty">${t("empty")}</div>`}
-$("#calendarGrid").onclick=e=>{const b=e.target.closest("[data-date]");if(b){selectedDate=b.dataset.date;renderCalendar()}};
-$("#prevMonth").onclick=()=>{monthCursor.setMonth(monthCursor.getMonth()-1);renderCalendar()};$("#nextMonth").onclick=()=>{monthCursor.setMonth(monthCursor.getMonth()+1);renderCalendar()};
-$("#addMealBtn").onclick=()=>openModal(t("addMeal"),`<input class="field" id="modalMealName" placeholder="${t("mealName")}" required><input class="field" id="modalMealDate" type="date" value="${selectedDate}" style="margin-top:10px">`,()=>{const name=$("#modalMealName").value.trim(),date=$("#modalMealDate").value;if(name&&date){data.meals.push({name,date});persist();renderCalendar();showToast(t("addSuccess"))}});
-function openModal(title,body,save){$("#modalTitle").textContent=title;$("#modalBody").innerHTML=body;$("#modalBackdrop").classList.add("show");$("#modalSave").onclick=()=>{save();$("#modalBackdrop").classList.remove("show")}}
-$("#modalCancel").onclick=()=>$("#modalBackdrop").classList.remove("show");$("#modalBackdrop").onclick=e=>{if(e.target.id==="modalBackdrop")e.currentTarget.classList.remove("show")};
-const recipes=[["🥣","شوفان بالفواكه","Oats with fruit","الشوفان، الحليب، الفاكهة","Oats, milk, fruit"],["🥗","سلطة الحمص","Chickpea salad","حمص، خيار، طماطم، ليمون","Chickpeas, cucumber, tomato, lemon"],["🍳","بيض بالخضار","Eggs with vegetables","بيض، سبانخ، طماطم","Eggs, spinach, tomato"],["🍲","شوربة العدس","Lentil soup","عدس، جزر، بصل، كمون","Lentils, carrots, onion, cumin"],["🍚","أرز بالدجاج والخضار","Chicken & vegetable rice","أرز، دجاج، خضروات","Rice, chicken, vegetables"],["🥔","بطاطا مشوية","Baked potatoes","بطاطا، زيت زيتون، أعشاب","Potatoes, olive oil, herbs"]];
-function renderRecipes(){$("#recipeGrid").innerHTML=recipes.map(r=>`<div class="card"><div class="article-top"><div class="article-icon" style="background:linear-gradient(135deg,var(--blue),var(--purple))">${r[0]}</div><span class="tag">BiteWise</span></div><h3>${lang==="ar"?r[1]:r[2]}</h3><p>${lang==="ar"?r[3]:r[4]}</p></div>`).join("")}
-const dishes=[["كبسة منزلية","Homestyle kabsa","48 SAR","🍛"],["ورق عنب","Stuffed vine leaves","35 SAR","🍃"],["معمول منزلي","Homemade maamoul","28 SAR","🍪"]];
-function renderMarket(){$("#marketGrid").innerHTML=dishes.map((d,i)=>`<div class="card"><div class="article-top"><div class="article-icon" style="background:linear-gradient(135deg,var(--coral),var(--orange))">${d[3]}</div><span class="tag">${t("price")}</span></div><h3>${lang==="ar"?d[0]:d[1]}</h3><p>${d[2]}</p><button class="btn small" data-order="${i}">${t("orderNow")}</button></div>`).join("")}
-$("#marketGrid").onclick=e=>{const b=e.target.closest("[data-order]");if(b){const d=dishes[+b.dataset.order];data.orders.push({name:lang==="ar"?d[0]:d[1],price:d[2],date:new Date().toISOString()});persist();renderOrders();showToast(t("orderedToast"))}};
-function renderOrders(){$("#ordersList").innerHTML=data.orders.length?data.orders.map(x=>itemRow(x.name,x.price+" • "+new Date(x.date).toLocaleDateString(lang==="ar"?"ar-SA":"en-US"),"orders:"+data.orders.indexOf(x))).join(""):`<div class="empty">${t("empty")}</div>`}
-function renderAll(){renderStats();renderPantry();renderShopping();renderRecipes();renderMarket();renderOrders();renderCalendar();renderMagazine()}
 
-/* Magazine: daily deterministic rotation + optional RSS fetch through a public RSS-to-JSON endpoint.
-   Static GitHub Pages cannot run a scheduled backend. Feeds are refreshed on visit/day and cached locally. */
-const categories=[
-{id:"health",ar:"الصحة",en:"Health",icon:"fa-heart-pulse",color:"linear-gradient(135deg,#4285F4,#9168C0)",feed:"https://medlineplus.gov/feeds/healthtopics.xml"},
-{id:"nutrition",ar:"التغذية",en:"Nutrition",icon:"fa-carrot",color:"linear-gradient(135deg,#18a889,#4796E3)",feed:"https://medlineplus.gov/feeds/foodandnutrition.xml"},
-{id:"fashion",ar:"الموضة ونمط الحياة",en:"Fashion & lifestyle",icon:"fa-shirt",color:"linear-gradient(135deg,#9168C0,#CA6673)",feed:""},
-{id:"child",ar:"الطفل والأسرة",en:"Child & family",icon:"fa-child-reaching",color:"linear-gradient(135deg,#CA6673,#E99C68)",feed:"https://www.healthychildren.org/English/rss/Pages/default.aspx"},
-{id:"fitness",ar:"النشاط واللياقة",en:"Activity & fitness",icon:"fa-person-running",color:"linear-gradient(135deg,#4796E3,#18a889)",feed:"https://medlineplus.gov/feeds/exerciseandphysicalfitness.xml"}
+<nav class="bottom-nav" id="bottomNav">
+  <button class="active" data-page="home"><i class="fa-solid fa-house"></i><span>الرئيسية</span></button>
+  <button data-page="calendar"><i class="fa-regular fa-calendar-days"></i><span>التقويم</span></button>
+  <button data-page="pantry"><i class="fa-solid fa-kitchen-set"></i><span>المخزون</span></button>
+  <button data-page="recipes"><i class="fa-solid fa-utensils"></i><span>الوصفات</span></button>
+  <button data-page="market"><i class="fa-solid fa-store"></i><span>السوق</span></button>
+</nav>
+
+<div class="toast" id="toast"></div>
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <h3 id="modalTitle"></h3>
+    <div id="modalBody"></div>
+    <div class="modal-actions">
+      <button class="btn secondary" id="modalCancel" data-i18n="cancel">إلغاء</button>
+      <button class="btn" id="modalSave" data-i18n="save">حفظ</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const safe = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const todayISO = () => new Date().toISOString().slice(0, 10);
+
+const I18N = {
+  ar: {
+    nav_workspace:"مساحة العمل", nav_home:"الرئيسية", nav_calendar:"التقويم الغذائي",
+    nav_budget:"الميزانية الغذائية", nav_pantry:"المخزون والمطبخ", nav_recipes:"الوصفات",
+    nav_shopping:"قائمة التسوق", nav_magazine:"مجلة BiteWise", nav_market:"سوق الأسر المنتجة",
+    appearance:"المظهر", eyebrow:"منصة سعودية للتخطيط الغذائي وإدارة المطبخ",
+    hero_tag:"تنظيم يومي أذكى للأسرة والطالب والموظف", hero_title:"مطبخ منظم وميزانية أوضح كل يوم",
+    hero_desc:"خطط وجباتك، راقب مخزونك وتواريخ الصلاحية، تحكم بميزانية الطعام، واستفد من الوصفات المتوافقة مع ما تملكه فعلياً في مطبخك.",
+    stat_budget_left:"المتبقي الشهري (ر.س)", stat_pantry:"أصناف في المخزون", stat_expiring:"قريبة الانتهاء / منتهية", stat_meals:"وجبات مخططة",
+    shortcuts:"اختصارات سريعة", shortcuts_sub:"انتقل مباشرة للأداة التي تحتاجها",
+    sc_cal:"تخطيط شهري وأسبوعي", sc_pantry:"متابعة الكميات والصلاحية", sc_recipes:"اقتراحات حسب مخزونك",
+    expiring_soon_title:"منتجات تحتاج استهلاكاً قريباً", latest_mag_title:"من مجلة BiteWise",
+    cal_sub:"أضف، عدّل، واحذف الوجبات مع عرض شهري وأسبوعي", monthly:"شهري", weekly:"أسبوعي", add_meal:"إضافة وجبة", day_meals:"وجبات اليوم المحدد",
+    budget_sub:"حسابات حقيقية للمصروفات والمتبقي ومقارنتها بميزانيتك", set_budgets:"تحديد الميزانيات (ر.س)",
+    monthly_budget:"الميزانية الشهرية", spent_total:"إجمالي المصروفات", remaining:"المتبقي", add_expense:"تسجيل مصروف طعام", econ_meals:"وجبات اقتصادية مقترحة",
+    pantry_sub:"إدارة المنتجات وتنبيهات الصلاحية والبحث والتصفية",
+    recipes_sub:"لا تُعرض الوصفة كمناسبة إلا إذا كانت مكوناتها الأساسية متوفرة في مخزونك", only_matching:"المناسبة لمخزوني فقط",
+    shopping_sub:"تحذير تلقائي إذا كان المنتج متوفراً بكمية كافية في مخزونك", share_wa:"مشاركة واتساب", clear_done:"حذف المشتراة",
+    mag_sub:"المحتوى تثقيفي عام ولا يغني عن استشارة المختص الطبي أو الغذائي", read_article:"قراءة المصدر ↗",
+    market_title:"سوق الأسر المنتجة", market_desc:"واجهة متكاملة للعميل ولوحة البائع وخطط الاشتراك. ملاحظة شفافة: بوابات الدفع والتوصيل الحية تتطلب ربط خدمة خلفية خارجية (API).",
+    tab_browse:"تصفح السوق", tab_vendor:"لوحة الأسرة المنتجة", tab_plans:"الاشتراكات", tab_orders:"الطلبات",
+    save:"حفظ", cancel:"إلغاء", add:"إضافة", empty:"لا توجد عناصر بعد."
+  },
+  en: {
+    nav_workspace:"WORKSPACE", nav_home:"Home", nav_calendar:"Meal Calendar",
+    nav_budget:"Food Budget", nav_pantry:"Pantry & Kitchen", nav_recipes:"Recipes",
+    nav_shopping:"Shopping List", nav_magazine:"BiteWise Magazine", nav_market:"Home Market",
+    appearance:"Appearance", eyebrow:"Saudi smart food planning & kitchen platform",
+    hero_tag:"Smarter daily planning for families, students & employees", hero_title:"An organized kitchen and clearer budget every day",
+    hero_desc:"Plan your meals, track pantry expiry dates, manage your food budget, and cook recipes that match what you actually have.",
+    stat_budget_left:"Monthly left (SAR)", stat_pantry:"Pantry items", stat_expiring:"Expiring / expired", stat_meals:"Planned meals",
+    shortcuts:"Quick shortcuts", shortcuts_sub:"Jump directly to the tool you need",
+    sc_cal:"Monthly & weekly planning", sc_pantry:"Track quantities & expiry", sc_recipes:"Suggestions from your pantry",
+    expiring_soon_title:"Items to use soon", latest_mag_title:"From BiteWise Magazine",
+    cal_sub:"Add, edit, and delete meals in monthly or weekly view", monthly:"Monthly", weekly:"Weekly", add_meal:"Add meal", day_meals:"Meals for selected day",
+    budget_sub:"Real calculations comparing expenses to your budget", set_budgets:"Set budgets (SAR)",
+    monthly_budget:"Monthly budget", spent_total:"Total expenses", remaining:"Remaining", add_expense:"Log food expense", econ_meals:"Economical meal ideas",
+    pantry_sub:"Manage items, expiry alerts, search and filters",
+    recipes_sub:"A recipe is marked ready only if its core ingredients exist in your pantry", only_matching:"Matching my pantry only",
+    shopping_sub:"Automatic alert if an item is already stocked in your pantry", share_wa:"Share via WhatsApp", clear_done:"Clear purchased",
+    mag_sub:"Educational content only — not a substitute for medical or nutritional advice", read_article:"Read source ↗",
+    market_title:"Home Businesses Market", market_desc:"Complete customer view, vendor dashboard, and subscription plans. Note: live payments & logistics require external backend APIs.",
+    tab_browse:"Browse Market", tab_vendor:"Vendor Dashboard", tab_plans:"Subscriptions", tab_orders:"Orders",
+    save:"Save", cancel:"Cancel", add:"Add", empty:"No items yet."
+  }
+};
+
+const STORE_KEY = "bitewise_rebuilt_v1";
+const defaultState = {
+  lang: "ar",
+  theme: "auto",
+  budgets: { daily: 60, weekly: 400, monthly: 1500 },
+  expenses: [],
+  meals: [],
+  pantry: [],
+  shopping: [],
+  vendor: { name: "مطبخ أم فيصل (نموذج)", city: "الرياض", hours: "12:00 - 22:00" },
+  marketItems: [
+    { id: 1, name: "كبسة دجاج منزلية", vendor: "مطبخ أم فيصل", city: "الرياض", price: 45, hours: "12:00 - 22:00", active: true, desc: "وجبة منزلية طازجة بالبهارات السعودية" },
+    { id: 2, name: "ورق عنب بدبس الرمان", vendor: "مذاق جدة", city: "جدة", price: 35, hours: "14:00 - 23:00", active: true, desc: "صحن 24 حبة محضر يومياً" },
+    { id: 3, name: "معمول تمر فاخر", vendor: "دار القصيم", city: "القصيم", price: 30, hours: "10:00 - 21:00", active: true, desc: "محشو بتمر خلاص فاخر" }
+  ],
+  orders: []
+};
+
+let state = structuredClone(defaultState);
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+  if (saved) state = { ...defaultState, ...saved, budgets: { ...defaultState.budgets, ...(saved.budgets || {}) } };
+} catch {}
+
+function saveState() {
+  localStorage.setItem(STORE_KEY, JSON.stringify(state));
+}
+
+function toast(msg) {
+  const el = $("#toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(window._t);
+  window._t = setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+// THEME
+function resolveTheme() {
+  if (state.theme === "auto") {
+    const h = new Date().getHours();
+    return h >= 6 && h < 18 ? "light" : "dark";
+  }
+  return state.theme;
+}
+function applyTheme() {
+  const t = resolveTheme();
+  document.documentElement.dataset.theme = t;
+  $$("[data-theme-choice]").forEach(b => b.classList.toggle("selected", b.dataset.themeChoice === state.theme));
+  $("#themeQuick").innerHTML = t === "dark" ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+}
+$$("[data-theme-choice]").forEach(b => b.onclick = () => { state.theme = b.dataset.themeChoice; saveState(); applyTheme(); });
+$("#themeQuick").onclick = () => { state.theme = resolveTheme() === "dark" ? "light" : "dark"; saveState(); applyTheme(); };
+setInterval(() => { if (state.theme === "auto") applyTheme(); }, 60000);
+
+// LANGUAGE
+function applyLang() {
+  const l = state.lang;
+  document.documentElement.lang = l;
+  document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+  $$("[data-i18n]").forEach(el => {
+    const k = el.dataset.i18n;
+    if (I18N[l][k]) el.textContent = I18N[l][k];
+  });
+  $("#langToggleSide").textContent = l === "ar" ? "English" : "العربية";
+  $("#langToggleTop").textContent = l === "ar" ? "EN" : "AR";
+  renderAll();
+}
+function toggleLang() { state.lang = state.lang === "ar" ? "en" : "ar"; saveState(); applyLang(); }
+$("#langToggleSide").onclick = toggleLang;
+$("#langToggleTop").onclick = toggleLang;
+
+// NAVIGATION
+function go(page) {
+  $$(".page").forEach(p => p.classList.toggle("active", p.id === "page-" + page));
+  $$("[data-page]").forEach(b => b.classList.toggle("active", b.dataset.page === page));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  renderAll();
+}
+$$("[data-page]").forEach(b => b.onclick = () => go(b.dataset.page));
+$$("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
+
+// MODAL
+function openModal(title, bodyHTML, onSave) {
+  $("#modalTitle").textContent = title;
+  $("#modalBody").innerHTML = bodyHTML;
+  $("#modalBackdrop").classList.add("show");
+  $("#modalSave").onclick = () => {
+    if (onSave() !== false) $("#modalBackdrop").classList.remove("show");
+  };
+}
+$("#modalCancel").onclick = () => $("#modalBackdrop").classList.remove("show");
+$("#modalBackdrop").onclick = e => { if (e.target.id === "modalBackdrop") e.currentTarget.classList.remove("show"); };
+
+// EXPIRY HELPER
+function daysUntil(dateStr) {
+  const d = new Date(dateStr + "T00:00:00");
+  const now = new Date(todayISO() + "T00:00:00");
+  return Math.round((d - now) / 86400000);
+}
+function expiryBadge(dateStr) {
+  const diff = daysUntil(dateStr);
+  if (diff < 0) return `<span class="badge expired">${state.lang === "ar" ? "منتهي" : "Expired"}</span>`;
+  if (diff <= 3) return `<span class="badge warn">${state.lang === "ar" ? `باقي ${diff} يوم` : `${diff}d left`}</span>`;
+  return `<span class="badge ok">${state.lang === "ar" ? "صالح" : "Fresh"}</span>`;
+}
+
+// RECIPES DATA
+const RECIPES = [
+  { id:"r1", cat:"breakfast", time:"10 د", servings:2, cost:10, ar:"شوفان بالحليب والفواكه", en:"Oats with milk & fruit", req:["شوفان","حليب"], opt:["موز","عسل"], steps:"سخن الحليب مع الشوفان 5 دقائق ثم أضف الفاكهة والعسل." },
+  { id:"r2", cat:"lunch", time:"30 د", servings:4, cost:28, ar:"كبسة دجاج سريعة", en:"Quick chicken kabsa", req:["أرز","دجاج","طماطم"], opt:["بصل","بهارات"], steps:"شوّح الدجاج والطماطم والبهارات ثم أضف الأرز والماء حتى ينضج." },
+  { id:"r3", cat:"soup", time:"25 د", servings:4, cost:14, ar:"شوربة العدس", en:"Lentil soup", req:["عدس","بصل"], opt:["جزر","كمون"], steps:"اسلق العدس مع البصل والجزر ثم اهرسها وتبّلها بالكمون." },
+  { id:"r4", cat:"dinner", time:"15 د", servings:2, cost:12, ar:"بيض بالخضار", en:"Veggie eggs", req:["بيض","طماطم"], opt:["سبانخ","فلفل"], steps:"شوّح الطماطم والخضار ثم أضف البيض وتبّله." },
+  { id:"r5", cat:"soup", time:"10 د", servings:2, cost:13, ar:"سلطة الحمص", en:"Chickpea salad", req:["حمص","خيار","طماطم"], opt:["ليمون","زيت زيتون"], steps:"اخلط الحمص والخيار والطماطم مع عصير الليمون وزيت الزيتون." },
+  { id:"r6", cat:"dinner", time:"35 د", servings:3, cost:11, ar:"بطاطا مشوية بالأعشاب", en:"Herb roasted potatoes", req:["بطاطا","زيت زيتون"], opt:["ثوم","زعتر"], steps:"قطّع البطاطا وتبّلها بزيت الزيتون واشوها 30 دقيقة." }
 ];
-const sourceList=[
-{ar:"منظمة الصحة العالمية",en:"World Health Organization",url:"https://www.who.int/health-topics",descAr:"إرشادات وموضوعات صحية عالمية",descEn:"Global health topics and guidance"},
-{ar:"MedlinePlus — المكتبة الوطنية الأمريكية للطب",en:"MedlinePlus — U.S. National Library of Medicine",url:"https://medlineplus.gov/",descAr:"معلومات صحية مبسطة ومراجعة",descEn:"Reviewed, accessible health information"},
-{ar:"مراكز مكافحة الأمراض CDC",en:"Centers for Disease Control and Prevention",url:"https://www.cdc.gov/healthyliving/",descAr:"الصحة العامة والتغذية والنشاط",descEn:"Public health, nutrition and activity"},
-{ar:"الأكاديمية الأمريكية لطب الأطفال",en:"American Academy of Pediatrics",url:"https://www.healthychildren.org/",descAr:"صحة الطفل ونموه وسلامته",descEn:"Child health, development and safety"},
-{ar:"NHS — هيئة الخدمات الصحية البريطانية",en:"NHS",url:"https://www.nhs.uk/live-well/",descAr:"نصائح نمط الحياة والصحة",descEn:"Healthy living and wellbeing"}
+
+function checkRecipeMatch(r) {
+  const names = state.pantry.filter(p => daysUntil(p.expiry) >= 0).map(p => p.name.trim().toLowerCase());
+  const missing = r.req.filter(req => !names.some(n => n.includes(req.toLowerCase()) || req.toLowerCase().includes(n)));
+  return { ready: missing.length === 0, missing };
+}
+
+// MAGAZINE DATA
+const MAG_ARTICLES = [
+  { id:1, cat:"health", color:"linear-gradient(135deg,#1e64d4,#6f58c9)", arCat:"الصحة", enCat:"Health", ar:"النشاط البدني اليومي ودعم الصحة", en:"Daily physical activity & health", desc:"توصيات منظمة الصحة العالمية حول أهمية الحركة المنتظمة للبالغين والشباب.", source:"WHO", url:"https://www.who.int/news-room/fact-sheets/detail/physical-activity" },
+  { id:2, cat:"nutrition", color:"linear-gradient(135deg,#149674,#3898ec)", arCat:"التغذية", enCat:"Nutrition", ar:"مبادئ النظام الغذائي الصحي المتوازن", en:"Principles of a balanced healthy diet", desc:"التنوع والاعتدال وإدراج الخضروات والفواكه والحبوب الكاملة في الوجبات اليومية.", source:"WHO", url:"https://www.who.int/news-room/fact-sheets/detail/healthy-diet" },
+  { id:3, cat:"fitness", color:"linear-gradient(135deg,#3898ec,#149674)", arCat:"النشاط واللياقة", enCat:"Activity & Fitness", ar:"إرشادات النشاط البدني للبالغين", en:"Physical activity guidelines for adults", desc:"كيفية توزيع النشاط الهوائي وتقوية العضلات خلال الأسبوع بشكل آمن ومستدام.", source:"CDC", url:"https://www.cdc.gov/physical-activity-basics/guidelines/adults.html" },
+  { id:4, cat:"child", color:"linear-gradient(135deg,#e06d73,#e89a3c)", arCat:"الطفل والأسرة", enCat:"Child & Family", ar:"اللعب والحركة ودورها في نمو الطفل", en:"Play & movement in child development", desc:"إرشادات الأكاديمية الأمريكية لطب الأطفال حول النشاط اليومي الملائم لكل عمر.", source:"AAP", url:"https://www.healthychildren.org/English/healthy-living/fitness/Pages/default.aspx" },
+  { id:5, cat:"lifestyle", color:"linear-gradient(135deg,#6f58c9,#e06d73)", arCat:"الموضة ونمط الحياة", enCat:"Fashion & Lifestyle", ar:"اختيار الملابس المريحة لنمط حياة نشط", en:"Comfortable clothing for active living", desc:"نصائح عامة لانتقاء أقمشة مريحة ومناسبة للطقس والحركة اليومية.", source:"NHS", url:"https://www.nhs.uk/live-well/" },
+  { id:6, cat:"nutrition", color:"linear-gradient(135deg,#1e64d4,#149674)", arCat:"التغذية", enCat:"Nutrition", ar:"قراءة الملصقات الغذائية بذكاء", en:"Reading food labels effectively", desc:"مرجع MedlinePlus لفهم السعرات الحرارية والسكريات والصوديوم في المنتجات.", source:"MedlinePlus", url:"https://medlineplus.gov/foodlabeling.html" }
 ];
-const fallbackArticles=[
-{cat:"health",ar:"النشاط البدني والصحة: لماذا نحتاج إلى الحركة؟",en:"Physical activity and health: why movement matters",descAr:"توضح منظمة الصحة العالمية دور الحركة المنتظمة في دعم الصحة والوقاية من الأمراض غير السارية. اقرأ الإرشادات الرسمية وتوصيات الفئات العمرية.",descEn:"WHO explains how regular movement supports health and helps prevent noncommunicable diseases. Read the official guidance and age-specific recommendations.",url:"https://www.who.int/news-room/fact-sheets/detail/physical-activity",source:"WHO"},
-{cat:"nutrition",ar:"نمط غذائي صحي: التنوع والتوازن أساس الاختيار",en:"Healthy eating: variety and balance matter",descAr:"تعرّف على مبادئ النظام الغذائي الصحي، بما فيها التنوع والاعتدال وتناول الخضروات والفواكه والبقول والحبوب الكاملة.",descEn:"Explore the principles of a healthy diet, including variety, moderation, vegetables, fruit, legumes and whole grains.",url:"https://www.who.int/news-room/fact-sheets/detail/healthy-diet",source:"WHO"},
-{cat:"fitness",ar:"إرشادات النشاط البدني للبالغين",en:"Physical activity guidelines for adults",descAr:"راجع توصيات النشاط البدني الرسمية، وكيفية توزيع النشاط الهوائي وتقوية العضلات خلال الأسبوع.",descEn:"Review official physical activity recommendations and how to combine aerobic activity with muscle strengthening throughout the week.",url:"https://www.cdc.gov/physical-activity-basics/guidelines/adults.html",source:"CDC"},
-{cat:"child",ar:"النشاط البدني للأطفال: اللعب جزء من النمو",en:"Children's physical activity: play supports development",descAr:"اللعب والحركة الملائمة للعمر يدعمان نمو الطفل. اطّلع على إرشادات الأكاديمية الأمريكية لطب الأطفال.",descEn:"Age-appropriate play and movement support child development. Explore guidance from the American Academy of Pediatrics.",url:"https://www.healthychildren.org/English/healthy-living/fitness/Pages/default.aspx",source:"AAP"},
-{cat:"fashion",ar:"اختيار الملابس المريحة لنمط حياة نشط",en:"Choosing comfortable clothing for an active lifestyle",descAr:"إرشادات عامة لاختيار ملابس مناسبة للحركة والطقس والراحة. هذا القسم أسلوب حياة وليس توصية طبية أو ادعاءً علاجياً.",descEn:"General tips for choosing clothing suited to movement, weather and comfort. This is lifestyle content, not medical advice.",url:"https://www.nhs.uk/live-well/",source:"NHS"}
-];
-let activeCategory="all",articleCache=[];
-function daySeed(){const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`}
-function dailyShuffle(items){const seed=Number(daySeed().replaceAll("-",""));return [...items].sort((a,b)=>((seed+a.title.length*13)%97)-((seed+b.title.length*13)%97))}
-function renderMagazine(){const date=new Date();$("#magDate").textContent=(lang==="ar"?"تاريخ اليوم: ":"Date: ")+date.toLocaleDateString(lang==="ar"?"ar-SA":"en-US",{year:"numeric",month:"long",day:"numeric"});$("#lastUpdated").textContent=t("updated")+": "+(localStorage.getItem("bw_mag_updated")||t("today"));
-$("#categoryChips").innerHTML=`<button class="chip ${activeCategory==="all"?"active":""}" data-cat="all">${lang==="ar"?"الكل":"All"}</button>`+categories.map(c=>`<button class="chip ${activeCategory===c.id?"active":""}" data-cat="${c.id}">${lang==="ar"?c.ar:c.en}</button>`).join("");
-let list=articleCache.length?articleCache:fallbackArticles;list=dailyShuffle(list);if(activeCategory!=="all")list=list.filter(a=>a.cat===activeCategory);
-$("#articleGrid").innerHTML=list.length?list.slice(0,15).map(a=>{const c=categories.find(x=>x.id===a.cat)||categories[0];return `<article class="card article"><div class="article-top"><div class="article-icon" style="background:${c.color}"><i class="fa-solid ${c.icon}"></i></div><span class="tag">${lang==="ar"?c.ar:c.en}</span></div><h3>${safe(lang==="ar"?(a.ar||a.title):(a.en||a.title))}</h3><p>${safe(lang==="ar"?(a.descAr||a.description):(a.descEn||a.description))}</p><div class="article-meta"><span>${safe(a.source||"Reference")}</span><a href="${safe(a.url)}" target="_blank" rel="noopener noreferrer">${t("readMore")} ↗</a></div></article>`}).join(""):`<div class="empty">${t("noArticles")}</div>`;
-$("#tickerTrack").innerHTML=Array(2).fill(list.map(a=>`<span>${safe(lang==="ar"?(a.ar||a.title):(a.en||a.title))}</span>`).join("")).join("");
-$("#sourceCards").innerHTML=sourceList.map(s=>`<a class="card quick-card" href="${s.url}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-shield-heart"></i><div><strong>${lang==="ar"?s.ar:s.en}</strong><small>${lang==="ar"?s.descAr:s.descEn}</small></div></a>`).join("")}
-$("#categoryChips").onclick=e=>{const b=e.target.closest("[data-cat]");if(b){activeCategory=b.dataset.cat;renderMagazine()}};
-async function fetchFeed(feed,cat){const endpoint="https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(feed);const res=await fetch(endpoint,{cache:"no-store"});if(!res.ok)throw new Error("feed");const json=await res.json();if(json.status!=="ok")throw new Error("feed");return (json.items||[]).slice(0,6).map(x=>({cat,title:x.title,ar:x.title,en:x.title,descAr:x.description?.replace(/<[^>]*>/g,"").slice(0,230)||"",descEn:x.description?.replace(/<[^>]*>/g,"").slice(0,230)||"",url:x.link,source:json.feed?.title||"RSS"})).filter(x=>x.url)}
-async function refreshMagazine(force=false){const today=daySeed(),savedDay=localStorage.getItem("bw_mag_day"),saved=localStorage.getItem("bw_mag_articles");if(!force&&savedDay===today&&saved){try{articleCache=JSON.parse(saved);renderMagazine();return}catch(e){}}
-showToast(t("loading"));let collected=[];for(const c of categories.filter(x=>x.feed)){try{const items=await fetchFeed(c.feed,c.id);collected.push(...items)}catch(e){}}
-if(collected.length){articleCache=collected;localStorage.setItem("bw_mag_articles",JSON.stringify(collected));localStorage.setItem("bw_mag_day",today);localStorage.setItem("bw_mag_updated",new Date().toLocaleTimeString(lang==="ar"?"ar-SA":"en-US",{hour:"2-digit",minute:"2-digit"}));}
-else if(saved){try{articleCache=JSON.parse(saved)}catch(e){articleCache=[]}}
-else articleCache=[];
-renderMagazine();showToast(collected.length?t("checked"):t("noArticles"))}
-$("#refreshArticles").onclick=()=>refreshMagazine(true);
-function dailyMagazineCheck(){const today=daySeed();if(localStorage.getItem("bw_mag_day")!==today)refreshMagazine(true);else{try{articleCache=JSON.parse(localStorage.getItem("bw_mag_articles")||"[]")}catch(e){articleCache=[]}renderMagazine()}}
-applyTheme();applyLang();dailyMagazineCheck();
-setInterval(()=>{if(document.visibilityState==="visible"&&localStorage.getItem("bw_mag_day")!==daySeed())refreshMagazine(true)},60*60*1000);
+let magIdx = 0, magPlaying = true, magCat = "all", magTimer = null;
+
+function renderMagHero() {
+  const a = MAG_ARTICLES[magIdx];
+  $("#magHero").style.background = a.color;
+  $("#magHeroCat").textContent = (state.lang === "ar" ? a.arCat : a.enCat) + " • " + a.source;
+  $("#magHeroTitle").textContent = state.lang === "ar" ? a.ar : a.en;
+  $("#magHeroDesc").textContent = a.desc;
+  $("#magHeroLink").href = a.url;
+  $("#magTogglePlay").textContent = magPlaying ? "⏸" : "▶";
+  $("#magDots").innerHTML = MAG_ARTICLES.map((_, i) => `<button class="mag-dot ${i === magIdx ? "active" : ""}" data-mdot="${i}"></button>`).join("");
+}
+function startMagTimer() {
+  clearInterval(magTimer);
+  if (magPlaying) {
+    magTimer = setInterval(() => {
+      magIdx = (magIdx + 1) % MAG_ARTICLES.length;
+      renderMagHero();
+    }, 10000);
+  }
+}
+$("#magPrev").onclick = () => { magIdx = (magIdx - 1 + MAG_ARTICLES.length) % MAG_ARTICLES.length; renderMagHero(); startMagTimer(); };
+$("#magNext").onclick = () => { magIdx = (magIdx + 1) % MAG_ARTICLES.length; renderMagHero(); startMagTimer(); };
+$("#magTogglePlay").onclick = () => { magPlaying = !magPlaying; renderMagHero(); startMagTimer(); };
+$("#magDots").onclick = e => { const d = e.target.closest("[data-mdot]"); if (d) { magIdx = +d.dataset.mdot; renderMagHero(); startMagTimer(); } };
+
+function renderMagazine() {
+  renderMagHero();
+  const cats = [
+    ["all", "الكل", "All"], ["health", "الصحة", "Health"], ["nutrition", "التغذية", "Nutrition"],
+    ["lifestyle", "الموضة ونمط الحياة", "Fashion & Lifestyle"], ["child", "الطفل والأسرة", "Child & Family"], ["fitness", "النشاط واللياقة", "Fitness"]
+  ];
+  $("#magCats").innerHTML = cats.map(c => `<button class="chip ${magCat === c[0] ? "active" : ""}" data-mcat="${c[0]}">${state.lang === "ar" ? c[1] : c[2]}</button>`).join("");
+  const list = magCat === "all" ? MAG_ARTICLES : MAG_ARTICLES.filter(x => x.cat === magCat);
+  $("#magGrid").innerHTML = list.map(a => `
+    <div class="card">
+      <span class="badge">${safe(a.source)}</span>
+      <h3 style="margin:10px 0 8px;font-size:16px">${safe(state.lang === "ar" ? a.ar : a.en)}</h3>
+      <p style="color:var(--muted);font-size:13px;line-height:1.7">${safe(a.desc)}</p>
+      <a class="btn secondary small" href="${a.url}" target="_blank" rel="noopener noreferrer">${state.lang === "ar" ? "اقرأ المصدر ↗" : "Read source ↗"}</a>
+    </div>`).join("");
+}
+$("#magCats").onclick = e => { const b = e.target.closest("[data-mcat]"); if (b) { magCat = b.dataset.mcat; renderMagazine(); } };
+
+// HOME
+function renderHome() {
+  const spent = state.expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
+  const left = state.budgets.monthly - spent;
+  $("#homeBudgetLeft").textContent = left.toFixed(0);
+  $("#homePantryCount").textContent = state.pantry.length;
+  const expItems = state.pantry.filter(p => daysUntil(p.expiry) <= 3);
+  $("#homeExpiringCount").textContent = expItems.length;
+  $("#homeMealsCount").textContent = state.meals.length;
+  $("#homeExpiringList").innerHTML = expItems.length
+    ? expItems.slice(0, 5).map(p => `<div class="list-item"><div><strong>${safe(p.name)}</strong><small>${p.qty} ${safe(p.unit)} • ${p.expiry}</small></div>${expiryBadge(p.expiry)}</div>`).join("")
+    : `<div class="empty">${state.lang === "ar" ? "ممتاز! لا توجد منتجات قريبة الانتهاء." : "Great! No items expiring soon."}</div>`;
+  const m = MAG_ARTICLES[0];
+  $("#homeMagPreview").innerHTML = `<span class="badge">${safe(m.source)}</span><h4 style="margin:10px 0 6px">${safe(state.lang === "ar" ? m.ar : m.en)}</h4><p style="color:var(--muted);font-size:13px;line-height:1.7">${safe(m.desc)}</p><button class="btn secondary small" onclick="go('magazine')">${state.lang === "ar" ? "افتح المجلة" : "Open magazine"}</button>`;
+}
+
+// CALENDAR
+let calMode = "monthly", calCursor = new Date(), selectedDate = todayISO();
+$("#calViewMonthly").onclick = () => { calMode = "monthly"; renderCalendar(); };
+$("#calViewWeekly").onclick = () => { calMode = "weekly"; renderCalendar(); };
+$("#prevPeriod").onclick = () => { if (calMode === "monthly") calCursor.setMonth(calCursor.getMonth() - 1); else calCursor.setDate(calCursor.getDate() - 7); renderCalendar(); };
+$("#nextPeriod").onclick = () => { if (calMode === "monthly") calCursor.setMonth(calCursor.getMonth() + 1); else calCursor.setDate(calCursor.getDate() + 7); renderCalendar(); };
+
+function renderCalendar() {
+  const daysAr = ["أحد","إثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"];
+  const daysEn = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  const header = (state.lang === "ar" ? daysAr : daysEn).map(d => `<div class="day-name">${d}</div>`).join("");
+  let cells = "";
+  if (calMode === "monthly") {
+    const y = calCursor.getFullYear(), m = calCursor.getMonth();
+    $("#calLabel").textContent = calCursor.toLocaleDateString(state.lang === "ar" ? "ar-SA" : "en-US", { month: "long", year: "numeric" });
+    const first = new Date(y, m, 1).getDay();
+    const total = new Date(y, m + 1, 0).getDate();
+    for (let i = 0; i < first; i++) cells += "<div></div>";
+    for (let d = 1; d <= total; d++) {
+      const iso = `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+      const meals = state.meals.filter(x => x.date === iso);
+      cells += `<button class="day ${iso === todayISO() ? "today" : ""} ${iso === selectedDate ? "selected" : ""}" data-cdate="${iso}"><strong>${d}</strong>${meals.map(x => `<span class="meal-dot">${safe(x.name)}</span>`).join("")}</button>`;
+    }
+  } else {
+    const start = new Date(calCursor);
+    start.setDate(start.getDate() - start.getDay());
+    const end = new Date(start); end.setDate(end.getDate() + 6);
+    $("#calLabel").textContent = `${start.toISOString().slice(0, 10)} → ${end.toISOString().slice(0, 10)}`;
+    for (let i = 0; i < 7; i++) {
+      const cur = new Date(start); cur.setDate(start.getDate() + i);
+      const iso = cur.toISOString().slice(0, 10);
+      const meals = state.meals.filter(x => x.date === iso);
+      cells += `<button class="day ${iso === todayISO() ? "today" : ""} ${iso === selectedDate ? "selected" : ""}" data-cdate="${iso}"><strong>${cur.getDate()}</strong>${meals.map(x => `<span class="meal-dot">${safe(x.name)}</span>`).join("")}</button>`;
+    }
+  }
+  $("#calendarGrid").innerHTML = header + cells;
+  $("#selectedDateLabel").textContent = selectedDate;
+  const list = state.meals.filter(x => x.date === selectedDate);
+  $("#mealList").innerHTML = list.length
+    ? list.map(m => `<div class="list-item"><div><strong>${safe(m.name)}</strong><small>${safe(m.type)} • ${m.date}</small></div><div style="display:flex;gap:6px"><button class="btn secondary small" onclick="editMeal('${m.id}')">✎</button><button class="btn danger small" onclick="delMeal('${m.id}')">🗑</button></div></div>`).join("")
+    : `<div class="empty">${I18N[state.lang].empty}</div>`;
+}
+$("#calendarGrid").onclick = e => { const b = e.target.closest("[data-cdate]"); if (b) { selectedDate = b.dataset.cdate; renderCalendar(); } };
+$("#addMealBtn").onclick = () => {
+  openModal(state.lang === "ar" ? "إضافة وجبة" : "Add Meal",
+    `<input class="field" id="mName" placeholder="اسم الوجبة" style="width:100%;margin-bottom:10px">
+     <select class="field" id="mType" style="width:100%;margin-bottom:10px"><option>فطور</option><option>غداء</option><option>عشاء</option><option>وجبة خفيفة</option></select>
+     <input class="field" id="mDate" type="date" value="${selectedDate}" style="width:100%">`,
+    () => {
+      const name = $("#mName").value.trim();
+      if (!name) return false;
+      state.meals.push({ id: "m" + Date.now(), name, type: $("#mType").value, date: $("#mDate").value });
+      saveState(); renderAll(); toast(state.lang === "ar" ? "تمت إضافة الوجبة" : "Meal added");
+    }
+  );
+};
+window.editMeal = id => {
+  const m = state.meals.find(x => x.id === id); if (!m) return;
+  openModal(state.lang === "ar" ? "تعديل وجبة" : "Edit Meal",
+    `<input class="field" id="mName" value="${safe(m.name)}" style="width:100%;margin-bottom:10px">
+     <select class="field" id="mType" style="width:100%;margin-bottom:10px"><option ${m.type==="فطور"?"selected":""}>فطور</option><option ${m.type==="غداء"?"selected":""}>غداء</option><option ${m.type==="عشاء"?"selected":""}>عشاء</option><option ${m.type==="وجبة خفيفة"?"selected":""}>وجبة خفيفة</option></select>
+     <input class="field" id="mDate" type="date" value="${m.date}" style="width:100%">`,
+    () => {
+      const name = $("#mName").value.trim(); if (!name) return false;
+      m.name = name; m.type = $("#mType").value; m.date = $("#mDate").value;
+      saveState(); renderAll(); toast(state.lang === "ar" ? "تم التحديث" : "Updated");
+    }
+  );
+};
+window.delMeal = id => { state.meals = state.meals.filter(x => x.id !== id); saveState(); renderAll(); };
+
+// BUDGET
+function renderBudget() {
+  $("#bDaily").value = state.budgets.daily;
+  $("#bWeekly").value = state.budgets.weekly;
+  $("#bMonthly").value = state.budgets.monthly;
+  if (!$("#expDate").value) $("#expDate").value = todayISO();
+  const spent = state.expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
+  const remain = state.budgets.monthly - spent;
+  const pct = state.budgets.monthly > 0 ? Math.min(100, (spent / state.budgets.monthly) * 100) : 0;
+  $("#bMonthlyVal").textContent = state.budgets.monthly.toFixed(0) + " ر.س";
+  $("#bMonthlyHint").textContent = `اليومية: ${state.budgets.daily} | الأسبوعية: ${state.budgets.weekly}`;
+  $("#bSpentVal").textContent = spent.toFixed(1) + " ر.س";
+  $("#bSpentHint").textContent = `${state.expenses.length} عملية مسجلة`;
+  $("#bRemainVal").textContent = remain.toFixed(1) + " ر.س";
+  $("#bRemainVal").style.color = remain < 0 ? "var(--danger)" : "var(--green)";
+  const bar = $("#bProgress");
+  bar.style.width = pct + "%";
+  bar.classList.toggle("over", remain < 0);
+  $("#expenseList").innerHTML = state.expenses.length
+    ? state.expenses.map(e => `<div class="list-item"><div><strong>${safe(e.title)}</strong><small>${e.date}</small></div><div style="display:flex;gap:8px;align-items:center"><strong>${e.amount} ر.س</strong><button class="btn danger small" onclick="delExpense('${e.id}')">🗑</button></div></div>`).join("")
+    : `<div class="empty">${I18N[state.lang].empty}</div>`;
+  const econ = [...RECIPES].sort((a, b) => a.cost - b.cost).slice(0, 3);
+  $("#econMealsGrid").innerHTML = econ.map(r => `<div class="card"><span class="badge ok">${r.cost} ر.س</span><h4 style="margin:8px 0">${safe(state.lang === "ar" ? r.ar : r.en)}</h4><small style="color:var(--muted)">${r.time} • ${r.servings} حصص</small></div>`).join("");
+}
+$("#budgetForm").onsubmit = e => {
+  e.preventDefault();
+  state.budgets = { daily: +$("#bDaily").value || 0, weekly: +$("#bWeekly").value || 0, monthly: +$("#bMonthly").value || 0 };
+  saveState(); renderBudget(); renderHome(); toast(state.lang === "ar" ? "تم حفظ الميزانية" : "Budget saved");
+};
+$("#expenseForm").onsubmit = e => {
+  e.preventDefault();
+  state.expenses.unshift({ id: "e" + Date.now(), title: $("#expTitle").value.trim(), amount: +$("#expAmount").value, date: $("#expDate").value });
+  e.target.reset(); $("#expDate").value = todayISO();
+  saveState(); renderBudget(); renderHome(); toast(state.lang === "ar" ? "تم تسجيل المصروف" : "Expense logged");
+};
+window.delExpense = id => { state.expenses = state.expenses.filter(x => x.id !== id); saveState(); renderBudget(); renderHome(); };
+
+// PANTRY
+function renderPantry() {
+  const q = ($("#pSearch").value || "").trim().toLowerCase();
+  const f = $("#pFilter").value;
+  let list = state.pantry.filter(p => !q || p.name.toLowerCase().includes(q));
+  if (f === "ok") list = list.filter(p => daysUntil(p.expiry) > 3);
+  if (f === "soon") list = list.filter(p => { const d = daysUntil(p.expiry); return d >= 0 && d <= 3; });
+  if (f === "expired") list = list.filter(p => daysUntil(p.expiry) < 0);
+  $("#pantryList").innerHTML = list.length
+    ? list.map(p => `<div class="list-item"><div><strong>${safe(p.name)}</strong><small>${p.qty} ${safe(p.unit)} • ${p.expiry}</small></div><div style="display:flex;gap:7px;align-items:center">${expiryBadge(p.expiry)}<button class="btn secondary small" onclick="editPantry('${p.id}')">✎</button><button class="btn danger small" onclick="delPantry('${p.id}')">🗑</button></div></div>`).join("")
+    : `<div class="empty">${I18N[state.lang].empty}</div>`;
+}
+$("#pantryForm").onsubmit = e => {
+  e.preventDefault();
+  state.pantry.push({ id: "p" + Date.now(), name: $("#pName").value.trim(), qty: +$("#pQty").value, unit: $("#pUnit").value, expiry: $("#pExpiry").value });
+  e.target.reset();
+  saveState(); renderAll(); toast(state.lang === "ar" ? "أضيف للمخزون" : "Added to pantry");
+};
+$("#pSearch").oninput = renderPantry;
+$("#pFilter").onchange = renderPantry;
+window.editPantry = id => {
+  const p = state.pantry.find(x => x.id === id); if (!p) return;
+  openModal("تعديل منتج",
+    `<input class="field" id="epName" value="${safe(p.name)}" style="width:100%;margin-bottom:8px">
+     <input class="field" id="epQty" type="number" step="0.1" value="${p.qty}" style="width:100%;margin-bottom:8px">
+     <input class="field" id="epExp" type="date" value="${p.expiry}" style="width:100%">`,
+    () => { p.name = $("#epName").value.trim(); p.qty = +$("#epQty").value; p.expiry = $("#epExp").value; saveState(); renderAll(); }
+  );
+};
+window.delPantry = id => { state.pantry = state.pantry.filter(x => x.id !== id); saveState(); renderAll(); };
+
+// RECIPES
+function renderRecipes() {
+  const q = ($("#rSearch").value || "").trim().toLowerCase();
+  const cat = $("#rCategory").value;
+  const only = $("#rOnlyMatch").checked;
+  let list = RECIPES.filter(r => (cat === "all" || r.cat === cat) && (!q || r.ar.includes(q) || r.en.toLowerCase().includes(q) || r.req.join(" ").includes(q)));
+  list = list.map(r => ({ ...r, match: checkRecipeMatch(r) }));
+  if (only) list = list.filter(r => r.match.ready);
+  $("#recipesGrid").innerHTML = list.length ? list.map(r => `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+        <span class="badge ${r.match.ready ? "ok" : "warn"}">${r.match.ready ? (state.lang === "ar" ? "جاهزة بمخزونك" : "Ready in pantry") : (state.lang === "ar" ? `ناقص: ${r.match.missing.length}` : `Missing: ${r.match.missing.length}`)}</span>
+        <small style="color:var(--muted)">${r.cost} ر.س • ${r.time}</small>
+      </div>
+      <h3 style="margin:10px 0 6px">${safe(state.lang === "ar" ? r.ar : r.en)}</h3>
+      <p style="font-size:12px;color:var(--muted);margin:0 0 8px"><strong>الأساسيات:</strong> ${r.req.join("، ")}</p>
+      <p style="font-size:12px;color:var(--muted);line-height:1.6">${safe(r.steps)}</p>
+      ${!r.match.ready ? `<button class="btn secondary small" onclick='addMissingToShop(${JSON.stringify(r.match.missing)})'>+ أضف النواقص للتسوق</button>` : ""}
+    </div>`).join("") : `<div class="empty">${I18N[state.lang].empty}</div>`;
+}
+$("#rSearch").oninput = renderRecipes;
+$("#rCategory").onchange = renderRecipes;
+$("#rOnlyMatch").onchange = renderRecipes;
+window.addMissingToShop = arr => {
+  arr.forEach(name => {
+    if (!state.shopping.some(s => s.name === name && !s.done)) {
+      state.shopping.push({ id: "s" + Date.now() + Math.random(), name, qty: 1, price: 0, done: false });
+    }
+  });
+  saveState(); renderShopping(); toast(state.lang === "ar" ? "أضيفت النواقص لقائمة التسوق" : "Missing items added");
+};
+
+// SHOPPING
+function renderShopping() {
+  const total = state.shopping.filter(x => !x.done).reduce((s, x) => s + (Number(x.price || 0) * Number(x.qty || 1)), 0);
+  $("#shoppingTotal").textContent = (state.lang === "ar" ? "التكلفة التقديرية: " : "Estimated total: ") + total.toFixed(1) + " ر.س";
+  $("#shoppingList").innerHTML = state.shopping.length
+    ? state.shopping.map(x => `<div class="list-item"><label style="display:flex;align-items:center;gap:10px;cursor:pointer"><input type="checkbox" ${x.done ? "checked" : ""} onchange="toggleShop('${x.id}')"><span style="${x.done ? "text-decoration:line-through;opacity:.6" : ""}"><strong>${safe(x.name)}</strong> (${x.qty}) ${x.price ? "• " + (x.price * x.qty) + " ر.س" : ""}</span></label><button class="btn danger small" onclick="delShop('${x.id}')">🗑</button></div>`).join("")
+    : `<div class="empty">${I18N[state.lang].empty}</div>`;
+}
+$("#shoppingForm").onsubmit = e => {
+  e.preventDefault();
+  const name = $("#sName").value.trim();
+  const inPantry = state.pantry.find(p => p.name.toLowerCase() === name.toLowerCase() && daysUntil(p.expiry) >= 0 && p.qty >= 1);
+  if (inPantry && !confirm(`المنتج "${name}" متوفر بالفعل في مخزونك بكمية (${inPantry.qty} ${inPantry.unit}). هل تريد إضافته للتسوق رغم ذلك؟`)) return;
+  state.shopping.push({ id: "s" + Date.now(), name, qty: +$("#sQty").value || 1, price: +$("#sPrice").value || 0, done: false });
+  e.target.reset(); $("#sQty").value = 1;
+  saveState(); renderShopping();
+};
+window.toggleShop = id => { const x = state.shopping.find(i => i.id === id); if (x) x.done = !x.done; saveState(); renderShopping(); };
+window.delShop = id => { state.shopping = state.shopping.filter(i => i.id !== id); saveState(); renderShopping(); };
+$("#clearDoneBtn").onclick = () => { state.shopping = state.shopping.filter(i => !i.done); saveState(); renderShopping(); };
+$("#shareWaBtn").onclick = () => {
+  const txt = state.shopping.filter(x => !x.done).map(x => `• ${x.name} (${x.qty})`).join("\n") || "قائمة فارغة";
+  window.open("https://wa.me/?text=" + encodeURIComponent("قائمة تسوق BiteWise:\n" + txt), "_blank");
+};
+
+// MARKET
+let marketTab = "browse";
+$$("[data-mtab]").forEach(b => b.onclick = () => {
+  marketTab = b.dataset.mtab;
+  $$("[data-mtab]").forEach(x => x.classList.toggle("active", x.dataset.mtab === marketTab));
+  renderMarket();
+});
+function renderMarket() {
+  const box = $("#marketContent");
+  if (marketTab === "browse") {
+    box.innerHTML = `<div class="grid grid-3">${state.marketItems.filter(i => i.active).map(i => `
+      <div class="card">
+        <span class="badge">${safe(i.city)}</span>
+        <h3 style="margin:10px 0 4px">${safe(i.name)}</h3>
+        <small style="color:var(--muted)">${safe(i.vendor)} • ${safe(i.hours)}</small>
+        <p style="font-size:13px;color:var(--muted)">${safe(i.desc)}</p>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <strong>${i.price} ر.س</strong>
+          <button class="btn small" onclick="placeDemoOrder(${i.id})">طلب تجريبي</button>
+        </div>
+      </div>`).join("")}</div>`;
+  } else if (marketTab === "vendor") {
+    box.innerHTML = `
+      <div class="card">
+        <h3 style="margin:0 0 12px">بيانات البائع / الأسرة المنتجة</h3>
+        <div class="form-row">
+          <input class="field" id="vName" value="${safe(state.vendor.name)}" placeholder="الاسم التجاري">
+          <input class="field" id="vCity" value="${safe(state.vendor.city)}" placeholder="المدينة">
+          <input class="field" id="vHours" value="${safe(state.vendor.hours)}" placeholder="أوقات التوفر">
+          <button class="btn" onclick="saveVendor()">حفظ الملف</button>
+        </div>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <h3 style="margin:0 0 12px">إضافة طبق جديد</h3>
+        <div class="form-row">
+          <input class="field" id="miName" placeholder="اسم الطبق">
+          <input class="field" id="miPrice" type="number" placeholder="السعر" style="max-width:120px">
+          <input class="field" id="miDesc" placeholder="وصف مختصر">
+          <button class="btn" onclick="addMarketItem()">إضافة الطبق</button>
+        </div>
+        <div class="list" style="margin-top:12px">
+          ${state.marketItems.map(i => `<div class="list-item"><div><strong>${safe(i.name)}</strong><small>${i.price} ر.س • ${i.active ? "نشط" : "موقوف"}</small></div><div style="display:flex;gap:6px"><button class="btn secondary small" onclick="toggleMarketItem(${i.id})">${i.active ? "إيقاف" : "تفعيل"}</button><button class="btn danger small" onclick="delMarketItem(${i.id})">🗑</button></div></div>`).join("")}
+        </div>
+      </div>`;
+  } else if (marketTab === "plans") {
+    const plans = [
+      { t:"شهري", p:"49 ر.س", d:"حتى 10 أطباق • ظهور أساسي • تقارير مبسطة" },
+      { t:"نصف سنوي", p:"249 ر.س", d:"حتى 30 طبق • أولوية ظهور • وسم موثوق", f:true },
+      { t:"سنوي", p:"429 ر.س", d:"أطباق غير محدودة • دعم مخصص • حملات موسمية" }
+    ];
+    box.innerHTML = `<div class="grid grid-3">${plans.map(pl => `<div class="card price-card ${pl.f ? "featured" : ""}"><h3>${pl.t}</h3><div class="price-num">${pl.p}</div><p style="color:var(--muted);font-size:13px">${pl.d}</p><button class="btn ${pl.f ? "" : "secondary"}" onclick="toast('الدفع الإلكتروني يحتاج ربط بوابة دفع خلفية (Mada/Apple Pay/Moyasar)')">اختر الخطة</button></div>`).join("")}</div>`;
+  } else {
+    box.innerHTML = `<div class="card"><h3 style="margin:0 0 12px">الطلبات التجريبية</h3><div class="list">${state.orders.length ? state.orders.map(o => `<div class="list-item"><div><strong>${safe(o.name)}</strong><small>${o.vendor} • ${o.date}</small></div><strong>${o.price} ر.س</strong></div>`).join("") : `<div class="empty">${I18N[state.lang].empty}</div>`}</div></div>`;
+  }
+}
+window.placeDemoOrder = id => {
+  const i = state.marketItems.find(x => x.id === id); if (!i) return;
+  state.orders.unshift({ id: Date.now(), name: i.name, vendor: i.vendor, price: i.price, date: todayISO() });
+  saveState(); toast("تم تسجيل طلب تجريبي (يتطلب ربط دفع وتوصيل فعلي للطلبات الحية)");
+};
+window.saveVendor = () => { state.vendor = { name: $("#vName").value, city: $("#vCity").value, hours: $("#vHours").value }; saveState(); toast("تم حفظ بيانات البائع"); };
+window.addMarketItem = () => {
+  const name = $("#miName").value.trim(); if (!name) return;
+  state.marketItems.push({ id: Date.now(), name, vendor: state.vendor.name, city: state.vendor.city, hours: state.vendor.hours, price: +$("#miPrice").value || 0, desc: $("#miDesc").value, active: true });
+  saveState(); renderMarket();
+};
+window.toggleMarketItem = id => { const i = state.marketItems.find(x => x.id === id); if (i) i.active = !i.active; saveState(); renderMarket(); };
+window.delMarketItem = id => { state.marketItems = state.marketItems.filter(x => x.id !== id); saveState(); renderMarket(); };
+
+function renderAll() {
+  renderHome();
+  renderCalendar();
+  renderBudget();
+  renderPantry();
+  renderRecipes();
+  renderShopping();
+  renderMagazine();
+  renderMarket();
+}
+
+applyTheme();
+applyLang();
+startMagTimer();
 </script>
 </body>
 </html>
