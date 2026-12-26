@@ -1,401 +1,133 @@
-(function () {
-  "use strict";
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="day" translate="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google" content="notranslate" />
+  <title>BiteWise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=20261226" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#plan" data-nav="plan">
+      <span class="logo-box">
+        <img id="brandLogo" src="./1798277630914.png" alt="BiteWise" decoding="async" />
+        <span class="logo-fallback" id="logoFallback" hidden>BiteWise</span>
+      </span>
+      <span class="brand-sub" data-i18n="tagline">اختر بذكاء، ووفر أكثر.</span>
+    </a>
 
-  const STORAGE_KEY = "bitewise_safe_v1";
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Theme">
+        <button type="button" data-theme-mode="auto" data-i18n="themeAuto">تلقائي</button>
+        <button type="button" data-theme-mode="day" data-i18n="themeDay">نهار</button>
+        <button type="button" data-theme-mode="night" data-i18n="themeNight">ليل</button>
+      </div>
+      <button type="button" class="btn" id="btnLang" aria-label="Switch Language">EN</button>
+      <button type="button" class="btn" id="btnReset" data-i18n="resetBtn">إعادة ضبط</button>
+    </div>
+  </header>
 
-  const DEFAULT_DATA = {
-    lang: "ar",
-    themeMode: "day",
-    activeTab: "plan",
-    articleCat: "all",
-    budget: 350,
-    tickerPaused: false,
-    tickerIndex: 0,
-    inventory: [
-      { id: "1", name: "حليب طازج", days: 2, cost: 8 },
-      { id: "2", name: "صدور دجاج", days: 4, cost: 26 },
-      { id: "3", name: "خيار وطماطم", days: 1, cost: 7 }
-    ],
-    shopping: [
-      { id: "s1", name: "شوفان", done: false },
-      { id: "s2", name: "عدس أحمر", done: false }
-    ]
-  };
+  <main class="wrap">
+    <section class="glass-card ticker" id="tickerCard" aria-live="polite" aria-label="Tips ticker">
+      <div class="ticker-main">
+        <span class="badge" id="tickerTag"></span>
+        <strong id="tickerTitle"></strong>
+        <span class="muted" id="tickerBody"></span>
+      </div>
+      <div class="ticker-actions">
+        <button type="button" class="btn" id="tickerPrev" data-i18n="prev">السابق</button>
+        <button type="button" class="btn" id="tickerToggle" data-i18n="pause">إيقاف</button>
+        <button type="button" class="btn" id="tickerNext" data-i18n="next">التالي</button>
+      </div>
+    </section>
 
-  const TICKERS = [
-    { tag: "توفير", title: "قاعدة FIFO", body: "استخدم الأقدم أولاً لتقليل الهدر." },
-    { tag: "صحة", title: "البقوليات", body: "العدس والحمص خيار ممتاز للسعر والألياف." },
-    { tag: "تخطيط", title: "قائمة ثابتة", body: "التزم بقائمتك لتفادي الشراء العشوائي." }
-  ];
+    <nav class="nav-tabs" id="navTabs" aria-label="Sections">
+      <button type="button" class="btn active" data-nav="plan" data-i18n="tabs.plan">الميزانية والتخطيط</button>
+      <button type="button" class="btn" data-nav="inventory" data-i18n="tabs.inventory">المخزون والصلاحية</button>
+      <button type="button" class="btn" data-nav="recipes" data-i18n="tabs.recipes">الوصفات والمكونات</button>
+      <button type="button" class="btn" data-nav="compare" data-i18n="tabs.compare">صحي VS اقتصادي</button>
+      <button type="button" class="btn" data-nav="shopping" data-i18n="tabs.shopping">قائمة التسوق</button>
+      <button type="button" class="btn" data-nav="articles" data-i18n="tabs.articles">المقالات والنصائح</button>
+    </nav>
 
-  const RECIPES = [
-    { title: "أرز ودجاج اقتصادي", items: ["أرز", "صدور دجاج", "خيار وطماطم"] },
-    { title: "فطور شوفان سريع", items: ["شوفان", "حليب طازج"] }
-  ];
+    <section class="section active" id="sec-plan">
+      <div class="layout-grid">
+        <div class="glass-card">
+          <h2 data-i18n="hPlan">الميزانية الأسبوعية وخطة الوجبات</h2>
+          <p class="muted" id="budgetSummary"></p>
+          <div class="form-row">
+            <input type="number" id="budgetInput" min="50" step="10" inputmode="decimal" data-i18n-ph="budgetPh" />
+            <button type="button" class="btn primary" id="saveBudgetBtn" data-i18n="saveBudget">حفظ الميزانية</button>
+          </div>
+          <div id="planList" class="stack"></div>
+        </div>
+        <div class="glass-card">
+          <h3 data-i18n="hUrgent">تنبيهات الصلاحية داخل الموقع</h3>
+          <p class="muted" data-i18n="urgentHint">أولوية الاستخدام للأصناف الأقرب انتهاءً.</p>
+          <div id="urgentPreview" class="stack"></div>
+        </div>
+      </div>
+    </section>
 
-  const COMPARE = [
-    { healthy: "خبز حبوب كاملة", budget: "خبز أبيض عادي" },
-    { healthy: "عدس وحمص مجفف", budget: "لحوم مصنعة جاهزة" }
-  ];
+    <section class="section" id="sec-inventory">
+      <div class="glass-card">
+        <h2 data-i18n="hInventory">إدارة المخزون وتواريخ الصلاحية</h2>
+        <form id="invForm" class="form-row">
+          <input type="text" id="invName" required data-i18n-ph="invNamePh" />
+          <input type="number" id="invDays" min="0" max="365" inputmode="numeric" required data-i18n-ph="invDaysPh" />
+          <input type="number" id="invCost" min="0" step="0.5" inputmode="decimal" required data-i18n-ph="invCostPh" />
+          <button type="submit" class="btn primary" data-i18n="addInv">إضافة للمخزون</button>
+        </form>
+        <div id="invList" class="stack"></div>
+      </div>
+    </section>
 
-  const ARTICLES = [
-    { cat: "nutrition", title: "توازن الطبق", body: "نصف خضار، ربع بروتين، ربع نشويات." },
-    { cat: "diabetes", title: "السكري والوجبات", body: "أضف الألياف لتقليل ارتفاع السكر." },
-    { cat: "child", title: "وجبات الأطفال", body: "فواكه ولبن بدلاً من العصائر المحلاة." },
-    { cat: "waste", title: "تقليل الهدر", body: "قسّم الفائض واكتب التاريخ عليه." }
-  ];
+    <section class="section" id="sec-recipes">
+      <div class="glass-card">
+        <h2 data-i18n="hRecipes">الوصفات والمكونات</h2>
+        <div id="recipesList" class="cards-grid"></div>
+      </div>
+    </section>
 
-  function cloneDefault() {
-    return JSON.parse(JSON.stringify(DEFAULT_DATA));
-  }
+    <section class="section" id="sec-compare">
+      <div class="glass-card">
+        <h2 data-i18n="hCompare">مقارنة الخيارات الصحية والاقتصادية</h2>
+        <div id="compareList" class="cards-grid"></div>
+      </div>
+    </section>
 
-  let state = cloneDefault();
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      state = Object.assign(cloneDefault(), parsed);
-      if (!Array.isArray(state.inventory)) state.inventory = cloneDefault().inventory;
-      if (!Array.isArray(state.shopping)) state.shopping = cloneDefault().shopping;
-    }
-  } catch (_) {}
+    <section class="section" id="sec-shopping">
+      <div class="glass-card">
+        <h2 data-i18n="hShopping">قائمة التسوق الذكية</h2>
+        <form id="shopForm" class="form-row">
+          <input type="text" id="shopInput" data-i18n-ph="shopPh" />
+          <button type="submit" class="btn primary" id="addShopBtn" data-i18n="addShop">إضافة</button>
+          <button type="button" class="btn" id="clearDoneShopBtn" data-i18n="clearDone">حذف المكتمل</button>
+        </form>
+        <div id="shopList" class="stack"></div>
+      </div>
+    </section>
 
-  function save() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch (_) {}
-  }
+    <section class="section" id="sec-articles">
+      <div class="glass-card">
+        <h2 data-i18n="hArticles">المقالات والنصائح التثقيفية</h2>
+        <div class="form-row" id="articleFilters">
+          <button type="button" class="btn active" data-cat="all" data-i18n="cats.all">الكل</button>
+          <button type="button" class="btn" data-cat="nutrition" data-i18n="cats.nutrition">التغذية</button>
+          <button type="button" class="btn" data-cat="diabetes" data-i18n="cats.diabetes">السكري</button>
+          <button type="button" class="btn" data-cat="child" data-i18n="cats.child">الطفل</button>
+          <button type="button" class="btn" data-cat="waste" data-i18n="cats.waste">تقليل الهدر</button>
+        </div>
+        <div id="articlesList" class="cards-grid"></div>
+      </div>
+    </section>
+  </main>
 
-  function byId(id) {
-    return document.getElementById(id);
-  }
-
-  function toast(msg) {
-    const el = byId("toast");
-    if (!el) return;
-    el.textContent = msg;
-    el.classList.add("show");
-    clearTimeout(toast._t);
-    toast._t = setTimeout(() => el.classList.remove("show"), 2000);
-  }
-
-  function applyTheme() {
-    let mode = state.themeMode;
-    if (mode === "auto") {
-      mode = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "day";
-    }
-    document.documentElement.setAttribute("data-theme", mode);
-    document.documentElement.setAttribute("lang", state.lang);
-    document.documentElement.setAttribute("dir", state.lang === "ar" ? "rtl" : "ltr");
-
-    document.querySelectorAll("[data-theme-mode]").forEach((btn) => {
-      btn.classList.toggle("active", btn.getAttribute("data-theme-mode") === state.themeMode);
-    });
-    const langBtn = byId("btnLang");
-    if (langBtn) langBtn.textContent = state.lang === "ar" ? "EN" : "AR";
-  }
-
-  function setTab(name) {
-    state.activeTab = name;
-    save();
-    document.querySelectorAll("#navTabs [data-nav]").forEach((btn) => {
-      btn.classList.toggle("active", btn.getAttribute("data-nav") === name);
-    });
-    document.querySelectorAll(".section").forEach((sec) => {
-      sec.classList.toggle("active", sec.id === "sec-" + name);
-    });
-  }
-
-  function renderTicker() {
-    const item = TICKERS[state.tickerIndex % TICKERS.length];
-    if (byId("tickerTag")) byId("tickerTag").textContent = item.tag;
-    if (byId("tickerTitle")) byId("tickerTitle").textContent = item.title;
-    if (byId("tickerBody")) byId("tickerBody").textContent = item.body;
-    if (byId("tickerToggle")) byId("tickerToggle").textContent = state.tickerPaused ? "تشغيل" : "إيقاف";
-  }
-
-  function renderPlan() {
-    const total = state.inventory.reduce((s, x) => s + (Number(x.cost) || 0), 0);
-    const rem = (Number(state.budget) || 0) - total;
-    if (byId("budgetInput")) byId("budgetInput").value = state.budget;
-    if (byId("budgetSummary")) {
-      byId("budgetSummary").textContent =
-        "الميزانية: " + state.budget + " | المخزون: " + total.toFixed(1) + " | المتبقي: " + rem.toFixed(1);
-    }
-
-    const planList = byId("planList");
-    if (planList) {
-      planList.innerHTML = "";
-      [
-        { d: "السبت - الأحد", m: "أرز ودجاج وسلطة (75)" },
-        { d: "الإثنين - الأربعاء", m: "شوربة عدس وخبز كامل (45)" },
-        { d: "الخميس - الجمعة", m: "شوفان وبيض وفواكه (40)" }
-      ].forEach((row) => {
-        const div = document.createElement("div");
-        div.className = "item-row";
-        div.innerHTML = "<strong>" + row.d + "</strong><span>" + row.m + "</span>";
-        planList.appendChild(div);
-      });
-    }
-
-    const urgent = byId("urgentPreview");
-    if (urgent) {
-      urgent.innerHTML = "";
-      const list = state.inventory.filter((x) => Number(x.days) <= 3).sort((a, b) => a.days - b.days);
-      if (!list.length) {
-        urgent.innerHTML = '<p class="muted">لا توجد أصناف عاجلة.</p>';
-      } else {
-        list.forEach((x) => {
-          const div = document.createElement("div");
-          div.className = "item-row";
-          div.innerHTML = '<strong>' + x.name + '</strong><span class="badge danger">' + x.days + " أيام</span>";
-          urgent.appendChild(div);
-        });
-      }
-    }
-  }
-
-  function renderInventory() {
-    const box = byId("invList");
-    if (!box) return;
-    box.innerHTML = "";
-    state.inventory.forEach((item) => {
-      const row = document.createElement("div");
-      row.className = "item-row";
-      row.innerHTML =
-        '<div class="item-meta"><strong>' + item.name + '</strong>' +
-        '<span class="badge">' + item.days + " أيام</span>" +
-        '<span class="badge">' + item.cost + "</span></div>";
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "btn danger";
-      btn.textContent = "حذف";
-      btn.onclick = function () {
-        state.inventory = state.inventory.filter((x) => x.id !== item.id);
-        save();
-        renderAll();
-      };
-      row.appendChild(btn);
-      box.appendChild(row);
-    });
-  }
-
-  function renderRecipes() {
-    const box = byId("recipesList");
-    if (!box) return;
-    box.innerHTML = "";
-    RECIPES.forEach((r) => {
-      const card = document.createElement("div");
-      card.className = "mini-card";
-      card.innerHTML = "<strong>" + r.title + '</strong><p class="muted">' + r.items.join(" • ") + "</p>";
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "btn";
-      btn.textContent = "إضافة للتسوق";
-      btn.onclick = function () {
-        r.items.forEach((name) => state.shopping.unshift({ id: String(Date.now() + Math.random()), name: name, done: false }));
-        save();
-        renderShopping();
-        toast("تمت الإضافة");
-      };
-      card.appendChild(btn);
-      box.appendChild(card);
-    });
-  }
-
-  function renderCompare() {
-    const box = byId("compareList");
-    if (!box) return;
-    box.innerHTML = "";
-    COMPARE.forEach((c) => {
-      const card = document.createElement("div");
-      card.className = "mini-card";
-      card.innerHTML =
-        '<div class="compare-pair">' +
-        '<div class="compare-box"><span class="badge">صحي</span><div>' + c.healthy + "</div></div>" +
-        '<div class="compare-box"><span class="badge warn">اقتصادي</span><div>' + c.budget + "</div></div></div>";
-      box.appendChild(card);
-    });
-  }
-
-  function renderShopping() {
-    const box = byId("shopList");
-    if (!box) return;
-    box.innerHTML = "";
-    state.shopping.forEach((item) => {
-      const row = document.createElement("div");
-      row.className = "item-row";
-      const label = document.createElement("label");
-      label.className = "check-label";
-      const cb = document.createElement("input");
-      cb.type = "checkbox";
-      cb.checked = !!item.done;
-      cb.onchange = function () {
-        item.done = cb.checked;
-        save();
-        renderShopping();
-      };
-      const span = document.createElement("span");
-      span.textContent = item.name;
-      if (item.done) span.className = "done";
-      label.appendChild(cb);
-      label.appendChild(span);
-
-      const del = document.createElement("button");
-      del.type = "button";
-      del.className = "btn danger";
-      del.textContent = "حذف";
-      del.onclick = function () {
-        state.shopping = state.shopping.filter((x) => x.id !== item.id);
-        save();
-        renderShopping();
-      };
-      row.appendChild(label);
-      row.appendChild(del);
-      box.appendChild(row);
-    });
-  }
-
-  function renderArticles() {
-    const box = byId("articlesList");
-    if (!box) return;
-    document.querySelectorAll("#articleFilters [data-cat]").forEach((btn) => {
-      btn.classList.toggle("active", btn.getAttribute("data-cat") === state.articleCat);
-    });
-    box.innerHTML = "";
-    const list = state.articleCat === "all" ? ARTICLES : ARTICLES.filter((a) => a.cat === state.articleCat);
-    list.forEach((a) => {
-      const card = document.createElement("div");
-      card.className = "mini-card";
-      card.innerHTML = '<span class="badge">' + a.cat + "</span><strong>" + a.title + '</strong><p class="muted">' + a.body + "</p>";
-      box.appendChild(card);
-    });
-  }
-
-  function renderAll() {
-    applyTheme();
-    renderTicker();
-    renderPlan();
-    renderInventory();
-    renderRecipes();
-    renderCompare();
-    renderShopping();
-    renderArticles();
-  }
-
-  document.addEventListener("DOMContentLoaded", function () {
-    const logo = byId("brandLogo");
-    if (logo && byId("logoFallback")) {
-      logo.onerror = function () {
-        logo.hidden = true;
-        byId("logoFallback").hidden = false;
-      };
-    }
-
-    document.querySelectorAll("[data-theme-mode]").forEach((btn) => {
-      btn.onclick = function () {
-        state.themeMode = btn.getAttribute("data-theme-mode");
-        save();
-        applyTheme();
-      };
-    });
-
-    if (byId("btnLang")) {
-      byId("btnLang").onclick = function () {
-        state.lang = state.lang === "ar" ? "en" : "ar";
-        save();
-        applyTheme();
-      };
-    }
-
-    if (byId("btnReset")) {
-      byId("btnReset").onclick = function () {
-        state = cloneDefault();
-        save();
-        setTab("plan");
-        renderAll();
-        toast("تمت إعادة الضبط");
-      };
-    }
-
-    if (byId("navTabs")) {
-      byId("navTabs").onclick = function (e) {
-        const btn = e.target.closest("[data-nav]");
-        if (btn) setTab(btn.getAttribute("data-nav"));
-      };
-    }
-
-    if (byId("tickerPrev")) byId("tickerPrev").onclick = () => { state.tickerIndex = (state.tickerIndex - 1 + TICKERS.length) % TICKERS.length; renderTicker(); };
-    if (byId("tickerNext")) byId("tickerNext").onclick = () => { state.tickerIndex = (state.tickerIndex + 1) % TICKERS.length; renderTicker(); };
-    if (byId("tickerToggle")) byId("tickerToggle").onclick = () => { state.tickerPaused = !state.tickerPaused; save(); renderTicker(); };
-
-    if (byId("saveBudgetBtn")) {
-      byId("saveBudgetBtn").onclick = function () {
-        const v = Number(byId("budgetInput").value);
-        if (v >= 50) {
-          state.budget = v;
-          save();
-          renderPlan();
-          toast("تم حفظ الميزانية");
-        }
-      };
-    }
-
-    if (byId("invForm")) {
-      byId("invForm").onsubmit = function (e) {
-        e.preventDefault();
-        const name = byId("invName").value.trim();
-        const days = Number(byId("invDays").value);
-        const cost = Number(byId("invCost").value);
-        if (!name) return;
-        state.inventory.push({ id: String(Date.now()), name: name, days: days || 0, cost: cost || 0 });
-        save();
-        e.target.reset();
-        renderAll();
-        toast("تمت الإضافة");
-      };
-    }
-
-    if (byId("addShopBtn")) {
-      byId("addShopBtn").onclick = function () {
-        const input = byId("shopInput");
-        const name = input && input.value.trim();
-        if (!name) return;
-        state.shopping.unshift({ id: String(Date.now()), name: name, done: false });
-        input.value = "";
-        save();
-        renderShopping();
-        toast("تمت الإضافة");
-      };
-    }
-
-    if (byId("clearDoneShopBtn")) {
-      byId("clearDoneShopBtn").onclick = function () {
-        state.shopping = state.shopping.filter((x) => !x.done);
-        save();
-        renderShopping();
-      };
-    }
-
-    if (byId("articleFilters")) {
-      byId("articleFilters").onclick = function (e) {
-        const btn = e.target.closest("[data-cat]");
-        if (btn) {
-          state.articleCat = btn.getAttribute("data-cat");
-          save();
-          renderArticles();
-        }
-      };
-    }
-
-    setTab(state.activeTab || "plan");
-    renderAll();
-
-    setInterval(function () {
-      if (!state.tickerPaused) {
-        state.tickerIndex = (state.tickerIndex + 1) % TICKERS.length;
-        renderTicker();
-      }
-    }, 5500);
-  });
-})();
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js?v=20261226" defer></script>
+</body>
+</html>
