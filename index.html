@@ -1,893 +1,133 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="day">
+<html lang="ar" dir="rtl" data-theme="day" translate="no">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BiteWise — اختر بذكاء، ووفر أكثر.</title>
+  <meta name="google" content="notranslate" />
+  <title>BiteWise</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
-      --radius: 22px;
-      --accent: #ea580c;
-      --accent-2: #0f766e;
-      --ok: #15803d;
-      --warn: #b45309;
-      --danger: #b91c1c;
-    }
-
-    html[data-theme="day"] {
-      --bg-1: #fff7ed;
-      --bg-2: #f0fdfa;
-      --bg-3: #fef3c7;
-      --ink: #0f172a;
-      --muted: #475569;
-      --glass: rgba(255, 255, 255, 0.72);
-      --glass-strong: rgba(255, 255, 255, 0.92);
-      --border: rgba(15, 23, 42, 0.12);
-      --shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
-      --shine: linear-gradient(135deg, rgba(255,255,255,0.65), rgba(255,255,255,0.08));
-      --logo-capsule: rgba(255, 255, 255, 0.94);
-    }
-
-    html[data-theme="night"] {
-      --bg-1: #090d16;
-      --bg-2: #0f172a;
-      --bg-3: #132238;
-      --ink: #f8fafc;
-      --muted: #94a3b8;
-      --glass: rgba(15, 23, 42, 0.68);
-      --glass-strong: rgba(30, 41, 59, 0.92);
-      --border: rgba(248, 250, 252, 0.14);
-      --shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
-      --shine: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.01));
-      --logo-capsule: rgba(248, 250, 252, 0.96);
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      color: var(--ink);
-      font-family: "Cairo", "Plus Jakarta Sans", system-ui, sans-serif;
-      background:
-        radial-gradient(circle at 12% 10%, var(--bg-3), transparent 42%),
-        radial-gradient(circle at 88% 18%, var(--bg-2), transparent 46%),
-        linear-gradient(160deg, var(--bg-1), var(--bg-2));
-      transition: background 0.35s var(--ease), color 0.25s var(--ease);
-    }
-
-    html[dir="ltr"] body {
-      font-family: "Plus Jakarta Sans", "Cairo", system-ui, sans-serif;
-    }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 18px;
-      background: var(--glass);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: var(--ink);
-    }
-
-    .logo-box {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 6px 12px;
-      border-radius: 16px;
-      background: var(--logo-capsule);
-      border: 1px solid var(--border);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
-    }
-
-    .logo-box img {
-      height: 40px;
-      width: auto;
-      display: block;
-      object-fit: contain;
-    }
-
-    .brand-sub {
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .seg {
-      display: inline-flex;
-      padding: 3px;
-      border-radius: 999px;
-      background: var(--glass-strong);
-      border: 1px solid var(--border);
-    }
-
-    .seg button, .btn {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--glass-strong);
-      color: var(--ink);
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.86rem;
-      padding: 8px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: transform 0.2s var(--ease), background 0.2s var(--ease), color 0.2s var(--ease);
-    }
-
-    .seg button { border-color: transparent; background: transparent; }
-    .seg button.active, .btn.active, .btn.primary {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: transparent;
-    }
-
-    .btn:hover, .seg button:hover { transform: translateY(-1px); }
-
-    .wrap {
-      max-width: 1180px;
-      margin: 22px auto 48px;
-      padding: 0 16px;
-    }
-
-    .glass-card {
-      position: relative;
-      overflow: hidden;
-      background: var(--glass);
-      backdrop-filter: blur(16px) saturate(135%);
-      -webkit-backdrop-filter: blur(16px) saturate(135%);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 18px;
-      margin-bottom: 16px;
-    }
-
-    .glass-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: var(--shine);
-      pointer-events: none;
-    }
-
-    .glass-card > * { position: relative; }
-
-    .ticker {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      border-inline-start: 5px solid var(--accent);
-    }
-
-    .ticker-main {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      flex: 1 1 520px;
-    }
-
-    .nav-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-
-    .section { display: none; }
-    .section.active { display: block; animation: fadeIn 0.28s var(--ease); }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .layout-grid {
-      display: grid;
-      grid-template-columns: 1.45fr 1fr;
-      gap: 16px;
-    }
-
-    @media (max-width: 860px) {
-      .layout-grid { grid-template-columns: 1fr; }
-    }
-
-    .row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .row:last-child { border-bottom: 0; }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      background: rgba(234, 88, 12, 0.14);
-      color: var(--accent);
-    }
-
-    .b-ok { background: rgba(21, 128, 61, 0.16); color: var(--ok); }
-    .b-warn { background: rgba(180, 83, 9, 0.16); color: var(--warn); }
-    .b-danger { background: rgba(185, 28, 28, 0.16); color: var(--danger); }
-
-    input, select {
-      background: var(--glass-strong);
-      color: var(--ink);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 9px 12px;
-      font-family: inherit;
-      font-size: 0.92rem;
-    }
-
-    .muted { color: var(--muted); }
-    .done { text-decoration: line-through; opacity: 0.6; }
-
-    .toast {
-      position: fixed;
-      bottom: 18px;
-      inset-inline-start: 50%;
-      transform: translateX(-50%) translateY(16px);
-      opacity: 0;
-      z-index: 60;
-      background: var(--glass-strong);
-      color: var(--ink);
-      border: 1px solid var(--border);
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-weight: 700;
-      pointer-events: none;
-      transition: all 0.25s var(--ease);
-    }
-
-    html[dir="ltr"] .toast { transform: translateX(-50%) translateY(16px); }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-  </style>
+  <link rel="stylesheet" href="./styles.css?v=20261226" />
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="#plan" data-nav="plan">
       <span class="logo-box">
-        <img src="./1798277630914.png" alt="BiteWise" onerror="this.style.display='none'" />
+        <img id="brandLogo" src="./1798277630914.png" alt="BiteWise" decoding="async" />
+        <span class="logo-fallback" id="logoFallback" hidden>BiteWise</span>
       </span>
-      <span class="brand-sub" id="brandTagline">اختر بذكاء، ووفر أكثر.</span>
+      <span class="brand-sub" data-i18n="tagline">اختر بذكاء، ووفر أكثر.</span>
     </a>
 
     <div class="controls">
       <div class="seg" role="group" aria-label="Theme">
-        <button type="button" data-theme-mode="auto" id="themeAuto">تلقائي</button>
-        <button type="button" data-theme-mode="day" id="themeDay">نهار</button>
-        <button type="button" data-theme-mode="night" id="themeNight">ليل</button>
+        <button type="button" data-theme-mode="auto" data-i18n="themeAuto">تلقائي</button>
+        <button type="button" data-theme-mode="day" data-i18n="themeDay">نهار</button>
+        <button type="button" data-theme-mode="night" data-i18n="themeNight">ليل</button>
       </div>
       <button type="button" class="btn" id="btnLang">EN</button>
-      <button type="button" class="btn" id="btnReset">إعادة ضبط</button>
+      <button type="button" class="btn" id="btnReset" data-i18n="resetBtn">إعادة ضبط</button>
     </div>
   </header>
 
   <main class="wrap">
-    <section class="glass-card ticker" id="tickerCard">
+    <section class="glass-card ticker" id="tickerCard" aria-live="polite">
       <div class="ticker-main">
-        <span class="badge" id="tickerTag">التغذية</span>
+        <span class="badge" id="tickerTag"></span>
         <strong id="tickerTitle"></strong>
         <span class="muted" id="tickerBody"></span>
       </div>
-      <div style="display:flex; gap:6px;">
-        <button type="button" class="btn" id="tickerPrev">السابق</button>
-        <button type="button" class="btn" id="tickerToggle">إيقاف</button>
-        <button type="button" class="btn" id="tickerNext">التالي</button>
+      <div class="ticker-actions">
+        <button type="button" class="btn" id="tickerPrev" data-i18n="prev">السابق</button>
+        <button type="button" class="btn" id="tickerToggle" data-i18n="pause">إيقاف</button>
+        <button type="button" class="btn" id="tickerNext" data-i18n="next">التالي</button>
       </div>
     </section>
 
     <nav class="nav-tabs" id="navTabs">
-      <button type="button" class="btn active" data-nav="plan" id="tabPlan">الميزانية والتخطيط</button>
-      <button type="button" class="btn" data-nav="inventory" id="tabInventory">المخزون والصلاحية</button>
-      <button type="button" class="btn" data-nav="recipes" id="tabRecipes">الوصفات والمكونات</button>
-      <button type="button" class="btn" data-nav="compare" id="tabCompare">صحي VS اقتصادي</button>
-      <button type="button" class="btn" data-nav="shopping" id="tabShopping">قائمة التسوق</button>
-      <button type="button" class="btn" data-nav="articles" id="tabArticles">المقالات والنصائح</button>
+      <button type="button" class="btn active" data-nav="plan" data-i18n="tabs.plan">الميزانية والتخطيط</button>
+      <button type="button" class="btn" data-nav="inventory" data-i18n="tabs.inventory">المخزون والصلاحية</button>
+      <button type="button" class="btn" data-nav="recipes" data-i18n="tabs.recipes">الوصفات والمكونات</button>
+      <button type="button" class="btn" data-nav="compare" data-i18n="tabs.compare">صحي VS اقتصادي</button>
+      <button type="button" class="btn" data-nav="shopping" data-i18n="tabs.shopping">قائمة التسوق</button>
+      <button type="button" class="btn" data-nav="articles" data-i18n="tabs.articles">المقالات والنصائح</button>
     </nav>
 
-    <!-- 1. الميزانية والتخطيط -->
     <section class="section active" id="sec-plan">
       <div class="layout-grid">
         <div class="glass-card">
-          <h2 id="hPlan">الميزانية الأسبوعية وخطة الوجبات</h2>
+          <h2 data-i18n="hPlan">الميزانية الأسبوعية وخطة الوجبات</h2>
           <p class="muted" id="budgetSummary"></p>
-          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
-            <input type="number" id="budgetInput" min="50" step="10" />
-            <button type="button" class="btn primary" id="saveBudgetBtn">حفظ الميزانية</button>
+          <div class="form-row">
+            <input type="number" id="budgetInput" min="50" step="10" data-i18n-ph="budgetPh" />
+            <button type="button" class="btn primary" id="saveBudgetBtn" data-i18n="saveBudget">حفظ الميزانية</button>
           </div>
           <div id="planList"></div>
         </div>
         <div class="glass-card">
-          <h3 id="hUrgent">تنبيهات الصلاحية داخل الموقع</h3>
-          <p class="muted" id="urgentHint">أولوية الاستخدام للأصناف الأقرب انتهاءً.</p>
+          <h3 data-i18n="hUrgent">تنبيهات الصلاحية داخل الموقع</h3>
+          <p class="muted" data-i18n="urgentHint">أولوية الاستخدام للأصناف الأقرب انتهاءً.</p>
           <div id="urgentPreview"></div>
         </div>
       </div>
     </section>
 
-    <!-- 2. المخزون والصلاحية -->
     <section class="section" id="sec-inventory">
       <div class="glass-card">
-        <h2 id="hInventory">إدارة المخزون وتواريخ الصلاحية</h2>
-        <form id="invForm" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
-          <input type="text" id="invName" required />
-          <input type="number" id="invDays" min="0" max="365" required style="width:120px;" />
-          <input type="number" id="invCost" min="0" step="0.5" required style="width:120px;" />
-          <button type="submit" class="btn primary" id="addInvBtn">إضافة للمخزون</button>
+        <h2 data-i18n="hInventory">إدارة المخزون وتواريخ الصلاحية</h2>
+        <form id="invForm" class="form-row">
+          <input type="text" id="invName" required data-i18n-ph="invNamePh" />
+          <input type="number" id="invDays" min="0" max="365" required data-i18n-ph="invDaysPh" />
+          <input type="number" id="invCost" min="0" step="0.5" required data-i18n-ph="invCostPh" />
+          <button type="submit" class="btn primary" data-i18n="addInv">إضافة للمخزون</button>
         </form>
         <div id="invList"></div>
       </div>
     </section>
 
-    <!-- 3. الوصفات والمكونات -->
     <section class="section" id="sec-recipes">
       <div class="glass-card">
-        <h2 id="hRecipes">الوصفات والمكونات</h2>
+        <h2 data-i18n="hRecipes">الوصفات والمكونات</h2>
         <div id="recipesList"></div>
       </div>
     </section>
 
-    <!-- 4. صحي VS اقتصادي -->
     <section class="section" id="sec-compare">
       <div class="glass-card">
-        <h2 id="hCompare">مقارنة الخيارات الصحية والاقتصادية</h2>
+        <h2 data-i18n="hCompare">مقارنة الخيارات الصحية والاقتصادية</h2>
         <div id="compareList"></div>
       </div>
     </section>
 
-    <!-- 5. قائمة التسوق -->
     <section class="section" id="sec-shopping">
       <div class="glass-card">
-        <h2 id="hShopping">قائمة التسوق الذكية</h2>
-        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
-          <input type="text" id="shopInput" style="flex:1; min-width:200px;" />
-          <button type="button" class="btn primary" id="addShopBtn">إضافة</button>
-          <button type="button" class="btn" id="clearDoneShopBtn">حذف المكتمل</button>
+        <h2 data-i18n="hShopping">قائمة التسوق الذكية</h2>
+        <div class="form-row">
+          <input type="text" id="shopInput" data-i18n-ph="shopPh" />
+          <button type="button" class="btn primary" id="addShopBtn" data-i18n="addShop">إضافة</button>
+          <button type="button" class="btn" id="clearDoneShopBtn" data-i18n="clearDone">حذف المكتمل</button>
         </div>
         <div id="shopList"></div>
       </div>
     </section>
 
-    <!-- 6. المقالات والنصائح -->
     <section class="section" id="sec-articles">
       <div class="glass-card">
-        <h2 id="hArticles">المقالات والنصائح التثقيفية</h2>
-        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;" id="articleFilters">
-          <button type="button" class="btn active" data-cat="all" id="catAll">الكل</button>
-          <button type="button" class="btn" data-cat="nutrition" id="catNutrition">التغذية</button>
-          <button type="button" class="btn" data-cat="diabetes" id="catDiabetes">السكري</button>
-          <button type="button" class="btn" data-cat="child" id="catChild">الطفل</button>
-          <button type="button" class="btn" data-cat="waste" id="catWaste">تقليل الهدر</button>
+        <h2 data-i18n="hArticles">المقالات والنصائح التثقيفية</h2>
+        <div class="form-row" id="articleFilters">
+          <button type="button" class="btn active" data-cat="all" data-i18n="cats.all">الكل</button>
+          <button type="button" class="btn" data-cat="nutrition" data-i18n="cats.nutrition">التغذية</button>
+          <button type="button" class="btn" data-cat="diabetes" data-i18n="cats.diabetes">السكري</button>
+          <button type="button" class="btn" data-cat="child" data-i18n="cats.child">الطفل</button>
+          <button type="button" class="btn" data-cat="waste" data-i18n="cats.waste">تقليل الهدر</button>
         </div>
         <div id="articlesList"></div>
       </div>
     </section>
   </main>
 
-  <div class="toast" id="toast"></div>
-
-  <script>
-    const STORAGE_KEY = "bitewise_state_v2";
-    const LANG_KEY = "bitewise_lang_v2";
-    const THEME_KEY = "bitewise_theme_v2";
-    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-
-    const I18N = {
-      ar: {
-        tagline: "اختر بذكاء، ووفر أكثر.",
-        langBtn: "EN",
-        resetBtn: "إعادة ضبط",
-        themeAuto: "تلقائي",
-        themeDay: "نهار",
-        themeNight: "ليل",
-        prev: "السابق",
-        next: "التالي",
-        pause: "إيقاف",
-        resume: "تشغيل",
-        tabs: {
-          plan: "الميزانية والتخطيط",
-          inventory: "المخزون والصلاحية",
-          recipes: "الوصفات والمكونات",
-          compare: "صحي VS اقتصادي",
-          shopping: "قائمة التسوق",
-          articles: "المقالات والنصائح"
-        },
-        hPlan: "الميزانية الأسبوعية وخطة الوجبات",
-        budgetSummary: (left, budget) => `المتبقي: ${left.toFixed(0)} ر.س من ${budget.toFixed(0)} ر.س`,
-        budgetPh: "ميزانية الأسبوع (ر.س)",
-        saveBudget: "حفظ الميزانية",
-        hUrgent: "تنبيهات الصلاحية داخل الموقع",
-        urgentHint: "أولوية الاستخدام للأصناف الأقرب انتهاءً.",
-        hInventory: "إدارة المخزون وتواريخ الصلاحية",
-        invNamePh: "اسم الصنف (مثال: لبن طازج)",
-        invDaysPh: "أيام الصلاحية",
-        invCostPh: "التكلفة (ر.س)",
-        addInv: "إضافة للمخزون",
-        hRecipes: "الوصفات والمكونات",
-        hCompare: "مقارنة الخيارات الصحية والاقتصادية",
-        hShopping: "قائمة التسوق الذكية",
-        shopPh: "أضف غرضاً للقائمة...",
-        addShop: "إضافة",
-        clearDone: "حذف المكتمل",
-        hArticles: "المقالات والنصائح التثقيفية",
-        cats: { all: "الكل", nutrition: "التغذية", diabetes: "السكري", child: "الطفل", waste: "تقليل الهدر" },
-        urgentLbl: "عاجل",
-        soonLbl: "قريب",
-        okLbl: "آمن",
-        daysLeft: (d) => `${d} يوم متبقٍ`,
-        useBtn: "استخدام",
-        deleteBtn: "حذف",
-        addToPlan: "إضافة للخطة",
-        addMissing: "نقل النواقص للتسوق",
-        healthyLbl: "صحي",
-        budgetLbl: "اقتصادي",
-        emptyShop: "قائمة التسوق فارغة حالياً.",
-        savedBudget: "تم حفظ الميزانية الأسبوعية.",
-        addedInv: "تمت إضافة الصنف إلى المخزون.",
-        usedInv: "تم تسجيل استخدام الصنف وتقليل الهدر.",
-        addedPlan: "تمت إضافة الوصفة إلى خطة الأسبوع.",
-        removedPlan: "تم حذف الوجبة من الخطة.",
-        addedShop: "تمت الإضافة إلى قائمة التسوق.",
-        clearedShop: "تم حذف العناصر المكتملة.",
-        resetDone: "تمت إعادة الضبط إلى البيانات الافتراضية.",
-        currency: "ر.س"
-      },
-      en: {
-        tagline: "Choose Smart. Save More.",
-        langBtn: "عربي",
-        resetBtn: "Reset",
-        themeAuto: "Auto",
-        themeDay: "Day",
-        themeNight: "Night",
-        prev: "Prev",
-        next: "Next",
-        pause: "Pause",
-        resume: "Play",
-        tabs: {
-          plan: "Budget & Planner",
-          inventory: "Inventory & Expiry",
-          recipes: "Recipes & Pantry",
-          compare: "Healthy VS Budget",
-          shopping: "Shopping List",
-          articles: "Guides & Tips"
-        },
-        hPlan: "Weekly Budget & Meal Plan",
-        budgetSummary: (left, budget) => `Remaining: SAR ${left.toFixed(0)} of SAR ${budget.toFixed(0)}`,
-        budgetPh: "Weekly budget (SAR)",
-        saveBudget: "Save Budget",
-        hUrgent: "On-Site Expiry Alerts",
-        urgentHint: "Prioritize items expiring soonest.",
-        hInventory: "Inventory & Expiration Tracker",
-        invNamePh: "Item name (e.g. Fresh Milk)",
-        invDaysPh: "Days left",
-        invCostPh: "Cost (SAR)",
-        addInv: "Add to Inventory",
-        hRecipes: "Recipes & Ingredients",
-        hCompare: "Healthy vs. Budget Comparisons",
-        hShopping: "Smart Shopping List",
-        shopPh: "Add an item to buy...",
-        addShop: "Add",
-        clearDone: "Clear Done",
-        hArticles: "Educational Guides & Tips",
-        cats: { all: "All", nutrition: "Nutrition", diabetes: "Diabetes", child: "Kids", waste: "Waste Reduction" },
-        urgentLbl: "Urgent",
-        soonLbl: "Soon",
-        okLbl: "Fresh",
-        daysLeft: (d) => `${d}d left`,
-        useBtn: "Use",
-        deleteBtn: "Remove",
-        addToPlan: "Add to Plan",
-        addMissing: "Send Missing to List",
-        healthyLbl: "Healthy",
-        budgetLbl: "Budget",
-        emptyShop: "Your shopping list is empty.",
-        savedBudget: "Weekly budget saved.",
-        addedInv: "Item added to inventory.",
-        usedInv: "Item marked as used.",
-        addedPlan: "Recipe added to weekly plan.",
-        removedPlan: "Meal removed from plan.",
-        addedShop: "Added to shopping list.",
-        clearedShop: "Completed items removed.",
-        resetDone: "Reset to default data.",
-        currency: "SAR"
-      }
-    };
-
-    const SEED = {
-      budget: 600,
-      spent: 185,
-      plan: [
-        { id: 1, day: { ar: "الأحد", en: "Sun" }, meal: { ar: "أرز بسمتي ودجاج مشوي", en: "Grilled Chicken & Basmati" }, cost: 45 },
-        { id: 2, day: { ar: "الاثنين", en: "Mon" }, meal: { ar: "عدس بالخضار وخبز بر", en: "Veggie Lentils & Brown Bread" }, cost: 24 }
-      ],
-      inventory: [
-        { id: 1, name: { ar: "حليب طازج", en: "Fresh Milk" }, days: 2, cost: 8 },
-        { id: 2, name: { ar: "طماطم", en: "Tomatoes" }, days: 5, cost: 6 },
-        { id: 3, name: { ar: "عدس أحمر", en: "Red Lentils" }, days: 40, cost: 12 }
-      ],
-      recipes: [
-        { id: 1, title: { ar: "شوربة عدس بالخضار", en: "Vegetable Lentil Soup" }, ingredients: { ar: "عدس أحمر، جزر، بصل، كمون", en: "Red lentils, carrots, onion, cumin" }, cost: 18 },
-        { id: 2, title: { ar: "شوفان بالحليب والفواكه", en: "Oats with Milk & Fruit" }, ingredients: { ar: "شوفان، حليب طازج، موز", en: "Oats, fresh milk, banana" }, cost: 14 }
-      ],
-      comparisons: [
-        { id: 1, healthy: { ar: "صدر دجاج مشوي مع خضار (32 ر.س)", en: "Grilled chicken & veggies (SAR 32)" }, budget: { ar: "فول مدمس بزيت الزيتون وسلطة (11 ر.س)", en: "Fava beans, olive oil & salad (SAR 11)" } },
-        { id: 2, healthy: { ar: "زبادي يوناني ومكسرات (16 ر.س)", en: "Greek yogurt & nuts (SAR 16)" }, budget: { ar: "لبن رائب وتفاحة (7 ر.س)", en: "Labneh drink & apple (SAR 7)" } }
-      ],
-      shopping: [
-        { id: 1, name: { ar: "جزر", en: "Carrots" }, done: false },
-        { id: 2, name: { ar: "شوفان", en: "Rolled Oats" }, done: false }
-      ]
-    };
-
-    const TICKER_ITEMS = [
-      { cat: "nutrition", tag: { ar: "التغذية", en: "Nutrition" }, title: { ar: "توازن الطبق اليومي", en: "Plate Balance" }, body: { ar: "نصف الطبق خضار، ربعه بروتين، وربعه حبوب كاملة.", en: "Half veggies, quarter protein, quarter whole grains." } },
-      { cat: "diabetes", tag: { ar: "السكري", en: "Diabetes" }, title: { ar: "إبطاء ارتفاع السكر", en: "Steady Blood Sugar" }, body: { ar: "ابدأ الوجبة بالسلطة أو الألياف قبل النشويات. (استشر طبيبك)", en: "Start meals with fiber/salad before carbs. (Consult your doctor)" } },
-      { cat: "child", tag: { ar: "الطفل", en: "Kids" }, title: { ar: "وجبات مدرسية ذكية", en: "Smart Lunchboxes" }, body: { ar: "بدّل العصائر المحلاة بالماء أو الفاكهة الكاملة.", en: "Swap sugary drinks for water or whole fruit." } },
-      { cat: "waste", tag: { ar: "تقليل الهدر", en: "Waste Reduction" }, title: { ar: "قاعدة الأول فالأول", en: "First-In, First-Out" }, body: { ar: "ضع الأصناف الأقدم في مقدمة الثلاجة لتُستهلك قبل تلفها.", en: "Move older items to the front so nothing expires." } }
-    ];
-
-    const ARTICLES = [
-      { cat: "nutrition", title: { ar: "قراءة الملصق الغذائي بسرعة", en: "Reading Nutrition Labels Fast" }, body: { ar: "قارن السكر المضاف والصوديوم لكل 100 جم لا لكل عبوة.", en: "Compare added sugar and sodium per 100g, not per pack." } },
-      { cat: "diabetes", title: { ar: "تنظيم الكربوهيدرات أسبوعياً", en: "Weekly Carb Pacing" }, body: { ar: "توزيع النشويات مع البروتين يقلل تقلبات الشهية.", en: "Pairing carbs with protein helps curb spikes and cravings." } },
-      { cat: "child", title: { ar: "تعويد الأطفال على الخضار", en: "Helping Kids Accept Veggies" }, body: { ar: "قدّم كميات صغيرة متكررة دون إجبار.", en: "Offer small repeated servings without pressure." } },
-      { cat: "waste", title: { ar: "تجميد الفائض بذكاء", en: "Smart Leftover Freezing" }, body: { ar: "قسّم الوجبات الفائضة في حصص فردية واكتب التاريخ.", en: "Freeze leftovers in single portions labeled with the date." } }
-    ];
-
-    let state = loadState();
-    let lang = localStorage.getItem(LANG_KEY) === "en" ? "en" : "ar";
-    let themeMode = localStorage.getItem(THEME_KEY) || "auto";
-    let activeSection = "plan";
-    let articleCat = "all";
-    let tickerIdx = 0;
-    let tickerPaused = false;
-
-    function loadState() {
-      try {
-        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-        if (!raw) return structuredClone(SEED);
-        return { ...structuredClone(SEED), ...raw };
-      } catch {
-        return structuredClone(SEED);
-      }
-    }
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
-
-    function loc(val) {
-      if (val && typeof val === "object") return val[lang] || val.ar || val.en || "";
-      return String(val || "");
-    }
-
-    function toast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      clearTimeout(toast._t);
-      toast._t = setTimeout(() => el.classList.remove("show"), 2200);
-    }
-
-    function applyTheme() {
-      const isNight = themeMode === "night" || (themeMode === "auto" && mediaQuery.matches);
-      document.documentElement.setAttribute("data-theme", isNight ? "night" : "day");
-      localStorage.setItem(THEME_KEY, themeMode);
-      document.querySelectorAll("[data-theme-mode]").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.themeMode === themeMode);
-      });
-    }
-
-    function applyLang() {
-      const isAr = lang === "ar";
-      document.documentElement.lang = isAr ? "ar" : "en";
-      document.documentElement.dir = isAr ? "rtl" : "ltr";
-      localStorage.setItem(LANG_KEY, lang);
-
-      const t = I18N[lang];
-      document.getElementById("brandTagline").textContent = t.tagline;
-      document.getElementById("btnLang").textContent = t.langBtn;
-      document.getElementById("btnReset").textContent = t.resetBtn;
-      document.getElementById("themeAuto").textContent = t.themeAuto;
-      document.getElementById("themeDay").textContent = t.themeDay;
-      document.getElementById("themeNight").textContent = t.themeNight;
-      document.getElementById("tickerPrev").textContent = t.prev;
-      document.getElementById("tickerNext").textContent = t.next;
-      document.getElementById("tickerToggle").textContent = tickerPaused ? t.resume : t.pause;
-
-      Object.entries(t.tabs).forEach(([key, label]) => {
-        const el = document.querySelector(`[data-nav="${key}"]`);
-        if (el) el.textContent = label;
-      });
-
-      document.getElementById("hPlan").textContent = t.hPlan;
-      document.getElementById("budgetInput").placeholder = t.budgetPh;
-      document.getElementById("saveBudgetBtn").textContent = t.saveBudget;
-      document.getElementById("hUrgent").textContent = t.hUrgent;
-      document.getElementById("urgentHint").textContent = t.urgentHint;
-
-      document.getElementById("hInventory").textContent = t.hInventory;
-      document.getElementById("invName").placeholder = t.invNamePh;
-      document.getElementById("invDays").placeholder = t.invDaysPh;
-      document.getElementById("invCost").placeholder = t.invCostPh;
-      document.getElementById("addInvBtn").textContent = t.addInv;
-
-      document.getElementById("hRecipes").textContent = t.hRecipes;
-      document.getElementById("hCompare").textContent = t.hCompare;
-      document.getElementById("hShopping").textContent = t.hShopping;
-      document.getElementById("shopInput").placeholder = t.shopPh;
-      document.getElementById("addShopBtn").textContent = t.addShop;
-      document.getElementById("clearDoneShopBtn").textContent = t.clearDone;
-
-      document.getElementById("hArticles").textContent = t.hArticles;
-      document.querySelectorAll("#articleFilters [data-cat]").forEach((btn) => {
-        btn.textContent = t.cats[btn.dataset.cat] || btn.dataset.cat;
-      });
-    }
-
-    function setActiveSection(sec) {
-      activeSection = sec;
-      document.querySelectorAll(".section").forEach((el) => el.classList.toggle("active", el.id === `sec-${sec}`));
-      document.querySelectorAll("#navTabs [data-nav]").forEach((btn) => btn.classList.toggle("active", btn.dataset.nav === sec));
-    }
-
-    function renderTicker() {
-      const item = TICKER_ITEMS[tickerIdx % TICKER_ITEMS.length];
-      document.getElementById("tickerTag").textContent = loc(item.tag);
-      document.getElementById("tickerTitle").textContent = loc(item.title);
-      document.getElementById("tickerBody").textContent = loc(item.body);
-      document.getElementById("tickerToggle").textContent = tickerPaused ? I18N[lang].resume : I18N[lang].pause;
-    }
-
-    function renderAll() {
-      const t = I18N[lang];
-      const left = Math.max(0, Number(state.budget || 0) - Number(state.spent || 0));
-      document.getElementById("budgetSummary").textContent = t.budgetSummary(left, Number(state.budget || 0));
-      document.getElementById("budgetInput").value = state.budget;
-
-      document.getElementById("planList").innerHTML = state.plan.map((p) => `
-        <div class="row">
-          <div><strong>${loc(p.day)}:</strong> ${loc(p.meal)} <span class="badge">${p.cost} ${t.currency}</span></div>
-          <button type="button" class="btn" onclick="removePlan(${p.id})">${t.deleteBtn}</button>
-        </div>
-      `).join("");
-
-      const sortedInv = [...state.inventory].sort((a, b) => a.days - b.days);
-      const badgeFor = (d) => d <= 2 ? ["b-danger", t.urgentLbl] : d <= 5 ? ["b-warn", t.soonLbl] : ["b-ok", t.okLbl];
-
-      document.getElementById("urgentPreview").innerHTML = sortedInv.slice(0, 3).map((i) => {
-        const [cls, lbl] = badgeFor(i.days);
-        return `<div class="row"><span>${loc(i.name)}</span><span class="badge ${cls}">${lbl} · ${t.daysLeft(i.days)}</span></div>`;
-      }).join("");
-
-      document.getElementById("invList").innerHTML = sortedInv.map((i) => {
-        const [cls, lbl] = badgeFor(i.days);
-        return `
-          <div class="row">
-            <div><strong>${loc(i.name)}</strong> <span class="muted">(${i.cost} ${t.currency})</span></div>
-            <div style="display:flex; gap:6px; align-items:center;">
-              <span class="badge ${cls}">${lbl} · ${t.daysLeft(i.days)}</span>
-              <button type="button" class="btn" onclick="useInventory(${i.id})">${t.useBtn}</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      document.getElementById("recipesList").innerHTML = state.recipes.map((r) => `
-        <div class="row">
-          <div>
-            <strong>${loc(r.title)}</strong> <span class="badge">${r.cost} ${t.currency}</span>
-            <div class="muted">${loc(r.ingredients)}</div>
-          </div>
-          <div style="display:flex; gap:6px;">
-            <button type="button" class="btn primary" onclick="addRecipeToPlan(${r.id})">${t.addToPlan}</button>
-            <button type="button" class="btn" onclick="addMissingToShop(${r.id})">${t.addMissing}</button>
-          </div>
-        </div>
-      `).join("");
-
-      document.getElementById("compareList").innerHTML = state.comparisons.map((c) => `
-        <div class="row">
-          <div><span class="badge b-ok">${t.healthyLbl}</span> ${loc(c.healthy)}</div>
-          <div><span class="badge">${t.budgetLbl}</span> ${loc(c.budget)}</div>
-        </div>
-      `).join("");
-
-      document.getElementById("shopList").innerHTML = state.shopping.length
-        ? state.shopping.map((s) => `
-          <div class="row">
-            <span class="${s.done ? "done" : ""}">${loc(s.name)}</span>
-            <div style="display:flex; gap:6px;">
-              <button type="button" class="btn" onclick="toggleShop(${s.id})">✓</button>
-              <button type="button" class="btn" onclick="deleteShop(${s.id})">${t.deleteBtn}</button>
-            </div>
-          </div>
-        `).join("")
-        : `<p class="muted">${t.emptyShop}</p>`;
-
-      const filtered = articleCat === "all" ? ARTICLES : ARTICLES.filter((a) => a.cat === articleCat);
-      document.getElementById("articlesList").innerHTML = filtered.map((a) => `
-        <div class="row">
-          <div>
-            <span class="badge">${t.cats[a.cat] || a.cat}</span>
-            <strong>${loc(a.title)}</strong>
-            <div class="muted">${loc(a.body)}</div>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    window.removePlan = (id) => {
-      const target = state.plan.find((p) => p.id === id);
-      if (target) state.spent = Math.max(0, Number(state.spent || 0) - Number(target.cost || 0));
-      state.plan = state.plan.filter((p) => p.id !== id);
-      saveState(); renderAll(); toast(I18N[lang].removedPlan);
-    };
-
-    window.useInventory = (id) => {
-      state.inventory = state.inventory.filter((i) => i.id !== id);
-      saveState(); renderAll(); toast(I18N[lang].usedInv);
-    };
-
-    window.addRecipeToPlan = (id) => {
-      const r = state.recipes.find((x) => x.id === id);
-      if (!r) return;
-      state.plan.push({ id: Date.now(), day: { ar: "وجبة إضافية", en: "Extra Meal" }, meal: r.title, cost: r.cost });
-      state.spent = Number(state.spent || 0) + Number(r.cost || 0);
-      saveState(); renderAll(); toast(I18N[lang].addedPlan);
-    };
-
-    window.addMissingToShop = (id) => {
-      const r = state.recipes.find((x) => x.id === id);
-      if (!r) return;
-      state.shopping.push({ id: Date.now(), name: { ar: `مكونات ${r.title.ar}`, en: `${r.title.en} ingredients` }, done: false });
-      saveState(); renderAll(); toast(I18N[lang].addedShop);
-    };
-
-    window.toggleShop = (id) => {
-      const item = state.shopping.find((s) => s.id === id);
-      if (item) item.done = !item.done;
-      saveState(); renderAll();
-    };
-
-    window.deleteShop = (id) => {
-      state.shopping = state.shopping.filter((s) => s.id !== id);
-      saveState(); renderAll();
-    };
-
-    document.querySelectorAll("[data-theme-mode]").forEach((btn) => {
-      btn.addEventListener("click", () => { themeMode = btn.dataset.themeMode; applyTheme(); });
-    });
-    mediaQuery.addEventListener("change", () => { if (themeMode === "auto") applyTheme(); });
-
-    document.querySelectorAll("[data-nav]").forEach((btn) => {
-      btn.addEventListener("click", (e) => {
-        e.preventDefault();
-        setActiveSection(btn.dataset.nav);
-      });
-    });
-
-    document.getElementById("saveBudgetBtn").addEventListener("click", () => {
-      const v = Number(document.getElementById("budgetInput").value);
-      if (v >= 50) {
-        state.budget = v;
-        saveState(); renderAll(); toast(I18N[lang].savedBudget);
-      }
-    });
-
-    document.getElementById("invForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const name = document.getElementById("invName").value.trim();
-      const days = Number(document.getElementById("invDays").value);
-      const cost = Number(document.getElementById("invCost").value);
-      if (!name) return;
-      state.inventory.push({ id: Date.now(), name: { ar: name, en: name }, days, cost });
-      e.target.reset();
-      saveState(); renderAll(); toast(I18N[lang].addedInv);
-    });
-
-    document.getElementById("addShopBtn").addEventListener("click", () => {
-      const v = document.getElementById("shopInput").value.trim();
-      if (!v) return;
-      state.shopping.push({ id: Date.now(), name: { ar: v, en: v }, done: false });
-      document.getElementById("shopInput").value = "";
-      saveState(); renderAll(); toast(I18N[lang].addedShop);
-    });
-
-    document.getElementById("clearDoneShopBtn").addEventListener("click", () => {
-      state.shopping = state.shopping.filter((s) => !s.done);
-      saveState(); renderAll(); toast(I18N[lang].clearedShop);
-    });
-
-    document.querySelectorAll("#articleFilters [data-cat]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        articleCat = btn.dataset.cat;
-        document.querySelectorAll("#articleFilters [data-cat]").forEach((b) => b.classList.toggle("active", b === btn));
-        renderAll();
-      });
-    });
-
-    document.getElementById("tickerPrev").addEventListener("click", () => {
-      tickerIdx = (tickerIdx - 1 + TICKER_ITEMS.length) % TICKER_ITEMS.length;
-      renderTicker();
-    });
-
-    document.getElementById("tickerNext").addEventListener("click", () => {
-      tickerIdx = (tickerIdx + 1) % TICKER_ITEMS.length;
-      renderTicker();
-    });
-
-    document.getElementById("tickerToggle").addEventListener("click", () => {
-      tickerPaused = !tickerPaused;
-      renderTicker();
-    });
-
-    document.getElementById("btnLang").addEventListener("click", () => {
-      lang = lang === "ar" ? "en" : "ar";
-      applyLang();
-      renderTicker();
-      renderAll();
-    });
-
-    document.getElementById("btnReset").addEventListener("click", () => {
-      localStorage.removeItem(STORAGE_KEY);
-      state = structuredClone(SEED);
-      saveState();
-      renderAll();
-      toast(I18N[lang].resetDone);
-    });
-
-    setInterval(() => {
-      if (!tickerPaused) {
-        tickerIdx = (tickerIdx + 1) % TICKER_ITEMS.length;
-        renderTicker();
-      }
-    }, 5500);
-
-    applyTheme();
-    applyLang();
-    setActiveSection(activeSection);
-    renderTicker();
-    renderAll();
-  </script>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js?v=20261226" defer></script>
 </body>
 </html>
