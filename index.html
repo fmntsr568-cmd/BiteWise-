@@ -1,133 +1,170 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="day" translate="no">
+<html lang="ar" dir="rtl" data-theme="auto">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="google" content="notranslate" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="BiteWise — خطّط، ادّخر، وقلّل الهدر">
+  <meta name="color-scheme" content="light dark">
   <title>BiteWise</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261226" />
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#plan" data-nav="plan">
-      <span class="logo-box">
-        <img id="brandLogo" src="./1798277630914.png" alt="BiteWise" decoding="async" />
-        <span class="logo-fallback" id="logoFallback" hidden>BiteWise</span>
-      </span>
-      <span class="brand-sub" data-i18n="tagline">اختر بذكاء، ووفر أكثر.</span>
-    </a>
 
-    <div class="controls">
-      <div class="seg" role="group" aria-label="Theme">
-        <button type="button" data-theme-mode="auto" data-i18n="themeAuto">تلقائي</button>
-        <button type="button" data-theme-mode="day" data-i18n="themeDay">نهار</button>
-        <button type="button" data-theme-mode="night" data-i18n="themeNight">ليل</button>
+  <a class="skip-link" href="#main" data-i18n="skipLink">تخطَّ إلى المحتوى</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="app-header">
+    <div class="brand">
+      <span class="logo-wrap">
+        <img id="logo" class="logo" width="44" height="44" alt="BiteWise"
+             src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2316a34a'/%3E%3Cpath d='M18 37c0-9.4 7.3-16.8 16.4-16.8 0 9.4-7.3 16.8-16.4 16.8Z' fill='%23ffffff'/%3E%3Cpath d='M46 27c0 9.4-7.3 16.8-16.4 16.8 0-9.4 7.3-16.8 16.4-16.8Z' fill='%23ffffff' fill-opacity='.72'/%3E%3C/svg%3E">
+        <span id="logoFallback" class="logo-fallback" hidden>BW</span>
+      </span>
+      <span class="brand-text">
+        <span class="app-title">BiteWise</span>
+        <span class="tagline" data-i18n="tagline">خطّط، ادّخر، وقلّل الهدر</span>
+      </span>
+    </div>
+
+    <div class="header-controls">
+      <div class="theme-switch" role="group" data-i18n-aria="themeLabel" aria-label="السمة">
+        <button type="button" class="theme-btn" data-theme="auto"  data-i18n="themeAuto">تلقائي</button>
+        <button type="button" class="theme-btn" data-theme="light" data-i18n="themeLight">نهار</button>
+        <button type="button" class="theme-btn" data-theme="dark"  data-i18n="themeDark">ليل</button>
       </div>
-      <button type="button" class="btn" id="btnLang">EN</button>
-      <button type="button" class="btn" id="btnReset" data-i18n="resetBtn">إعادة ضبط</button>
+      <button type="button" id="langBtn" class="theme-btn lang-btn">EN</button>
     </div>
   </header>
 
-  <main class="wrap">
-    <section class="glass-card ticker" id="tickerCard" aria-live="polite">
-      <div class="ticker-main">
-        <span class="badge" id="tickerTag"></span>
-        <strong id="tickerTitle"></strong>
-        <span class="muted" id="tickerBody"></span>
-      </div>
-      <div class="ticker-actions">
-        <button type="button" class="btn" id="tickerPrev" data-i18n="prev">السابق</button>
-        <button type="button" class="btn" id="tickerToggle" data-i18n="pause">إيقاف</button>
-        <button type="button" class="btn" id="tickerNext" data-i18n="next">التالي</button>
-      </div>
+  <!-- ============ SECTION NAV ============ -->
+  <nav class="section-nav" data-i18n-aria="navLabel" aria-label="أقسام">
+    <a class="nav-link" href="#budget"    data-i18n="navBudget">الميزانية</a>
+    <a class="nav-link" href="#inventory" data-i18n="navInventory">المخزون</a>
+    <a class="nav-link" href="#recipes"   data-i18n="navRecipes">الوصفات</a>
+    <a class="nav-link" href="#compare"   data-i18n="navCompare">مقارنة</a>
+    <a class="nav-link" href="#shopping"  data-i18n="navShopping">التسوق</a>
+    <a class="nav-link" href="#articles"  data-i18n="navArticles">المقالات</a>
+  </nav>
+
+  <!-- ============ MAIN ============ -->
+  <main id="main">
+
+    <!-- TICKER -->
+    <section class="card ticker" data-i18n-aria="tickerLabel" aria-label="نصيحة سريعة">
+      <button type="button" id="tickerPrev" class="icon-btn" data-i18n-aria="prev" aria-label="السابق">◀</button>
+      <p id="tickerText" class="ticker-text" aria-live="polite"></p>
+      <button type="button" id="tickerNext" class="icon-btn" data-i18n-aria="next" aria-label="التالي">▶</button>
+      <button type="button" id="tickerToggle" class="icon-btn ticker-toggle" aria-label="إيقاف">⏸</button>
     </section>
 
-    <nav class="nav-tabs" id="navTabs">
-      <button type="button" class="btn active" data-nav="plan" data-i18n="tabs.plan">الميزانية والتخطيط</button>
-      <button type="button" class="btn" data-nav="inventory" data-i18n="tabs.inventory">المخزون والصلاحية</button>
-      <button type="button" class="btn" data-nav="recipes" data-i18n="tabs.recipes">الوصفات والمكونات</button>
-      <button type="button" class="btn" data-nav="compare" data-i18n="tabs.compare">صحي VS اقتصادي</button>
-      <button type="button" class="btn" data-nav="shopping" data-i18n="tabs.shopping">قائمة التسوق</button>
-      <button type="button" class="btn" data-nav="articles" data-i18n="tabs.articles">المقالات والنصائح</button>
-    </nav>
+    <!-- BUDGET -->
+    <section id="budget" class="card">
+      <h2 data-i18n="budgetTitle">الميزانية والتخطيط</h2>
+      <p class="muted" data-i18n="budgetDesc">حدّد ميزانيتك الأسبوعية وتابع تكلفة المخزون والمتبقي.</p>
 
-    <section class="section active" id="sec-plan">
-      <div class="layout-grid">
-        <div class="glass-card">
-          <h2 data-i18n="hPlan">الميزانية الأسبوعية وخطة الوجبات</h2>
-          <p class="muted" id="budgetSummary"></p>
-          <div class="form-row">
-            <input type="number" id="budgetInput" min="50" step="10" data-i18n-ph="budgetPh" />
-            <button type="button" class="btn primary" id="saveBudgetBtn" data-i18n="saveBudget">حفظ الميزانية</button>
-          </div>
-          <div id="planList"></div>
+      <form id="budgetForm" class="inline-form" novalidate>
+        <label class="sr-only" for="budgetInput" data-i18n="budgetLabel">الميزانية الأسبوعية</label>
+        <input id="budgetInput" type="number" inputmode="decimal" min="0" step="1"
+               data-i18n-placeholder="budgetPlaceholder" placeholder="مثال: 300">
+        <button type="submit" class="btn primary" data-i18n="save">حفظ</button>
+      </form>
+
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-label" data-i18n="stockCost">تكلفة المخزون</span>
+          <strong id="statStockCost">0</strong>
         </div>
-        <div class="glass-card">
-          <h3 data-i18n="hUrgent">تنبيهات الصلاحية داخل الموقع</h3>
-          <p class="muted" data-i18n="urgentHint">أولوية الاستخدام للأصناف الأقرب انتهاءً.</p>
-          <div id="urgentPreview"></div>
+        <div class="stat">
+          <span class="stat-label" data-i18n="remaining">المتبقي</span>
+          <strong id="statRemaining">0</strong>
         </div>
       </div>
-    </section>
 
-    <section class="section" id="sec-inventory">
-      <div class="glass-card">
-        <h2 data-i18n="hInventory">إدارة المخزون وتواريخ الصلاحية</h2>
-        <form id="invForm" class="form-row">
-          <input type="text" id="invName" required data-i18n-ph="invNamePh" />
-          <input type="number" id="invDays" min="0" max="365" required data-i18n-ph="invDaysPh" />
-          <input type="number" id="invCost" min="0" step="0.5" required data-i18n-ph="invCostPh" />
-          <button type="submit" class="btn primary" data-i18n="addInv">إضافة للمخزون</button>
-        </form>
-        <div id="invList"></div>
+      <h3 data-i18n="expiringTitle">الأصناف الأقرب انتهاءً</h3>
+      <ul id="expiringList" class="chip-list"></ul>
+
+      <h3 data-i18n="mealPlanTitle">خطة الوجبات المقترحة</h3>
+      <div class="table-wrap">
+        <table class="meal-table">
+          <thead>
+            <tr>
+              <th scope="col" data-i18n="dayCol">اليوم</th>
+              <th scope="col" data-i18n="mealCol">الوجبة المقترحة</th>
+            </tr>
+          </thead>
+          <tbody id="mealBody"></tbody>
+        </table>
       </div>
     </section>
 
-    <section class="section" id="sec-recipes">
-      <div class="glass-card">
-        <h2 data-i18n="hRecipes">الوصفات والمكونات</h2>
-        <div id="recipesList"></div>
-      </div>
+    <!-- INVENTORY -->
+    <section id="inventory" class="card">
+      <h2 data-i18n="inventoryTitle">المخزون والصلاحية</h2>
+
+      <form id="inventoryForm" class="inline-form" novalidate>
+        <label class="sr-only" for="itemName" data-i18n="itemNameLabel">اسم الصنف</label>
+        <input id="itemName" type="text" maxlength="60" required
+               data-i18n-placeholder="itemNamePh" placeholder="اسم الصنف">
+
+        <label class="sr-only" for="itemDays" data-i18n="itemDaysLabel">الأيام المتبقية</label>
+        <input id="itemDays" type="number" inputmode="numeric" min="0" max="365" step="1" required
+               data-i18n-placeholder="itemDaysPh" placeholder="الأيام المتبقية">
+
+        <label class="sr-only" for="itemCost" data-i18n="itemCostLabel">التكلفة</label>
+        <input id="itemCost" type="number" inputmode="decimal" min="0" step="0.01" required
+               data-i18n-placeholder="itemCostPh" placeholder="التكلفة">
+
+        <button type="submit" class="btn primary" data-i18n="add">إضافة</button>
+      </form>
+
+      <ul id="inventoryList" class="item-list"></ul>
+      <p id="inventoryEmpty" class="empty" data-i18n="emptyInventory">المخزون فارغ. أضف أول صنف.</p>
     </section>
 
-    <section class="section" id="sec-compare">
-      <div class="glass-card">
-        <h2 data-i18n="hCompare">مقارنة الخيارات الصحية والاقتصادية</h2>
-        <div id="compareList"></div>
-      </div>
+    <!-- RECIPES -->
+    <section id="recipes" class="card">
+      <h2 data-i18n="recipesTitle">الوصفات والمكونات</h2>
+      <div id="recipeList" class="recipe-grid"></div>
     </section>
 
-    <section class="section" id="sec-shopping">
-      <div class="glass-card">
-        <h2 data-i18n="hShopping">قائمة التسوق الذكية</h2>
-        <div class="form-row">
-          <input type="text" id="shopInput" data-i18n-ph="shopPh" />
-          <button type="button" class="btn primary" id="addShopBtn" data-i18n="addShop">إضافة</button>
-          <button type="button" class="btn" id="clearDoneShopBtn" data-i18n="clearDone">حذف المكتمل</button>
-        </div>
-        <div id="shopList"></div>
-      </div>
+    <!-- COMPARE -->
+    <section id="compare" class="card">
+      <h2 data-i18n="compareTitle">مقارنة: صحي VS اقتصادي</h2>
+      <div id="compareList" class="compare-grid"></div>
     </section>
 
-    <section class="section" id="sec-articles">
-      <div class="glass-card">
-        <h2 data-i18n="hArticles">المقالات والنصائح التثقيفية</h2>
-        <div class="form-row" id="articleFilters">
-          <button type="button" class="btn active" data-cat="all" data-i18n="cats.all">الكل</button>
-          <button type="button" class="btn" data-cat="nutrition" data-i18n="cats.nutrition">التغذية</button>
-          <button type="button" class="btn" data-cat="diabetes" data-i18n="cats.diabetes">السكري</button>
-          <button type="button" class="btn" data-cat="child" data-i18n="cats.child">الطفل</button>
-          <button type="button" class="btn" data-cat="waste" data-i18n="cats.waste">تقليل الهدر</button>
-        </div>
-        <div id="articlesList"></div>
-      </div>
+    <!-- SHOPPING -->
+    <section id="shopping" class="card">
+      <h2 data-i18n="shoppingTitle">قائمة التسوق الذكية</h2>
+
+      <form id="shoppingForm" class="inline-form" novalidate>
+        <label class="sr-only" for="shopName" data-i18n="shoppingLabel">عنصر جديد</label>
+        <input id="shopName" type="text" maxlength="60" required
+               data-i18n-placeholder="shoppingPh" placeholder="أضف عنصراً…">
+        <button type="submit" class="btn primary" data-i18n="add">إضافة</button>
+      </form>
+
+      <ul id="shoppingList" class="item-list"></ul>
+      <p id="shoppingEmpty" class="empty" data-i18n="emptyShopping">قائمة التسوق فارغة.</p>
+
+      <button type="button" id="clearDone" class="btn ghost" data-i18n="clearDone">حذف المكتمل</button>
     </section>
+
+    <!-- ARTICLES -->
+    <section id="articles" class="card">
+      <h2 data-i18n="articlesTitle">المقالات والنصائح</h2>
+      <div id="articleFilters" class="filters" role="group"
+           data-i18n-aria="filtersLabel" aria-label="تصفية المقالات"></div>
+      <div id="articleList" class="article-grid"></div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="app-footer card">
+      <p class="muted" data-i18n="footerNote">تُحفظ بياناتك محلياً على جهازك فقط.</p>
+      <button type="button" id="resetBtn" class="btn danger" data-i18n="reset">إعادة ضبط</button>
+    </footer>
+
   </main>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="./app.js?v=20261226" defer></script>
 </body>
 </html>
