@@ -26,13 +26,13 @@
         <button type="button" data-theme-mode="day" data-i18n="themeDay">نهار</button>
         <button type="button" data-theme-mode="night" data-i18n="themeNight">ليل</button>
       </div>
-      <button type="button" class="btn" id="btnLang">EN</button>
+      <button type="button" class="btn" id="btnLang" aria-label="Switch Language">EN</button>
       <button type="button" class="btn" id="btnReset" data-i18n="resetBtn">إعادة ضبط</button>
     </div>
   </header>
 
   <main class="wrap">
-    <section class="glass-card ticker" id="tickerCard" aria-live="polite">
+    <section class="glass-card ticker" id="tickerCard" aria-live="polite" aria-label="Tips ticker">
       <div class="ticker-main">
         <span class="badge" id="tickerTag"></span>
         <strong id="tickerTitle"></strong>
@@ -45,7 +45,7 @@
       </div>
     </section>
 
-    <nav class="nav-tabs" id="navTabs">
+    <nav class="nav-tabs" id="navTabs" aria-label="Sections">
       <button type="button" class="btn active" data-nav="plan" data-i18n="tabs.plan">الميزانية والتخطيط</button>
       <button type="button" class="btn" data-nav="inventory" data-i18n="tabs.inventory">المخزون والصلاحية</button>
       <button type="button" class="btn" data-nav="recipes" data-i18n="tabs.recipes">الوصفات والمكونات</button>
@@ -60,15 +60,15 @@
           <h2 data-i18n="hPlan">الميزانية الأسبوعية وخطة الوجبات</h2>
           <p class="muted" id="budgetSummary"></p>
           <div class="form-row">
-            <input type="number" id="budgetInput" min="50" step="10" data-i18n-ph="budgetPh" />
+            <input type="number" id="budgetInput" min="50" step="10" inputmode="decimal" data-i18n-ph="budgetPh" />
             <button type="button" class="btn primary" id="saveBudgetBtn" data-i18n="saveBudget">حفظ الميزانية</button>
           </div>
-          <div id="planList"></div>
+          <div id="planList" class="stack"></div>
         </div>
         <div class="glass-card">
           <h3 data-i18n="hUrgent">تنبيهات الصلاحية داخل الموقع</h3>
           <p class="muted" data-i18n="urgentHint">أولوية الاستخدام للأصناف الأقرب انتهاءً.</p>
-          <div id="urgentPreview"></div>
+          <div id="urgentPreview" class="stack"></div>
         </div>
       </div>
     </section>
@@ -78,37 +78,37 @@
         <h2 data-i18n="hInventory">إدارة المخزون وتواريخ الصلاحية</h2>
         <form id="invForm" class="form-row">
           <input type="text" id="invName" required data-i18n-ph="invNamePh" />
-          <input type="number" id="invDays" min="0" max="365" required data-i18n-ph="invDaysPh" />
-          <input type="number" id="invCost" min="0" step="0.5" required data-i18n-ph="invCostPh" />
+          <input type="number" id="invDays" min="0" max="365" inputmode="numeric" required data-i18n-ph="invDaysPh" />
+          <input type="number" id="invCost" min="0" step="0.5" inputmode="decimal" required data-i18n-ph="invCostPh" />
           <button type="submit" class="btn primary" data-i18n="addInv">إضافة للمخزون</button>
         </form>
-        <div id="invList"></div>
+        <div id="invList" class="stack"></div>
       </div>
     </section>
 
     <section class="section" id="sec-recipes">
       <div class="glass-card">
         <h2 data-i18n="hRecipes">الوصفات والمكونات</h2>
-        <div id="recipesList"></div>
+        <div id="recipesList" class="cards-grid"></div>
       </div>
     </section>
 
     <section class="section" id="sec-compare">
       <div class="glass-card">
         <h2 data-i18n="hCompare">مقارنة الخيارات الصحية والاقتصادية</h2>
-        <div id="compareList"></div>
+        <div id="compareList" class="cards-grid"></div>
       </div>
     </section>
 
     <section class="section" id="sec-shopping">
       <div class="glass-card">
         <h2 data-i18n="hShopping">قائمة التسوق الذكية</h2>
-        <div class="form-row">
+        <form id="shopForm" class="form-row">
           <input type="text" id="shopInput" data-i18n-ph="shopPh" />
-          <button type="button" class="btn primary" id="addShopBtn" data-i18n="addShop">إضافة</button>
+          <button type="submit" class="btn primary" id="addShopBtn" data-i18n="addShop">إضافة</button>
           <button type="button" class="btn" id="clearDoneShopBtn" data-i18n="clearDone">حذف المكتمل</button>
-        </div>
-        <div id="shopList"></div>
+        </form>
+        <div id="shopList" class="stack"></div>
       </div>
     </section>
 
@@ -122,7 +122,7 @@
           <button type="button" class="btn" data-cat="child" data-i18n="cats.child">الطفل</button>
           <button type="button" class="btn" data-cat="waste" data-i18n="cats.waste">تقليل الهدر</button>
         </div>
-        <div id="articlesList"></div>
+        <div id="articlesList" class="cards-grid"></div>
       </div>
     </section>
   </main>
