@@ -1,1360 +1,203 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="auto">
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="day">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="BiteWise — خطّط، ادّخر، وقلّل الهدر">
-  <meta name="color-scheme" content="light dark">
-  <title>BiteWise</title>
-  <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eaf8f6">
+<title>BiteWise | مجلة الحياة الذكية</title>
+<style>
+:root{font-family:Tahoma,Arial,sans-serif;color-scheme:light;--ink:#173b48;--muted:#607d83;--paper:#f4fbf9;--surface:#fff;--line:#d9ebe7;--teal:#20b9ad;--sea:#176b83;--peach:#ffb89f;--cherry:#c83f62;--chestnut:#87503d;--shadow:0 18px 50px #1b59601a;--radius:24px}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);transition:background .35s,color .35s;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;border:0}
+a{color:inherit}
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.topinner{max-width:1180px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;font-size:1.35rem;letter-spacing:-.5px}.mark{width:42px;height:42px;border-radius:15px;background:linear-gradient(135deg,var(--teal),var(--sea));color:white;display:grid;place-items:center;font-weight:900;box-shadow:0 8px 18px #176b8333}
+.brand small{display:block;font-size:.67rem;color:var(--muted);font-weight:600;letter-spacing:0}
+.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pill{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 13px;border-radius:999px;font-size:.83rem;font-weight:700}
+.hero{max-width:1180px;margin:28px auto 22px;padding:0 22px;display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+.hero-main{padding:34px;border-radius:32px;background:linear-gradient(125deg,#d9f7f0,#e5f3ff 55%,#ffe6dc);color:#173b48;position:relative;overflow:hidden;min-height:270px;display:flex;flex-direction:column;justify-content:center}
+.hero-main:after{content:"";position:absolute;width:260px;height:260px;border:35px solid #ffffff66;border-radius:50%;left:-60px;bottom:-140px}
+.eyebrow{font-size:.78rem;font-weight:900;letter-spacing:.08em;color:var(--sea)}h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.15;margin:12px 0}.hero-main p{max-width:570px;line-height:1.9;color:#496970;margin:0}
+.hero-side{border-radius:32px;background:var(--surface);border:1px solid var(--line);padding:25px;box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between}
+.hero-side h2{margin:8px 0;font-size:1.3rem}.hero-side p{color:var(--muted);line-height:1.8;margin:0}.color-dots{display:flex;gap:9px;margin-top:22px}.dot{width:27px;height:27px;border-radius:50%;box-shadow:inset 0 0 0 2px #ffffffa8}.dot:nth-child(1){background:#20b9ad}.dot:nth-child(2){background:#176b83}.dot:nth-child(3){background:#ffb89f}.dot:nth-child(4){background:#c83f62}.dot:nth-child(5){background:#87503d}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px 55px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:32px 0 15px}.section-head h2{margin:0;font-size:1.55rem}.section-head p{margin:5px 0 0;color:var(--muted);font-size:.9rem}
+.ticker-shell{position:relative;overflow:hidden;border-radius:30px;padding:3px;background:linear-gradient(110deg,var(--teal),var(--sea),var(--peach),var(--cherry),var(--chestnut),var(--teal));background-size:300% 300%;animation:gradientFlow 12s ease infinite;box-shadow:var(--shadow)}
+@keyframes gradientFlow{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+.ticker{background:var(--surface);border-radius:27px;min-height:230px;display:grid;grid-template-columns:170px 1fr;overflow:hidden}
+.ticker-color{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:white;text-align:center;padding:20px;background:var(--sea);transition:background .5s}
+.ticker-color .icon{font-size:2.5rem}.ticker-color b{font-size:.9rem}
+.ticker-content{padding:24px 28px;display:flex;flex-direction:column;justify-content:center;animation:fadeIn .55s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.meta{font-size:.78rem;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}.tag{border-radius:999px;padding:5px 10px;background:#e6f7f4;color:#176b68;font-weight:800}
+.ticker-content h3{font-size:clamp(1.2rem,3vw,1.8rem);margin:12px 0 7px}.ticker-content p{line-height:1.85;color:var(--muted);margin:0 0 12px}.source{font-size:.8rem;font-weight:800;color:var(--sea);text-decoration:none}.source:hover{text-decoration:underline}
+.ticker-actions{display:flex;align-items:center;gap:8px;margin-top:16px}.ticker-actions button{padding:8px 13px;border-radius:12px;background:var(--paper);color:var(--ink);border:1px solid var(--line)}.progress{height:4px;background:var(--line);border-radius:9px;margin-top:16px;overflow:hidden}.progress span{display:block;height:100%;width:0;background:var(--cherry)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:21px;box-shadow:var(--shadow);transition:transform .25s,border-color .25s}.card:hover{transform:translateY(-4px);border-color:var(--teal)}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.badge{font-size:.75rem;font-weight:900;padding:6px 10px;border-radius:999px;background:#fff0e9;color:#9b543c}.card h3{margin:15px 0 8px}.card p{color:var(--muted);line-height:1.8;margin:0}.card .foot{margin-top:15px;font-size:.78rem;color:var(--muted)}
+.tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}.tool-card h3{margin:0 0 14px}.field{display:flex;gap:8px;margin:10px 0}.field input{min-width:0;width:100%;border:1px solid var(--line);border-radius:12px;padding:11px;background:var(--paper);color:var(--ink)}.action{background:var(--sea);color:white;border-radius:12px;padding:10px 14px;font-weight:800}.result{font-size:.9rem;color:var(--muted);line-height:1.8}.list{padding:0;list-style:none;margin:10px 0}.list li{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.9rem}.delete{background:transparent;color:var(--cherry);font-weight:900}
+.recipe-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.recipe{overflow:hidden;padding:0}.recipe-art{height:110px;display:grid;place-items:center;font-size:3rem;background:linear-gradient(130deg,#d8f5ee,#ffe5d9)}.recipe-body{padding:19px}.recipe-body p{font-size:.88rem}
+.footer{border-top:1px solid var(--line);padding:25px 22px;color:var(--muted);text-align:center;font-size:.85rem}
+[data-theme="night"]{color-scheme:dark;--ink:#edf6ff;--muted:#a9c0d3;--paper:#071a2b;--surface:#102b42;--line:#25445d;--teal:#42d7c6;--sea:#42a6d4;--peach:#ffad91;--cherry:#ff6689;--chestnut:#d08a68;--shadow:0 18px 50px #0006}
+[data-theme="night"] body{background:radial-gradient(ellipse at 85% 0%,#153f5c 0,transparent 38%),radial-gradient(ellipse at 0% 55%,#321f43 0,transparent 30%),var(--paper)}
+[data-theme="night"] .topbar{background:#071a2be8}
+[data-theme="night"] .hero{grid-template-columns:.85fr 1.15fr}
+[data-theme="night"] .hero-main{order:2;background:linear-gradient(145deg,#153d59,#302344 60%,#542d45);color:#f4f8ff;border:1px solid #42617b;min-height:300px}
+[data-theme="night"] .hero-main p{color:#c3d4e3}
+[data-theme="night"] .hero-side{order:1;background:linear-gradient(160deg,#173a52,#13263d);border-color:#36546d}
+[data-theme="night"] .ticker{background:#10263b}
+[data-theme="night"] .ticker-content{background:linear-gradient(110deg,#10263b,#172b43)}
+[data-theme="night"] .tag{background:#24495a;color:#9af0df}
+[data-theme="night"] .ticker-actions button{background:#19364d;color:#eaf5ff;border-color:#35556e}
+[data-theme="night"] .recipe-art{background:linear-gradient(130deg,#183d55,#3d2c49)}
+[data-theme="night"] .field input{background:#0b2033}
+[data-theme="night"] .badge{background:#4a2b3e;color:#ffb5c7}
+[dir="ltr"] .ticker{grid-template-columns:170px 1fr}
+[dir="ltr"] .hero-main:after{left:auto;right:-60px}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.grid,.tools-grid,.recipe-grid{grid-template-columns:repeat(2,1fr)}[data-theme="night"] .hero{grid-template-columns:1fr}}
+@media(max-width:560px){.topinner{align-items:flex-start;flex-direction:column}.hero{margin-top:16px}.hero-main{padding:25px;min-height:240px}.ticker{grid-template-columns:1fr}.ticker-color{min-height:86px;flex-direction:row}.ticker-color .icon{font-size:1.8rem}.ticker-content{padding:20px}.grid,.tools-grid,.recipe-grid{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
+<header class="topbar"><div class="topinner">
+  <div class="brand"><span class="mark">BW</span><span>BiteWise<small id="brandSub">مجلة الحياة الذكية</small></span></div>
+  <div class="controls">
+    <button class="pill" id="themeBtn" type="button">☀️ نهار</button>
+    <button class="pill" id="langBtn" type="button">English</button>
+    <a class="pill" href="#magazine" style="text-decoration:none" id="magLink">المجلة</a>
+  </div>
+</div></header>
 
-  <a class="skip-link" href="#main" data-i18n="skipLink">تخطَّ إلى المحتوى</a>
+<section class="hero">
+  <div class="hero-main">
+    <span class="eyebrow" id="heroEyebrow">حياة أذكى تبدأ باختيار واعٍ</span>
+    <h1 id="heroTitle">كل يوم، فكرة ألذّ لحياة أفضل.</h1>
+    <p id="heroText">مساحة تجمع المعرفة الصحية والتغذية الذكية وأفكار الأسرة والوصفات من مطابخ العالم، بلغة بسيطة ومصادر موثوقة.</p>
+  </div>
+  <aside class="hero-side">
+    <div><span class="eyebrow" id="paletteTitle">لوحة ألوان BiteWise</span><h2 id="paletteHeading">ألوان تتبدّل… ومحتوى يتجدّد</h2><p id="paletteText">من الفيروزي البحري إلى الخوخي والكرزي والكستنائي؛ كل موضوع له شخصية بصرية.</p></div>
+    <div class="color-dots" aria-label="ألوان القوالب"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+  </aside>
+</section>
 
-  <header class="app-header">
-    <div class="brand">
-      <span class="logo-wrap">
-        <img id="logo" class="logo" width="44" height="44" alt="BiteWise"
-             src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2316a34a'/%3E%3Cpath d='M18 37c0-9.4 7.3-16.8 16.4-16.8 0 9.4-7.3 16.8-16.4 16.8Z' fill='%23ffffff'/%3E%3Cpath d='M46 27c0 9.4-7.3 16.8-16.4 16.8 0-9.4 7.3-16.8 16.4-16.8Z' fill='%23ffffff' fill-opacity='.72'/%3E%3C/svg%3E">
-        <span id="logoFallback" class="logo-fallback" hidden>BW</span>
-      </span>
-      <span class="brand-text">
-        <span class="app-title">BiteWise</span>
-        <span class="tagline" data-i18n="tagline">خطّط، ادّخر، وقلّل الهدر</span>
-      </span>
+<main class="wrap">
+  <section id="magazine">
+    <div class="section-head"><div><h2 id="magTitle">نبض BiteWise</h2><p id="magDesc">موضوع مختار يتغير تلقائيًا كل 15 ثانية.</p></div><span class="badge" id="autoLabel">تحديث العرض: 15 ثانية</span></div>
+    <div class="ticker-shell"><article class="ticker" aria-live="polite">
+      <div class="ticker-color" id="tickerColor"><span class="icon" id="tickerIcon">✦</span><b id="tickerCategory">الصحة</b></div>
+      <div class="ticker-content" id="tickerContent">
+        <div class="meta"><span class="tag" id="tickerTag">تحديث علمي</span></div>
+        <h3 id="tickerTitle">المعرفة الصحية تبدأ من المصدر</h3><p id="tickerSummary">نختار لك معلومات موثوقة من الجهات العلمية والمنظمات العالمية.</p>
+        
+        <div class="ticker-actions"><button id="prevBtn" type="button">السابق</button><button id="pauseBtn" type="button">إيقاف الحركة</button><button id="nextBtn" type="button">التالي</button></div>
+        <div class="progress"><span id="progressBar"></span></div>
+      </div>
+    </article></div>
+  </section>
+
+  <section>
+    <div class="section-head"><div><h2 id="tracksTitle">خمسة مسارات… اهتمامات يومية</h2><p id="tracksDesc">محتوى متنوع موجّه لجميع أفراد الأسرة.</p></div></div>
+    <div class="grid" id="trackGrid"></div>
+  </section>
+
+  <section>
+    <div class="section-head"><div><h2 id="kitchenTitle">حول موائد العالم 🌍</h2><p id="kitchenDesc">أفكار وصفات مستوحاة من مطابخ متعددة، قابلة للتعديل حسب المتاح.</p></div></div>
+    <div class="recipe-grid" id="recipeGrid"></div>
+  </section>
+
+  <section>
+    <div class="section-head"><div><h2 id="toolsTitle">أدوات BiteWise اليومية</h2><p id="toolsDesc">أدوات بسيطة للتخطيط وتقليل الهدر ومتابعة المصروف.</p></div></div>
+    <div class="tools-grid">
+      <div class="tool-card"><h3 id="budgetTitle">ميزانية الطعام</h3><div class="field"><input id="budgetInput" type="number" min="0" step=".01" placeholder="الميزانية بالريال"><button class="action" id="budgetSave">حفظ</button></div><p class="result" id="budgetResult">أدخل ميزانيتك الأسبوعية لعرضها هنا.</p></div>
+      <div class="tool-card"><h3 id="stockTitle">قائمة المخزون</h3><div class="field"><input id="stockInput" placeholder="اسم الصنف"><button class="action" id="stockAdd">إضافة</button></div><ul class="list" id="stockList"></ul></div>
+      <div class="tool-card"><h3 id="shoppingTitle">قائمة التسوق</h3><div class="field"><input id="shopInput" placeholder="عنصر تحتاجه"><button class="action" id="shopAdd">إضافة</button></div><ul class="list" id="shopList"></ul></div>
     </div>
-
-    <div class="header-controls">
-      <div class="theme-switch" role="group" data-i18n-aria="themeLabel" aria-label="السمة">
-        <button type="button" class="theme-btn" data-theme="auto"  data-i18n="themeAuto">تلقائي</button>
-        <button type="button" class="theme-btn" data-theme="light" data-i18n="themeLight">نهار</button>
-        <button type="button" class="theme-btn" data-theme="dark"  data-i18n="themeDark">ليل</button>
-      </div>
-      <button type="button" id="langBtn" class="theme-btn lang-btn">EN</button>
-    </div>
-  </header>
-
-  <nav class="section-nav" data-i18n-aria="navLabel" aria-label="أقسام">
-    <a class="nav-link" href="#budget"    data-i18n="navBudget">الميزانية</a>
-    <a class="nav-link" href="#inventory" data-i18n="navInventory">المخزون</a>
-    <a class="nav-link" href="#recipes"   data-i18n="navRecipes">الوصفات</a>
-    <a class="nav-link" href="#compare"   data-i18n="navCompare">مقارنة</a>
-    <a class="nav-link" href="#shopping"  data-i18n="navShopping">التسوق</a>
-    <a class="nav-link" href="#articles"  data-i18n="navArticles">المقالات</a>
-  </nav>
-
-  <main id="main">
-
-    <section class="card ticker" data-i18n-aria="tickerLabel" aria-label="نصيحة سريعة">
-      <button type="button" id="tickerPrev" class="icon-btn" data-i18n-aria="prev" aria-label="السابق">◀</button>
-      <p id="tickerText" class="ticker-text" aria-live="polite"></p>
-      <button type="button" id="tickerNext" class="icon-btn" data-i18n-aria="next" aria-label="التالي">▶</button>
-      <button type="button" id="tickerToggle" class="icon-btn ticker-toggle" aria-label="إيقاف">⏸</button>
-    </section>
-
-    <section id="budget" class="card">
-      <h2 data-i18n="budgetTitle">الميزانية والتخطيط</h2>
-      <p class="muted" data-i18n="budgetDesc">حدّد ميزانيتك الأسبوعية وتابع تكلفة المخزون والمتبقي.</p>
-
-      <form id="budgetForm" class="inline-form" novalidate>
-        <label class="sr-only" for="budgetInput" data-i18n="budgetLabel">الميزانية الأسبوعية</label>
-        <input id="budgetInput" type="number" inputmode="decimal" min="0" step="1"
-               data-i18n-placeholder="budgetPlaceholder" placeholder="مثال: 300">
-        <button type="submit" class="btn primary" data-i18n="save">حفظ</button>
-      </form>
-
-      <div class="stats">
-        <div class="stat">
-          <span class="stat-label" data-i18n="stockCost">تكلفة المخزون</span>
-          <strong id="statStockCost">0</strong>
-        </div>
-        <div class="stat">
-          <span class="stat-label" data-i18n="remaining">المتبقي</span>
-          <strong id="statRemaining">0</strong>
-        </div>
-      </div>
-
-      <h3 data-i18n="expiringTitle">الأصناف الأقرب انتهاءً</h3>
-      <ul id="expiringList" class="chip-list"></ul>
-
-      <h3 data-i18n="mealPlanTitle">خطة الوجبات المقترحة</h3>
-      <div class="table-wrap">
-        <table class="meal-table">
-          <thead>
-            <tr>
-              <th scope="col" data-i18n="dayCol">اليوم</th>
-              <th scope="col" data-i18n="mealCol">الوجبة المقترحة</th>
-            </tr>
-          </thead>
-          <tbody id="mealBody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <section id="inventory" class="card">
-      <h2 data-i18n="inventoryTitle">المخزون والصلاحية</h2>
-
-      <form id="inventoryForm" class="inline-form" novalidate>
-        <label class="sr-only" for="itemName" data-i18n="itemNameLabel">اسم الصنف</label>
-        <input id="itemName" type="text" maxlength="60" required
-               data-i18n-placeholder="itemNamePh" placeholder="اسم الصنف">
-
-        <label class="sr-only" for="itemDays" data-i18n="itemDaysLabel">الأيام المتبقية</label>
-        <input id="itemDays" type="number" inputmode="numeric" min="0" max="365" step="1" required
-               data-i18n-placeholder="itemDaysPh" placeholder="الأيام المتبقية">
-
-        <label class="sr-only" for="itemCost" data-i18n="itemCostLabel">التكلفة</label>
-        <input id="itemCost" type="number" inputmode="decimal" min="0" step="0.01" required
-               data-i18n-placeholder="itemCostPh" placeholder="التكلفة">
-
-        <button type="submit" class="btn primary" data-i18n="add">إضافة</button>
-      </form>
-
-      <ul id="inventoryList" class="item-list"></ul>
-      <p id="inventoryEmpty" class="empty" data-i18n="emptyInventory">المخزون فارغ. أضف أول صنف.</p>
-    </section>
-
-    <section id="recipes" class="card">
-      <h2 data-i18n="recipesTitle">الوصفات والمكونات</h2>
-      <div id="recipeList" class="recipe-grid"></div>
-    </section>
-
-    <section id="compare" class="card">
-      <h2 data-i18n="compareTitle">مقارنة: صحي VS اقتصادي</h2>
-      <div id="compareList" class="compare-grid"></div>
-    </section>
-
-    <section id="shopping" class="card">
-      <h2 data-i18n="shoppingTitle">قائمة التسوق الذكية</h2>
-
-      <form id="shoppingForm" class="inline-form" novalidate>
-        <label class="sr-only" for="shopName" data-i18n="shoppingLabel">عنصر جديد</label>
-        <input id="shopName" type="text" maxlength="60" required
-               data-i18n-placeholder="shoppingPh" placeholder="أضف عنصراً…">
-        <button type="submit" class="btn primary" data-i18n="add">إضافة</button>
-      </form>
-
-      <ul id="shoppingList" class="item-list"></ul>
-      <p id="shoppingEmpty" class="empty" data-i18n="emptyShopping">قائمة التسوق فارغة.</p>
-
-      <button type="button" id="clearDone" class="btn ghost" data-i18n="clearDone">حذف المكتمل</button>
-    </section>
-
-    <section id="articles" class="card">
-      <h2 data-i18n="articlesTitle">المقالات والنصائح</h2>
-      <div id="articleFilters" class="filters" role="group"
-           data-i18n-aria="filtersLabel" aria-label="تصفية المقالات"></div>
-      <div id="articleList" class="article-grid"></div>
-    </section>
-
-    <footer class="app-footer card">
-      <p class="muted" data-i18n="footerNote">تُحفظ بياناتك محلياً على جهازك فقط.</p>
-      <button type="button" id="resetBtn" class="btn danger" data-i18n="reset">إعادة ضبط</button>
-    </footer>
-
-  </main>
-</body>
-</html>
-/* =========================================================
-   BiteWise — styles.css
-   Glassmorphism • RTL/LTR • Auto/Light/Dark
-   ========================================================= */
-
-*, *::before, *::after { box-sizing: border-box; }
-
-:root {
-  color-scheme: light;
-
-  --bg: #f2f8f4;
-  --nav-bg: rgba(242, 248, 244, 0.86);
-  --bg-grad-1: rgba(34, 197, 94, 0.20);
-  --bg-grad-2: rgba(56, 189, 248, 0.14);
-
-  --card: rgba(255, 255, 255, 0.72);
-  --card-border: rgba(255, 255, 255, 0.65);
-
-  --text: #0f2418;
-  --muted: #5b7065;
-
-  --primary: #16a34a;
-  --primary-700: #15803d;
-  --danger: #dc2626;
-  --warn: #d97706;
-
-  --shadow: 0 12px 32px rgba(15, 36, 24, 0.10);
-
-  --input-bg: rgba(255, 255, 255, 0.86);
-  --input-border: rgba(15, 36, 24, 0.14);
-
-  --chip-bg: rgba(22, 163, 74, 0.10);
-  --focus: #0284c7;
-
-  --radius: 18px;
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-
-  --bg: #06110b;
-  --nav-bg: rgba(6, 17, 11, 0.86);
-  --bg-grad-1: rgba(34, 197, 94, 0.20);
-  --bg-grad-2: rgba(56, 189, 248, 0.10);
-
-  --card: rgba(14, 30, 21, 0.72);
-  --card-border: rgba(255, 255, 255, 0.09);
-
-  --text: #e9f6ee;
-  --muted: #9bb2a5;
-
-  --primary: #22c55e;
-  --primary-700: #16a34a;
-  --danger: #f87171;
-  --warn: #fbbf24;
-
-  --shadow: 0 14px 40px rgba(0, 0, 0, 0.48);
-
-  --input-bg: rgba(255, 255, 255, 0.06);
-  --input-border: rgba(255, 255, 255, 0.15);
-
-  --chip-bg: rgba(34, 197, 94, 0.14);
-  --focus: #38bdf8;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root[data-theme="auto"] {
-    color-scheme: dark;
-
-    --bg: #06110b;
-    --nav-bg: rgba(6, 17, 11, 0.86);
-    --bg-grad-1: rgba(34, 197, 94, 0.20);
-    --bg-grad-2: rgba(56, 189, 248, 0.10);
-
-    --card: rgba(14, 30, 21, 0.72);
-    --card-border: rgba(255, 255, 255, 0.09);
-
-    --text: #e9f6ee;
-    --muted: #9bb2a5;
-
-    --primary: #22c55e;
-    --primary-700: #16a34a;
-    --danger: #f87171;
-    --warn: #fbbf24;
-
-    --shadow: 0 14px 40px rgba(0, 0, 0, 0.48);
-
-    --input-bg: rgba(255, 255, 255, 0.06);
-    --input-border: rgba(255, 255, 255, 0.15);
-
-    --chip-bg: rgba(34, 197, 94, 0.14);
-    --focus: #38bdf8;
-  }
-}
-
-[hidden] { display: none !important; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  font-family: "Segoe UI", Tahoma, "Noto Kufi Arabic", system-ui, -apple-system, sans-serif;
-  color: var(--text);
-  background:
-    radial-gradient(900px 500px at 90% -10%, var(--bg-grad-1), transparent 60%),
-    radial-gradient(800px 500px at -10% 10%, var(--bg-grad-2), transparent 55%),
-    var(--bg);
-  background-attachment: fixed;
-  line-height: 1.6;
-  text-align: start;
-  -webkit-font-smoothing: antialiased;
-  overflow-wrap: break-word;
-}
-
-h2 { margin: 0 0 6px; font-size: 1.3rem; letter-spacing: -0.01em; }
-h3 { margin: 18px 0 8px; font-size: 1rem; }
-p  { margin: 0.35rem 0; }
-
-.muted { color: var(--muted); }
-
-.sr-only {
-  position: absolute !important;
-  width: 1px; height: 1px;
-  padding: 0; margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-.skip-link {
-  position: absolute;
-  inset-inline-start: 12px;
-  top: -60px;
-  z-index: 100;
-  padding: 10px 14px;
-  border-radius: 0 0 12px 12px;
-  background: var(--primary);
-  color: #fff;
-  text-decoration: none;
-  font-weight: 700;
-  transition: top 0.15s ease;
-}
-.skip-link:focus { top: 0; }
-
-:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
-}
-
-/* ================= Header ================= */
-
-.app-header {
-  max-width: 1100px;
-  margin-inline: auto;
-  padding: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-}
-
-.logo-wrap {
-  width: 44px;
-  height: 44px;
-  flex: 0 0 auto;
-  border-radius: 14px;
-  overflow: hidden;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.logo {
-  display: block;
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
-}
-
-.logo-fallback {
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, var(--primary), var(--primary-700));
-  color: #fff;
-  font-weight: 800;
-  letter-spacing: 0.5px;
-}
-
-.brand-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.25;
-  min-width: 0;
-}
-
-.app-title { font-weight: 800; font-size: 1.18rem; }
-.tagline   { color: var(--muted); font-size: 0.82rem; }
-
-.header-controls {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.theme-switch {
-  display: flex;
-  align-items: center;
-  gap: 3px;
-  padding: 3px;
-  border-radius: 999px;
-  border: 1px solid var(--input-border);
-  background: var(--input-bg);
-}
-
-.theme-btn {
-  border: 0;
-  background: transparent;
-  color: var(--text);
-  font: inherit;
-  font-size: 0.82rem;
-  padding: 7px 12px;
-  border-radius: 999px;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background 0.15s ease, color 0.15s ease;
-}
-.theme-btn:hover { background: var(--chip-bg); }
-.theme-btn.active,
-.theme-btn[aria-pressed="true"] {
-  background: var(--primary);
-  color: #fff;
-}
-
-.lang-btn {
-  border: 1px solid var(--input-border);
-  background: var(--input-bg);
-  border-radius: 999px;
-  padding: 8px 14px;
-  font-weight: 800;
-  font-size: 0.82rem;
-}
-
-/* ================= Section nav ================= */
-
-.section-nav {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  max-width: 1100px;
-  margin-inline: auto;
-  padding: 10px 16px;
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  background: var(--nav-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--card-border);
-  scrollbar-width: none;
-}
-.section-nav::-webkit-scrollbar { display: none; }
-
-.nav-link {
-  flex: 0 0 auto;
-  padding: 8px 14px;
-  border-radius: 999px;
-  text-decoration: none;
-  color: var(--text);
-  background: var(--chip-bg);
-  font-size: 0.86rem;
-  font-weight: 600;
-  white-space: nowrap;
-  border: 1px solid transparent;
-  transition: background 0.15s ease, color 0.15s ease;
-}
-.nav-link:hover { background: var(--chip-bg); }
-.nav-link[aria-current="true"] {
-  background: var(--primary);
-  color: #fff;
-}
-
-/* ================= Layout ================= */
-
-main {
-  max-width: 1100px;
-  margin-inline: auto;
-  padding: 18px 16px 56px;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-section[id] { scroll-margin-top: 90px; }
-
-.card {
-  background: var(--card);
-  border: 1px solid var(--card-border);
-  border-radius: var(--radius);
-  padding: 18px;
-  box-shadow: var(--shadow);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-}
-
-/* ================= Ticker ================= */
-
-.ticker {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  padding: 12px 14px;
-}
-
-.ticker-text {
-  flex: 1 1 200px;
-  min-width: 0;
-  margin: 0;
-  text-align: center;
-  font-size: 0.95rem;
-  font-weight: 600;
-  min-height: 1.6em;
-}
-
-.icon-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  flex: 0 0 auto;
-  border-radius: 12px;
-  border: 1px solid var(--input-border);
-  background: var(--input-bg);
-  color: var(--text);
-  font-size: 0.9rem;
-  cursor: pointer;
-  transition: background 0.15s ease;
-}
-.icon-btn:hover { background: var(--chip-bg); }
-
-.ticker-toggle { margin-inline-start: auto; }
-
-/* ================= Forms & buttons ================= */
-
-.inline-form {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin: 12px 0;
-}
-
-.inline-form input {
-  flex: 1 1 150px;
-  min-width: 0;
-}
-
-input {
-  padding: 10px 12px;
-  border-radius: 12px;
-  border: 1px solid var(--input-border);
-  background: var(--input-bg);
-  color: var(--text);
-  font: inherit;
-  font-size: 0.95rem;
-}
-
-input::placeholder { color: var(--muted); opacity: 0.85; }
-
-.btn {
-  padding: 10px 16px;
-  border-radius: 12px;
-  border: 1px solid transparent;
-  font: inherit;
-  font-size: 0.9rem;
-  font-weight: 700;
-  cursor: pointer;
-  background: var(--chip-bg);
-  color: var(--text);
-  flex: 0 0 auto;
-  transition: background 0.15s ease, opacity 0.15s ease;
-}
-.btn:disabled { opacity: 0.55; cursor: default; }
-
-.btn.primary { background: var(--primary); color: #fff; }
-.btn.primary:hover:not(:disabled) { background: var(--primary-700); }
-
-.btn.ghost {
-  background: transparent;
-  border-color: var(--input-border);
-  margin-top: 12px;
-}
-
-.btn.danger { background: var(--danger); color: #fff; }
-
-/* ================= Budget stats ================= */
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 10px;
-  margin: 12px 0;
-}
-
-.stat {
-  background: var(--chip-bg);
-  border-radius: 14px;
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.stat-label { font-size: 0.78rem; color: var(--muted); }
-.stat strong { font-size: 1.25rem; }
-.stat strong.neg { color: var(--danger); }
-
-/* ================= Chips ================= */
-
-.chip-list {
-  list-style: none;
-  padding: 0;
-  margin: 8px 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.chip {
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: var(--chip-bg);
-  font-size: 0.82rem;
-  font-weight: 600;
-}
-.chip-danger { background: rgba(220, 38, 38, 0.15); color: var(--danger); }
-.chip-warn   { background: rgba(217, 119, 6, 0.15); color: var(--warn); }
-
-/* ================= Meal table ================= */
-
-.table-wrap { overflow-x: auto; }
-
-.meal-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.9rem;
-}
-
-.meal-table th,
-.meal-table td {
-  text-align: start;
-  padding: 8px;
-  border-bottom: 1px solid var(--input-border);
-}
-
-.meal-table th {
-  color: var(--muted);
-  font-weight: 600;
-  font-size: 0.8rem;
-}
-
-.meal-table tr:last-child td { border-bottom: 0; }
-
-/* ================= Item lists ================= */
-
-.item-list {
-  list-style: none;
-  padding: 0;
-  margin: 12px 0 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
-  border-radius: 14px;
-  background: var(--input-bg);
-  border: 1px solid var(--input-border);
-}
-
-.item-danger { border-color: rgba(220, 38, 38, 0.5); background: rgba(220, 38, 38, 0.08); }
-.item-warn   { border-color: rgba(217, 119, 6, 0.45); }
-
-.item-name { flex: 1; min-width: 0; font-weight: 600; }
-
-.item-done .item-name {
-  text-decoration: line-through;
-  opacity: 0.6;
-}
-
-.item-meta {
-  font-size: 0.8rem;
-  color: var(--muted);
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-}
-
-.badge {
-  padding: 3px 8px;
-  border-radius: 999px;
-  background: var(--chip-bg);
-  font-size: 0.75rem;
-  font-weight: 600;
-  white-space: nowrap;
-}
-.badge-danger { background: rgba(220, 38, 38, 0.16); color: var(--danger); }
-.badge-warn   { background: rgba(217, 119, 6, 0.16); color: var(--warn); }
-
-.item-delete,
-.check {
-  flex: 0 0 auto;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  border: 1px solid var(--input-border);
-  background: transparent;
-  color: var(--muted);
-  font-size: 0.85rem;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.15s ease, color 0.15s ease;
-}
-.item-delete:hover { background: rgba(220, 38, 38, 0.16); color: var(--danger); }
-
-.check.is-done {
-  background: var(--primary);
-  border-color: transparent;
-  color: #fff;
-}
-
-.empty {
-  color: var(--muted);
-  font-size: 0.88rem;
-  margin-top: 8px;
-}
-
-/* ================= Recipes ================= */
-
-.recipe-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 12px;
-  margin-top: 10px;
-}
-
-.recipe-card {
-  background: var(--input-bg);
-  border: 1px solid var(--input-border);
-  border-radius: 16px;
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.recipe-name { margin: 0; font-weight: 700; font-size: 1rem; }
-
-.ingredients {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.ingredients li {
-  background: var(--chip-bg);
-  border-radius: 999px;
-  padding: 4px 10px;
-  font-size: 0.8rem;
-}
-
-.recipe-card .btn { margin-top: auto; }
-
-/* ================= Compare ================= */
-
-.compare-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 12px;
-  margin-top: 10px;
-}
-
-.compare-card {
-  background: var(--input-bg);
-  border: 1px solid var(--input-border);
-  border-radius: 16px;
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.compare-title { margin: 0; font-weight: 700; font-size: 1rem; }
-
-.compare-cols {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-
-.compare-col {
-  border-radius: 12px;
-  padding: 10px;
-  font-size: 0.84rem;
-}
-
-.compare-col h4 {
-  margin: 0 0 4px;
-  font-size: 0.76rem;
-  color: var(--muted);
-  font-weight: 600;
-}
-
-.compare-col p { margin: 0; }
-
-.compare-col.healthy {
-  background: rgba(22, 163, 74, 0.12);
-  border: 1px solid rgba(22, 163, 74, 0.35);
-}
-
-.compare-col.econ {
-  background: rgba(217, 119, 6, 0.12);
-  border: 1px solid rgba(217, 119, 6, 0.35);
-}
-
-.compare-note { margin: 0; font-size: 0.78rem; color: var(--muted); }
-
-/* ================= Articles ================= */
-
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 10px 0;
-}
-
-.filter-btn {
-  padding: 7px 14px;
-  border-radius: 999px;
-  border: 1px solid var(--input-border);
-  background: transparent;
-  color: var(--text);
-  font: inherit;
-  font-size: 0.85rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
-}
-.filter-btn:hover { background: var(--chip-bg); }
-.filter-btn.active {
-  background: var(--primary);
-  color: #fff;
-  border-color: transparent;
-}
-
-.article-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 12px;
-}
-
-.article-card {
-  background: var(--input-bg);
-  border: 1px solid var(--input-border);
-  border-radius: 16px;
-  padding: 14px;
-}
-
-.article-cat {
-  display: inline-block;
-  font-size: 0.72rem;
-  font-weight: 700;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: var(--chip-bg);
-  color: var(--primary);
-  margin-bottom: 6px;
-}
-
-.article-title { margin: 0 0 4px; font-size: 0.95rem; font-weight: 700; }
-.article-excerpt { margin: 0; font-size: 0.85rem; color: var(--muted); }
-
-/* ================= Footer ================= */
-
-.app-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.app-footer .btn { margin-top: 0; }
-
-/* ================= Responsive ================= */
-
-@media (max-width: 640px) {
-  .app-header { padding: 12px; }
-  .header-controls { width: 100%; justify-content: space-between; }
-  main { padding: 14px 12px 44px; gap: 14px; }
-  .card { padding: 14px; }
-  h2 { font-size: 1.15rem; }
-  .compare-cols { grid-template-columns: 1fr; }
-  .ticker-text { flex-basis: 100%; order: -1; }
-  .ticker-toggle { margin-inline-start: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  * { transition: none !important; }
-}
-/* =========================================================
-   BiteWise — app.js
-   ========================================================= */
-(function () {
-  'use strict';
-
-  var STORAGE_KEY = 'bitewise.v1';
-
-  /* ---------------- safe storage ---------------- */
-
-  var storage = {
-    get: function (key, fallback) {
-      try {
-        var raw = window.localStorage.getItem(key);
-        if (!raw) return fallback;
-        var parsed = JSON.parse(raw);
-        return parsed === null ? fallback : parsed;
-      } catch (err) {
-        return fallback;
-      }
-    },
-    set: function (key, value) {
-      try {
-        window.localStorage.setItem(key, JSON.stringify(value));
-        return true;
-      } catch (err) {
-        return false;
-      }
-    }
-  };
-
-  /* ---------------- i18n ---------------- */
-
-  var I18N = {
-    ar: {
-      dir: 'rtl',
-      ui: {
-        skipLink: 'تخطَّ إلى المحتوى',
-        tagline: 'خطّط، ادّخر، وقلّل الهدر',
-        themeLabel: 'السمة',
-        themeAuto: 'تلقائي',
-        themeLight: 'نهار',
-        themeDark: 'ليل',
-        navLabel: 'أقسام التطبيق',
-        navBudget: 'الميزانية',
-        navInventory: 'المخزون',
-        navRecipes: 'الوصفات',
-        navCompare: 'مقارنة',
-        navShopping: 'التسوق',
-        navArticles: 'المقالات',
-        tickerLabel: 'نصيحة سريعة',
-        prev: 'السابق',
-        next: 'التالي',
-        pause: 'إيقاف',
-        play: 'تشغيل',
-        budgetTitle: 'الميزانية والتخطيط',
-        budgetDesc: 'حدّد ميزانيتك الأسبوعية وتابع تكلفة المخزون والمتبقي.',
-        budgetLabel: 'الميزانية الأسبوعية',
-        budgetPlaceholder: 'مثال: 300',
-        save: 'حفظ',
-        stockCost: 'تكلفة المخزون',
-        remaining: 'المتبقي',
-        expiringTitle: 'الأصناف الأقرب انتهاءً',
-        emptyExpiring: 'لا توجد أصناف بعد.',
-        mealPlanTitle: 'خطة الوجبات المقترحة',
-        dayCol: 'اليوم',
-        mealCol: 'الوجبة المقترحة',
-        usePrefix: 'استخدم',
-        inventoryTitle: 'المخزون والصلاحية',
-        itemNameLabel: 'اسم الصنف',
-        itemNamePh: 'اسم الصنف',
-        itemDaysLabel: 'الأيام المتبقية',
-        itemDaysPh: 'الأيام المتبقية',
-        itemCostLabel: 'التكلفة',
-        itemCostPh: 'التكلفة',
-        add: 'إضافة',
-        delete: 'حذف',
-        emptyInventory: 'المخزون فارغ. أضف أول صنف.',
-        recipesTitle: 'الوصفات والمكونات',
-        addIngredients: 'أضف المكونات إلى التسوق',
-        added: '✓ تمت الإضافة',
-        compareTitle: 'مقارنة: صحي VS اقتصادي',
-        healthy: 'البديل الصحي',
-        economical: 'البديل الاقتصادي',
-        shoppingTitle: 'قائمة التسوق الذكية',
-        shoppingLabel: 'عنصر جديد',
-        shoppingPh: 'أضف عنصراً…',
-        emptyShopping: 'قائمة التسوق فارغة.',
-        clearDone: 'حذف المكتمل',
-        markDone: 'تعليم كمكتمل',
-        articlesTitle: 'المقالات والنصائح',
-        filtersLabel: 'تصفية المقالات حسب التصنيف',
-        emptyArticles: 'لا توجد مقالات في هذا التصنيف.',
-        footerNote: 'تُحفظ بياناتك محلياً على جهازك فقط.',
-        reset: 'إعادة ضبط',
-        confirmReset: 'هل تريد إعادة ضبط جميع البيانات؟ لا يمكن التراجع عن ذلك.',
-        errBudget: 'أدخل ميزانية صحيحة (0 أو أكثر).',
-        errName: 'أدخل اسم الصنف.',
-        errDays: 'أدخل عدد أيام صحيحاً بين 0 و365.',
-        errCost: 'أدخل تكلفة صحيحة (0 أو أكثر).',
-        errShop: 'أدخل اسم العنصر.'
-      },
-      tips: [
-        'اشترِ الخضار الموسمية — أرخص وأطازج.',
-        'خطّط وجبات الأسبوع قبل التسوق لتقليل الهدر.',
-        'خزّن الخبز في الفريزر ليبقى طازجاً أسبوعاً.',
-        'استخدم ما ينتهي قريباً في أول وجبة اليوم.',
-        'قارن سعر الكيلو قبل شراء العبوات الكبيرة.',
-        'الماء بدل المشروبات المحلاة يوفّر المال والصحة.'
-      ],
-      days: ['السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'],
-      meals: [
-        'شوفان بالحليب والموز',
-        'سلطة دجاج مشوية',
-        'شوربة عدس مع خبز محمص',
-        'أرز بني مع خضار سوتيه',
-        'بيض وجبن مع سلطة',
-        'معكرونة بالصلصة الحمراء',
-        'فواكه موسمية ومكسرات'
-      ],
-      daysFmt: function (n) {
-        if (n === 0) return 'اليوم';
-        if (n === 1) return 'يوم واحد';
-        if (n === 2) return 'يومان';
-        if (n <= 10) return n + ' أيام';
-        return n + ' يوماً';
-      },
-      categories: {
-        all: 'الكل',
-        nutrition: 'التغذية',
-        diabetes: 'السكري',
-        child: 'الطفل',
-        waste: 'تقليل الهدر'
-      },
-      recipes: [
-        { name: 'شوفان الفطور', ingredients: ['شوفان', 'حليب', 'موز', 'قرفة'] },
-        { name: 'سلطة الدجاج', ingredients: ['دجاج', 'خس', 'طماطم', 'ليمون', 'زيت زيتون'] },
-        { name: 'شوربة العدس', ingredients: ['عدس', 'بصل', 'جزر', 'كمون'] },
-        { name: 'أرز بالخضار', ingredients: ['أرز', 'جزر', 'بازيلاء', 'زيت زيتون'] },
-        { name: 'بيض بالطماطم', ingredients: ['بيض', 'طماطم', 'بصل'] },
-        { name: 'سموذي الفواكه', ingredients: ['موز', 'تفاح', 'حليب'] }
-      ],
-      compares: [
-        {
-          title: 'الفطور',
-          healthy: 'شوفان + حليب + موز',
-          economical: 'خبز + جبن + شاي منزلي',
-          note: 'البديل الاقتصادي أرخص ~40% ويُشبع بنفس القدر.'
-        },
-        {
-          title: 'الغداء',
-          healthy: 'صدر دجاج مشوي + أرز بني',
-          economical: 'عدس + أرز + خضار',
-          note: 'العدس يوفّر ~50% من التكلفة ويوفّر بروتيناً نباتياً.'
-        },
-        {
-          title: 'وجبة خفيفة',
-          healthy: 'مكسرات نيئة + تفاح',
-          economical: 'خيار + خبز أسمر',
-          note: 'الخيار رخيص جداً ويمنح إحساس الشبع.'
-        },
-        {
-          title: 'المشروب',
-          healthy: 'ماء + ليمون',
-          economical: 'شاي منزلي بدون سكر',
-          note: 'تجنّب المشروبات الجاهزة يوفّر مبلغاً أسبوعياً ملحوظاً.'
-        }
-      ],
-      articles: [
-        { cat: 'nutrition', title: 'قاعدة الطبق المتوازن', excerpt: 'نصف الطبق خضار، ربع بروتين، وربع نشويات كاملة.' },
-        { cat: 'nutrition', title: 'لا تتجاهل الفطور', excerpt: 'وجبة صباحية بسيطة تقلّل الشراء العشوائي لاحقاً.' },
-        { cat: 'diabetes', title: 'اختر الحبوب الكاملة', excerpt: 'الشوفان والبرغل يرفعان السكر ببطء مقارنة بالخبز الأبيض.' },
-        { cat: 'diabetes', title: 'وجبات صغيرة منتظمة', excerpt: 'تقسيم الوجبات يساعد على استقرار مستوى السكر.' },
-        { cat: 'child', title: 'أشرك طفلك في التخطيط', excerpt: 'الأطفال يأكلون ما يشاركون في اختياره.' },
-        { cat: 'child', title: 'سناكات صحية جاهزة', excerpt: 'جهّز الجزر والخيار والفواكه في الثلاجة.' },
-        { cat: 'waste', title: 'قاعدة FIFO', excerpt: 'قدّم الأقدم أولاً: ضع الجديد في الخلف دائماً.' },
-        { cat: 'waste', title: 'يوم «الثلاجة»', excerpt: 'خصص يوماً أسبوعياً لطهي البواقي قبل أن تفسد.' }
-      ]
-    },
-
-    en: {
-      dir: 'ltr',
-      ui: {
-        skipLink: 'Skip to content',
-        tagline: 'Plan, save, waste less',
-        themeLabel: 'Theme',
-        themeAuto: 'Auto',
-        themeLight: 'Light',
-        themeDark: 'Dark',
-        navLabel: 'App sections',
-        navBudget: 'Budget',
-        navInventory: 'Inventory',
-        navRecipes: 'Recipes',
-        navCompare: 'Compare',
-        navShopping: 'Shopping',
-        navArticles: 'Articles',
-        tickerLabel: 'Quick tip',
-        prev: 'Previous',
-        next: 'Next',
-        pause: 'Pause',
-        play: 'Play',
-        budgetTitle: 'Budget & Planning',
-        budgetDesc: 'Set your weekly budget and track stock cost and remaining balance.',
-        budgetLabel: 'Weekly budget',
-        budgetPlaceholder: 'e.g. 300',
-        save: 'Save',
-        stockCost: 'Stock cost',
-        remaining: 'Remaining',
-        expiringTitle: 'Closest to expiring',
-        emptyExpiring: 'No items yet.',
-        mealPlanTitle: 'Suggested meal plan',
-        dayCol: 'Day',
-        mealCol: 'Suggested meal',
-        usePrefix: 'use',
-        inventoryTitle: 'Inventory & Expiry',
-        itemNameLabel: 'Item name',
-        itemNamePh: 'Item name',
-        itemDaysLabel: 'Days remaining',
-        itemDaysPh: 'Days left',
-        itemCostLabel: 'Cost',
-        itemCostPh: 'Cost',
-        add: 'Add',
-        delete: 'Delete',
-        emptyInventory: 'Inventory is empty. Add your first item.',
-        recipesTitle: 'Recipes & Ingredients',
-        addIngredients: 'Add ingredients to shopping',
-        added: '✓ Added',
-        compareTitle: 'Compare: Healthy VS Economical',
-        healthy: 'Healthy option',
-        economical: 'Economical option',
-        shoppingTitle: 'Smart shopping list',
-        shoppingLabel: 'New item',
-        shoppingPh: 'Add an item…',
-        emptyShopping: 'Shopping list is empty.',
-        clearDone: 'Clear completed',
-        markDone: 'Mark as done',
-        articlesTitle: 'Articles & Tips',
-        filtersLabel: 'Filter articles by category',
-        emptyArticles: 'No articles in this category.',
-        footerNote: 'Your data is stored locally on your device only.',
-        reset: 'Reset',
-        confirmReset: 'Reset all data? This cannot be undone.',
-        errBudget: 'Enter a valid budget (0 or more).',
-        errName: 'Enter the item name.',
-        errDays: 'Enter a whole number of days between 0 and 365.',
-        errCost: 'Enter a valid cost (0 or more).',
-        errShop: 'Enter the item name.'
-      },
-      tips: [
-        'Buy seasonal vegetables — cheaper and fresher.',
-        'Plan weekly meals before shopping to cut waste.',
-        'Freeze bread to keep it fresh for a week.',
-        'Use soon-to-expire items in today’s first meal.',
-        'Compare price per kilo before buying bulk.',
-        'Water instead of sugary drinks saves money and health.'
-      ],
-      days: ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-      meals: [
-        'Oatmeal with milk & banana',
-        'Grilled chicken salad',
-        'Lentil soup with toasted bread',
-        'Brown rice with sautéed veggies',
-        'Eggs & cheese with salad',
-        'Pasta with tomato sauce',
-        'Seasonal fruits & nuts'
-      ],
-      daysFmt: function (n) {
-        if (n === 0) return 'Today';
-        if (n === 1) return '1 day';
-        return n + ' days';
-      },
-      categories: {
-        all: 'All',
-        nutrition: 'Nutrition',
-        diabetes: 'Diabetes',
-        child: 'Child',
-        waste: 'Waste reduction'
-      },
-      recipes: [
-        { name: 'Breakfast oatmeal', ingredients: ['Oats', 'Milk', 'Banana', 'Cinnamon'] },
-        { name: 'Chicken salad', ingredients: ['Chicken', 'Lettuce', 'Tomato', 'Lemon', 'Olive oil'] },
-        { name: 'Lentil soup', ingredients: ['Lentils', 'Onion', 'Carrot', 'Cumin'] },
-        { name: 'Rice with veggies', ingredients: ['Rice', 'Carrot', 'Peas', 'Olive oil'] },
-        { name: 'Eggs with tomato', ingredients: ['Eggs', 'Tomato', 'Onion'] },
-        { name: 'Fruit smoothie', ingredients: ['Banana', 'Apple', 'Milk'] }
-      ],
-      compares: [
-        {
-          title: 'Breakfast',
-          healthy: 'Oats + milk + banana',
-          economical: 'Bread + cheese + home tea',
-          note: 'The economical option costs ~40% less and is equally filling.'
-        },
-        {
-          title: 'Lunch',
-          healthy: 'Grilled chicken breast + brown rice',
-          economical: 'Lentils + rice + veggies',
-          note: 'Lentils save ~50% and provide plant protein.'
-        },
-        {
-          title: 'Snack',
-          healthy: 'Raw nuts + apple',
-          economical: 'Cucumber + whole-wheat bread',
-          note: 'Cucumber is very cheap and keeps you full.'
-        },
-        {
-          title: 'Drink',
-          healthy: 'Water + lemon',
-          economical: 'Home-made unsweetened tea',
-          note: 'Skipping bottled drinks saves a noticeable weekly amount.'
-        }
-      ],
-      articles: [
-        { cat: 'nutrition', title: 'The balanced plate rule', excerpt: 'Half veggies, a quarter protein, a quarter whole grains.' },
-        { cat: 'nutrition', title: 'Never skip breakfast', excerpt: 'A simple morning meal reduces random buying later.' },
-        { cat: 'diabetes', title: 'Choose whole grains', excerpt: 'Oats and bulgur raise blood sugar more slowly than white bread.' },
-        { cat: 'diabetes', title: 'Small, regular meals', excerpt: 'Splitting meals helps stabilize blood sugar.' },
-        { cat: 'child', title: 'Involve your child in planning', excerpt: 'Children eat what they help choose.' },
-        { cat: 'child', title: 'Ready healthy snacks', excerpt: 'Prep carrots, cucumber and fruit in the fridge.' },
-        { cat: 'waste', title: 'FIFO rule', excerpt: 'Serve the oldest first — always put new items at the back.' },
-        { cat: 'waste', title: '“Fridge day”', excerpt: 'Dedicate one weekly day to cooking leftovers before they spoil.' }
-      ]
-    }
-  };
-
-  /* ---------------- state ---------------- */
-
-  function seedInventory() {
-    return [
-      { id: 'seed1', name: 'حليب',   nameEn: 'Milk',    days: 2,   cost: 8 },
-      { id: 'seed2', name: 'خبز',    nameEn: 'Bread',   days: 1,   cost: 5 },
-      { id: 'seed3', name: 'دجاج',   nameEn: 'Chicken', days: 3,   cost: 30 },
-      { id: 'seed4', name: 'أرز',    nameEn: 'Rice',    days: 120, cost: 25 },
-      { id: 'seed5', name: 'تفاح',   nameEn: 'Apples',  days: 6,   cost: 12 }
-    ];
-  }
-
-  function seedShopping() {
-    return [
-      { id: 'shop1', name: 'بيض',           nameEn: 'Eggs',       done: false },
-      { id: 'shop2', name: 'زيت زيتون',     nameEn: 'Olive oil',  done: true }
-    ];
-  }
-
-  function defaultState() {
-    return {
-      lang: 'ar',
-      theme: 'auto',
-      budget: 300,
-      inventory: seedInventory(),
-      shopping: seedShopping(),
-      articleFilter: 'all',
-      tickerIndex: 0,
-      tickerPaused: false
-    };
-  }
-
-  var state = defaultState();
-  var idCounter = 0;
-  var tickerTimer = null;
-
-  function newId() {
-    idCounter += 1;
-    return 'bw' + Date.now().toString(36) + idCounter.toString(36);
-  }
-
-  function clampNum(v, min, max) {
-    var n = Number(v);
-    if (!isFinite(n)) n = min;
-    return Math.min(max, Math.max(min, n));
-  }
-
-  function fmt(n) {
-    var num = Number(n);
-    if (!isFinite(num)) return '0';
-    return num.toLocaleString('en-US', { maximumFractionDigits: 2 });
-  }
-
-  /* ---------------- persistence ---------------- */
-
-  function save() {
-    storage.set(STORAGE_KEY, {
-      lang: state.lang,
-      theme: state.theme,
-      budget: state.budget,
-      inventory: state.inventory,
-      shopping: state.shopping,
-      articleFilter: state.articleFilter,
-      tickerIndex: state.tickerIndex,
-      tickerPaused: state.tickerPaused
-    });
-  }
-
-  function sanitizeInventory(arr) {
-    if (!Array.isArray(arr)) return null;
-    var out = [];
-    arr.forEach(function (it) {
-      if (!it || typeof it !== 'object') return;
-      var name = typeof it.name === 'string' ? it.name.trim().slice(0, 80) : '';
-      if (!name) return;
-      out.push({
-        id: typeof it.id === 'string' ? it.id : newId(),
-        name: name,
-        nameEn: typeof it.nameEn === 'string' ? it.nameEn.slice(0, 80) : name,
-        days: Math.round(clampNum(it.days, 0, 365)),
-        cost: Math.round(clampNum(it.cost, 0, 1000000) * 100) / 100
-      });
-    });
-    return out;
-  }
-
-  function sanitizeShopping(arr) {
-    if (!Array.isArray(arr)) return null;
-    var out = [];
-    arr.forEach(function (it) {
-      if (!it || typeof it !== 'object') return;
-      var name = typeof it.name === 'string' ? it.name.trim().slice(0, 80) : '';
-      if (!name) return;
-      out.push({
-        id: typeof it.id === 'string' ? it.id : newId(),
-        name: name,
-        nameEn: typeof it.nameEn === 'string' ? it.nameEn.slice(0, 80) : name,
-        done: !!it.done
-      });
-    });
-    return out;
-  }
-
-  function load() {
-    var base = defaultState();
-    var saved = storage.get(STORAGE_KEY, null);
-    if (!saved || typeof saved !== 'object') return base;
-
-    var out = {
-      lang: (saved.lang === 'en' || saved.lang === 'ar') ? saved.lang : base.lang,
-      theme: (saved.theme === 'auto' || saved.theme === 'light' || saved.theme === 'dark') ? saved.theme : base.theme,
-      budget: typeof saved.budget === 'number' && isFinite(saved.budget) && saved.budget >= 0
-        ? Math.round(saved.budget * 100) / 100
-        : base.budget,
-      inventory: sanitizeInventory(saved.inventory) || base.inventory,
-      shopping: sanitizeShopping(saved.shopping) || base.shopping,
-      articleFilter: typeof saved.articleFilter === 'string' ? saved.articleFilter : 'all',
-      tickerIndex: typeof saved.tickerIndex === 'number' && isFinite(saved.tickerIndex) ? saved.tickerIndex : 0,
-      tickerPaused: !!saved.tickerPaused
-    };
-    return out;
-  }
-
-  /* ---------------- helpers ---------------- */
-
-  function dict() {
-    return I18N[state.lang] || I18N.ar;
-  }
-
-  function make(tag, className, text) {
-    var node = document.createElement(tag);
-    if (className) node.className = className;
-    if (text !== undefined && text !== null) node.textContent = String(text);
-    return node;
-  }
-
-  function itemName(it) {
-    if (state.lang === 'en' && it.nameEn) return it.nameEn;
-    return it.name;
-  }
+  </section>
+</main>
+<footer class="footer" id="footerText">BiteWise — محتوى توعوي عام. لا يُعد بديلًا عن استشارة الطبيب أو اختصاصي التغذية.</footer>
+
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const stories=[
+{cat:'health',icon:'✚',color:'#176b83',tag:'إرشادات علمية',date:'2 ديسمبر 2026',title:'منظمة الصحة العالمية تنشر إرشادات جديدة لتقييم جودة الأنظمة الغذائية',summary:'تركّز الإرشادات المشتركة بين منظمة الصحة العالمية ومنظمة الأغذية والزراعة واليونيسف على كفاية الغذاء وتنوّعه والاعتدال فيه، وتدعم قياس جودة الأنظمة الغذائية على مستوى السكان.',source:'https://www.who.int/publications/i/item/9789240125360',org:'منظمة الصحة العالمية'},
+{cat:'nutrition',icon:'◉',color:'#20b9ad',tag:'تقرير عالمي',date:'1 ديسمبر 2026',title:'تقرير جديد من الفاو يناقش جعل الغذاء الصحي متاحًا وبأسعار مناسبة',summary:'يجمع التقرير أدلة عالمية حول أنماط الغذاء الصحي، وتحديات إتاحة الفواكه والخضروات والبقول والحبوب الكاملة والأغذية المغذية بأسعار يمكن تحمّلها.',source:'https://www.fao.org/newsroom/detail/fao-report-calls-for-policy-shift-in-agriculture-systems-to-support-healthy-diets/en',org:'منظمة الأغذية والزراعة'},
+{cat:'women',icon:'❋',color:'#c83f62',tag:'تحديث مؤسسي',date:'17 ديسمبر 2026',title:'منظمة الصحة العالمية تعمل على تحديث قاعدة الأدلة المتعلقة بصحة المرأة',summary:'يتناول الإعلان عملًا بحثيًا لتجميع بيانات صحة المرأة عبر مراحل الحياة، بهدف دعم الأولويات الصحية والأدلة اللازمة للسياسات والبرامج المستقبلية.',source:'https://www.who.int/news-room/articles-detail/call-for-consultant--women-and-health-data-mapping-and-visualization',org:'منظمة الصحة العالمية'},
+{cat:'child',icon:'♡',color:'#ffad91',tag:'أخبار الطفولة',date:'11 ديسمبر 2026',title:'اليونيسف تستعرض ثمانية عقود من العمل لصحة الأطفال وتغذيتهم وحمايتهم',summary:'يشير التحديث إلى دور الوصول إلى التغذية والتعليم والتحصين والمياه الآمنة والحماية في تحسين حياة الأطفال، مع استمرار تحديات الفقر والنزاعات والمناخ.',source:'https://www.unicef.org/press-releases/fast-facts-unicef-marks-80-years-transforming-childrens-lives-yet-millions-remain',org:'منظمة اليونيسف'},
+{cat:'kitchen',icon:'♨',color:'#87503d',tag:'مطبخ العالم',date:'دليل وصفة',title:'من المطبخ الياباني: طبق أرز بالخضروات والبيض',summary:'فكرة منزلية مستوحاة من أطباق الأرز اليابانية: أرز مطهو، خضروات موسمية، وبيض مطهو جيدًا. يمكن إضافة صلصة الصويا بكمية معتدلة أو استبدالها بليمون وسمسم.',source:'https://www.who.int/news-room/fact-sheets/detail/healthy-diet',org:'وصفة تحريرية — مبادئ الغذاء الصحي من WHO'},
+{cat:'health',icon:'✚',color:'#176b83',tag:'صحة عامة',date:'17 نوفمبر 2026',title:'دعوة عالمية لتسريع الوقاية من السمنة والتدخل المبكر',summary:'أعلنت منظمة الصحة العالمية واليونيسف دعوة للعمل على الوقاية من السمنة وتحسين فرص التدخل والرعاية، مع التأكيد على أهمية البيئات الداعمة للخيارات الصحية.',source:'https://www.who.int/news/item/17-11-2026-leaders-commit-to-accelerate-action-on-obesity-prevention-and-control',org:'منظمة الصحة العالمية واليونيسف'}
+];
+const tracks=[
+{cat:'health',icon:'✚',color:'#176b83',title:'الصحة',desc:'معلومات صحية موثوقة، ووقاية، وعادات يومية مدعومة بالأدلة.'},
+{cat:'nutrition',icon:'◉',color:'#20b9ad',title:'التغذية',desc:'فهم مكوّنات الطعام، والتوازن الغذائي، والتخطيط الذكي للوجبات.'},
+{cat:'women',icon:'❋',color:'#c83f62',title:'المرأة',desc:'موضوعات صحة المرأة والعافية عبر مراحل الحياة، بمصادر موثوقة.'},
+{cat:'child',icon:'♡',color:'#ffad91',title:'الطفل',desc:'تغذية الطفل ونموه وسلامة الغذاء والعادات الأسرية.'},
+{cat:'kitchen',icon:'♨',color:'#87503d',title:'المطبخ',desc:'وصفات وأفكار من مطابخ العالم، مع بدائل للمكونات المتاحة.'}
+];
+const recipes=[
+{icon:'🍲',region:'المطبخ الهندي',title:'دال العدس الأحمر',desc:'عدس أحمر مع الطماطم والكمون والكركم. يُقدّم مع الأرز أو الخبز.'},
+{icon:'🥗',region:'المطبخ المتوسطي',title:'سلطة الحمص والخضار',desc:'حمص مسلوق وخيار وطماطم وبقدونس وليمون وزيت زيتون.'},
+{icon:'🍚',region:'المطبخ الياباني',title:'أرز بالخضروات والبيض',desc:'أرز مطهو مع خضروات موسمية وبيض مطهو جيدًا.'},
+{icon:'🌮',region:'المطبخ المكسيكي',title:'تاكو الفاصوليا',desc:'فاصوليا مطهوة مع طماطم وذرة وخس داخل خبز التورتيلا.'},
+{icon:'🍝',region:'المطبخ الإيطالي',title:'باستا الطماطم والريحان',desc:'معكرونة مع صلصة طماطم منزلية وثوم وريحان.'},
+{icon:'🥙',region:'مطبخ الشرق الأوسط',title:'فتّة الحمص',desc:'حمص ولبن وثوم وخبز محمّص، مع ضبط الملح حسب الحاجة.'}
+];
+let lang='ar',theme='day',index=0,paused=false,timer=null,progressTimer=null,elapsed=0;
+let budget=Number(localStorage.getItem('bw_budget')||0);
+let stock=JSON.parse(localStorage.getItem('bw_stock')||'[]');
+let shopping=JSON.parse(localStorage.getItem('bw_shop')||'[]');
+const labels={
+ar:{brand:'مجلة الحياة الذكية',themeDay:'☀️ نهار',themeNight:'🌙 ليل',heroEyebrow:'حياة أذكى تبدأ باختيار واعٍ',heroTitle:'كل يوم، فكرة ألذّ لحياة أفضل.',heroText:'مساحة تجمع المعرفة الصحية والتغذية الذكية وأفكار الأسرة والوصفات من مطابخ العالم، بلغة بسيطة ومصادر موثوقة.',paletteTitle:'لوحة ألوان BiteWise',paletteHeading:'ألوان تتبدّل… ومحتوى يتجدّد',paletteText:'من الفيروزي البحري إلى الخوخي والكرزي والكستنائي؛ كل موضوع له شخصية بصرية.',magTitle:'نبض BiteWise',magDesc:'موضوع مختار يتغير تلقائيًا كل 15 ثانية.',auto:'تحديث العرض: 15 ثانية',tracksTitle:'خمسة مسارات… اهتمامات يومية',tracksDesc:'محتوى متنوع موجّه لجميع أفراد الأسرة.',kitchenTitle:'حول موائد العالم 🌍',kitchenDesc:'أفكار وصفات مستوحاة من مطابخ متعددة، قابلة للتعديل حسب المتاح.',toolsTitle:'أدوات BiteWise اليومية',toolsDesc:'أدوات بسيطة للتخطيط وتقليل الهدر ومتابعة المصروف.',budgetTitle:'ميزانية الطعام',budgetPlaceholder:'الميزانية بالريال',save:'حفظ',stockTitle:'قائمة المخزون',stockPlaceholder:'اسم الصنف',add:'إضافة',shoppingTitle:'قائمة التسوق',shopPlaceholder:'عنصر تحتاجه',footer:'BiteWise — محتوى توعوي عام. لا يُعد بديلًا عن استشارة الطبيب أو اختصاصي التغذية.',read:'اقرأ المصدر ↗',pause:'إيقاف الحركة',play:'استئناف الحركة',prev:'السابق',next:'التالي',saved:'ميزانيتك الأسبوعية: ',empty:'لا توجد عناصر بعد.',remove:'حذف',budgetEmpty:'أدخل ميزانيتك الأسبوعية لعرضها هنا.'},
+en:{brand:'Smart Living Magazine',themeDay:'☀️ Day',themeNight:'🌙 Night',heroEyebrow:'Smarter living starts with informed choices',heroTitle:'A fresh idea for a better day.',heroText:'Health knowledge, thoughtful nutrition, family ideas and recipes from kitchens around the world — in clear language and with trusted sources.',paletteTitle:'BiteWise colour palette',paletteHeading:'Changing colours, fresh perspectives',paletteText:'Turquoise, ocean blue, peach, cherry and chestnut — every topic has its own visual identity.',magTitle:'BiteWise Pulse',magDesc:'A featured story rotates automatically every 15 seconds.',auto:'Display rotation: 15 seconds',tracksTitle:'Five tracks for everyday life',tracksDesc:'Useful content for everyone in the family.',kitchenTitle:'Around the world’s table 🌍',kitchenDesc:'Recipe ideas inspired by different cuisines, adaptable to what you have.',toolsTitle:'Everyday BiteWise tools',toolsDesc:'Simple tools for planning, reducing waste and tracking spending.',budgetTitle:'Food budget',budgetPlaceholder:'Weekly budget in SAR',save:'Save',stockTitle:'Pantry list',stockPlaceholder:'Item name',add:'Add',shoppingTitle:'Shopping list',shopPlaceholder:'Item to buy',footer:'BiteWise — General educational content, not a substitute for advice from a doctor or dietitian.',read:'Read source ↗',pause:'Pause motion',play:'Resume motion',prev:'Previous',next:'Next',saved:'Your weekly budget: ',empty:'No items yet.',remove:'Remove',budgetEmpty:'Enter your weekly budget to see it here.'}
+};
+function t(k){return labels[lang][k]||k}
+function setText(id,value){$(id).textContent=value}
+function renderLanguage(){
+document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+['brandSub','heroEyebrow','heroTitle','heroText','paletteTitle','paletteHeading','paletteText','magTitle','magDesc','autoLabel','tracksTitle','tracksDesc','kitchenTitle','kitchenDesc','toolsTitle','toolsDesc','budgetTitle','stockTitle','shoppingTitle','footerText'].forEach(id=>{const map={brandSub:'brand',autoLabel:'auto',footerText:'footer'};if(map[id])setText(id,t(map[id]));});
+$('themeBtn').textContent=theme==='day'?t('themeDay'):t('themeNight');
+$('langBtn').textContent=lang==='ar'?'English':'العربية';
+$('budgetInput').placeholder=t('budgetPlaceholder');$('stockInput').placeholder=t('stockPlaceholder');$('shopInput').placeholder=t('shopPlaceholder');
+$('budgetSave').textContent=t('save');$('stockAdd').textContent=t('add');$('shopAdd').textContent=t('add');
+$('prevBtn').textContent=t('prev');$('nextBtn').textContent=t('next');$('pauseBtn').textContent=paused?t('play'):t('pause');
+$('magLink').textContent=lang==='ar'?'المجلة':'Magazine';
+renderStories();renderTracks();renderRecipes();renderLists();renderBudget();
+}
+function renderStories(){
+const s=stories[index];$('tickerColor').style.background=s.color;$('tickerIcon').textContent=s.icon;
+$('tickerCategory').textContent=({health:lang==='ar'?'الصحة':'Health',nutrition:lang==='ar'?'التغذية':'Nutrition',women:lang==='ar'?'المرأة':'Women',child:lang==='ar'?'الطفل':'Child',kitchen:lang==='ar'?'المطبخ':'Kitchen'})[s.cat];
+$('tickerTag').textContent=s.tag;
+$('tickerTitle').textContent=s.title;$('tickerSummary').textContent=s.summary;
+
+const node=$('tickerContent');node.style.animation='none';void node.offsetWidth;node.style.animation='';
+}
+function step(n){index=(index+n+stories.length)%stories.length;elapsed=0;renderStories();startProgress()}
+function startProgress(){clearInterval(progressTimer);elapsed=0;$('progressBar').style.width='0%';progressTimer=setInterval(()=>{if(paused)return;elapsed+=100;$('progressBar').style.width=Math.min(100,elapsed/15000*100)+'%';},100)}
+function startTicker(){clearInterval(timer);timer=setInterval(()=>{if(!paused)step(1)},15000);startProgress()}
+function renderTracks(){
+$('trackGrid').innerHTML='';
+tracks.forEach(x=>{const card=document.createElement('article');card.className='card';const top=document.createElement('div');top.className='card-top';const icon=document.createElement('span');icon.textContent=x.icon;icon.style.fontSize='1.7rem';const badge=document.createElement('span');badge.className='badge';badge.style.background=x.color+'22';badge.style.color=x.color;badge.textContent=x.title;top.append(icon,badge);const h=document.createElement('h3');h.textContent=x.title;const p=document.createElement('p');p.textContent=x.desc;card.append(top,h,p);$('trackGrid').append(card)});
+}
+function renderRecipes(){
+$('recipeGrid').innerHTML='';
+recipes.forEach(r=>{const card=document.createElement('article');card.className='card recipe';const art=document.createElement('div');art.className='recipe-art';art.textContent=r.icon;const body=document.createElement('div');body.className='recipe-body';const badge=document.createElement('span');badge.className='badge';badge.textContent=r.region;const h=document.createElement('h3');h.textContent=r.title;const p=document.createElement('p');p.textContent=r.desc;body.append(badge,h,p);card.append(art,body);$('recipeGrid').append(card)});
+}
+function renderBudget(){ $('budgetResult').textContent=budget>0?t('saved')+budget.toLocaleString(lang==='ar'?'ar-SA':'en-US')+' SAR':t('budgetEmpty');}
+function saveLists(){localStorage.setItem('bw_stock',JSON.stringify(stock));localStorage.setItem('bw_shop',JSON.stringify(shopping))}
+function renderOneList(id,arr){const ul=$(id);ul.innerHTML='';if(!arr.length){const li=document.createElement('li');li.textContent=t('empty');ul.append(li);return}
+arr.forEach((item,i)=>{const li=document.createElement('li');const span=document.createElement('span');span.textContent=item;const btn=document.createElement('button');btn.className='delete';btn.textContent=t('remove');btn.addEventListener('click',()=>{arr.splice(i,1);saveLists();renderLists()});li.append(span,btn);ul.append(li)})}
+function renderLists(){renderOneList('stockList',stock);renderOneList('shopList',shopping)}
+$('themeBtn').addEventListener('click',()=>{theme=theme==='day'?'night':'day';document.documentElement.dataset.theme=theme;localStorage.setItem('bw_theme',theme);renderLanguage()});
+$('langBtn').addEventListener('click',()=>{lang=lang==='ar'?'en':'ar';localStorage.setItem('bw_lang',lang);renderLanguage()});
+$('prevBtn').addEventListener('click',()=>step(-1));$('nextBtn').addEventListener('click',()=>step(1));
+$('pauseBtn').addEventListener('click',()=>{paused=!paused;$('pauseBtn').textContent=paused?t('play'):t('pause')});
+$('budgetSave').addEventListener('click',()=>{const n=Number($('budgetInput').value);if($('budgetInput').value.trim()===''||!Number.isFinite(n)||n<0){$('budgetResult').textContent=lang==='ar'?'أدخل مبلغًا صحيحًا.':'Enter a valid amount.';return}budget=n;localStorage.setItem('bw_budget',String(budget));renderBudget()});
+$('stockAdd').addEventListener('click',()=>{const v=$('stockInput').value.trim();if(!v)return;stock.push(v);$('stockInput').value='';saveLists();renderLists()});
+$('shopAdd').addEventListener('click',()=>{const v=$('shopInput').value.trim();if(!v)return;shopping.push(v);$('shopInput').value='';saveLists();renderLists()});
+$('stockInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('stockAdd').click()});$('shopInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('shopAdd').click()});
+theme=localStorage.getItem('bw_theme')==='night'?'night':'day';lang=localStorage.getItem('bw_lang')==='en'?'en':'ar';document.documentElement.dataset.theme=theme;
+renderLanguage();startTicker();
+})();
+</script>
+</body></html>
